@@ -25,7 +25,7 @@ body{position:relative;font-family:Figtree,sans-serif;color:var(--ink);-webkit-f
 
 /* petit logo permanent */
 .mini{position:absolute;left:96px;top:236px;display:flex;align-items:center;gap:16px;font:400 44px/1 Lora,serif;letter-spacing:-.035em;
-  animation:fade-in .6s var(--ease) .1s both,fade-out .4s ease-in 22.2s forwards}
+  animation:fade-in .6s var(--ease) .1s both,fade-out .4s ease-in var(--fin,22.2s) forwards}
 .mark{width:1.3em;height:1.3em;flex:none;display:block}
 
 .scene{position:absolute;inset:0;animation:out-up .45s ease-in var(--out) both}
@@ -224,6 +224,26 @@ body{position:relative;font-family:Figtree,sans-serif;color:var(--ink);-webkit-f
 </section>
 
 <script>
+// Recale le minutage sur une voix off : ancres = [[ancien temps, nouveau temps], ...] en secondes,
+// interpolation linéaire entre les ancres (les durées des animations ne changent pas).
+window.__caler = (ancres) => {
+  const conv = (x) => {
+    for (let i = 1; i < ancres.length; i++) {
+      const [o0, n0] = ancres[i - 1], [o1, n1] = ancres[i];
+      if (x <= o1) return n0 + ((x - o0) * (n1 - n0)) / (o1 - o0);
+    }
+    const [o, n] = ancres[ancres.length - 1];
+    return n + (x - o);
+  };
+  const mini = document.querySelector('.mini');
+  if (!mini.style.getPropertyValue('--fin')) mini.style.setProperty('--fin', '22.2s');
+  for (const el of document.querySelectorAll('[style]')) {
+    for (const v of ['--d', '--dd', '--hd', '--t', '--out', '--fin']) {
+      const val = el.style.getPropertyValue(v).trim();
+      if (val.endsWith('s')) el.style.setProperty(v, conv(parseFloat(val)).toFixed(3) + 's');
+    }
+  }
+};
 // Ajuste la taille des titres trop larges pour la zone sûre (840 px)
 window.__fit = () => {
   for (const h of document.querySelectorAll('.h')) {

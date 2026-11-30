@@ -1,51 +1,66 @@
 // Rend video.html en MP4 vertical 1080x1920, 30 images/s, image par image (rendu exact, sans saccade).
 // Lancer depuis ce dossier :
-//   NODE_PATH=$(npm root -g) node rendu-video.js [sortie.mp4]
-//   NODE_PATH=$(npm root -g) node rendu-video.js --images 2,6,11,15.8,20.9,25 [dossier]   (images fixes pour vérifier)
-// La vidéo n'a pas de musique : une piste audio muette est ajoutée pour la compatibilité des applis,
-// le son se choisit dans TikTok ou Instagram au moment de publier.
+//   NODE_PATH=$(npm root -g) node rendu-video.js [--sortie fichier.mp4]
+//   NODE_PATH=$(npm root -g) node rendu-video.js --images 2,6,11,15.8,20.9,25 [--dossier images-video]
+// Avec une voix off (fichier audio) calée sur les écrans :
+//   node rendu-video.js --voix voix.mp3 --ancres "0:0,1.3:2.75,4:4.54,...,27:27.6" [--retard 0.25]
+//   ancres = « ancien temps:nouveau temps » en secondes (début de chaque écran, fin) ; la dernière donne la durée.
+//   Repérer les débuts de phrase avec : ffmpeg -i voix.mp3 -af silencedetect=noise=-38dB:d=0.18 -f null -
+// Sans voix, une piste audio muette est ajoutée pour la compatibilité des applis.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const FPS = 30;
-const DUREE = 27; // secondes
+
+const opt = {};
+const argv = process.argv.slice(2);
+for (let i = 0; i < argv.length; i++) {
+  if (argv[i].startsWith('--')) { opt[argv[i].slice(2)] = argv[i + 1]; i++; } else opt.sortie = argv[i];
+}
+const ancres = opt.ancres ? opt.ancres.split(',').map((a) => a.split(':').map(Number)) : null;
+const DUREE = ancres ? ancres[ancres.length - 1][1] : 27; // secondes
 
 (async () => {
-  const args = process.argv.slice(2);
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   const erreurs = [];
   p.on('pageerror', (e) => erreurs.push(e.message));
   await p.goto('file://' + path.join(__dirname, 'video.html'));
-  const info = await p.evaluate(async () => {
+  const info = await p.evaluate(async (ancres) => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
     window.__fit();
+    if (ancres) window.__caler(ancres);
     return { polices: [...document.fonts].filter((f) => f.status === 'loaded').length,
              images: [...document.images].every((i) => i.naturalWidth > 0),
              animations: document.getAnimations().length };
-  });
+  }, ancres);
   if (!info.images) throw new Error('Image non chargée');
-  console.log('polices chargées :', info.polices, '· animations :', info.animations);
+  console.log('polices chargées :', info.polices, '· animations :', info.animations, '· durée :', DUREE, 's');
   const regler = (ms) => p.evaluate((ms) => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; } }, ms);
 
-  if (args[0] === '--images') {
-    const dossier = args[2] || path.join(__dirname, 'images-video');
+  if (opt.images) {
+    const dossier = opt.dossier || path.join(__dirname, 'images-video');
     fs.mkdirSync(dossier, { recursive: true });
-    for (const t of args[1].split(',').map(Number)) {
+    for (const t of opt.images.split(',').map(Number)) {
       await regler(t * 1000);
       const f = path.join(dossier, `t${String(t).replace('.', '_')}.png`);
       await p.screenshot({ path: f });
       console.log('OK', f);
     }
   } else {
-    const sortie = args[0] || path.join(__dirname, 'presentation-etudes-etranger.mp4');
+    const sortie = opt.sortie || path.join(__dirname, 'presentation-etudes-etranger.mp4');
+    const audio = opt.voix
+      ? ['-i', opt.voix, '-filter_complex',
+         `[1:a]adelay=${Math.round(parseFloat(opt.retard || '0') * 1000)}:all=1,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,apad[a]`,
+         '-map', '0:v', '-map', '[a]', '-ac', '2']
+      : ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100'];
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error',
       '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-      '-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100', '-shortest',
+      ...audio, '-shortest',
       '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS),
-      '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', sortie], { stdio: ['pipe', 'inherit', 'inherit'] });
+      '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', sortie], { stdio: ['pipe', 'inherit', 'inherit'] });
     const total = Math.round(FPS * DUREE);
     for (let i = 0; i < total; i++) {
       await regler((i * 1000) / FPS);

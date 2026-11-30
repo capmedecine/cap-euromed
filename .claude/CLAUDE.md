@@ -43,6 +43,8 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   (Facebook garde l'ancienne en cache tant que l'adresse ne change pas). Photos utilisées : théâtre de Košice (CC0) et Unsplash, sans crédit à afficher.
   Aussi `video.html` + `rendu-video.js` : vidéo de présentation animée 9:16 (27 s, sans musique), rendue image par image
   en MP4 (`node rendu-video.js`, ou `--images 3,8,13` pour vérifier des images). Le MP4 n'est pas commité (refaisable).
+  Voix off : `--voix fichier.mp3 --retard 0.25 --ancres "ancien:nouveau,…"` recale les écrans sur les débuts de phrase
+  (repérés avec `silencedetect`, voir l'en-tête du script). Voix ElevenLabs : étiqueter « contenu IA » en publiant.
 
 ## Notes de travail (non publiées)
 - `.claude/notes/plan-reseaux-sociaux.md` : plan réseaux sociaux mis de côté. Le ressortir dès que l'utilisateur parle de
