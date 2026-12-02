@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéo de présentation 1080x1920 (TikTok, Reels). Rendu image par image par rendu-video.js.
+     Toutes les animations sont des animations CSS : le rendu les met en pause et règle leur currentTime.
+     Zones à garder libres : haut (< 230 px), bas (> 1460 px), bord droit (> 930 px) sous l'interface des applis. -->
+<style>
+@font-face{font-family:"Lora";src:url(../../assets/fonts/lora-400.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"Lora";src:url(../../assets/fonts/lora-400i.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-700.woff2) format("woff2");font-weight:700}
+:root{--ink:#030302;--graphite:#41413f;--papaya:#ff4500;--marigold:#fde99b;--mint:#9bd8a9;--peri:#b8caf5;--blush:#ffd8c7;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.5,.5,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{position:relative;font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;
+  /* grain léger : casse les bandes du dégradé à l'encodage */
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .035'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,#a3d4ee 0%,#c6e7f6 50%,#daf0fa 100%)}
+.cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0));animation:drift 27s linear both}
+.cloud.c1{width:1100px;height:560px;right:-380px;top:-120px}
+.cloud.c2{width:900px;height:480px;left:-360px;top:900px;animation-direction:reverse}
+.cloud.c3{width:800px;height:420px;right:-300px;bottom:-140px}
+@keyframes drift{from{translate:0 0}to{translate:-140px 0}}
+
+/* petit logo permanent */
+.mini{position:absolute;left:96px;top:236px;display:flex;align-items:center;gap:16px;font:400 44px/1 Lora,serif;letter-spacing:-.035em;
+  animation:fade-in .6s var(--ease) .1s both,fade-out .4s ease-in var(--fin,22.2s) forwards}
+.mark{width:1.3em;height:1.3em;flex:none;display:block}
+
+.scene{position:absolute;inset:0;animation:out-up .45s ease-in var(--out) both}
+.h{position:absolute;left:96px;width:840px;font:400 var(--fs,104px)/1.08 Lora,serif;letter-spacing:-.035em}
+.h>span{display:block;white-space:nowrap}
+.h em{font-style:italic}
+.hl{background:linear-gradient(var(--marigold),var(--marigold)) 0 90%/0% 34% no-repeat;padding:0 .06em;margin:0 -.06em;
+  animation:hl .55s var(--ease) var(--hd) both}
+.up{animation:up-in .7s var(--ease) var(--d) both}
+.pop{animation:pop .55s var(--spring) var(--d) both}
+.sub{position:absolute;left:96px;width:830px;font:400 40px/1.35 Figtree,sans-serif;color:var(--graphite)}
+
+/* scène 1 : étiquettes */
+.tags{position:absolute;left:96px;top:420px;width:840px;display:flex;flex-wrap:wrap;gap:26px}
+.note{display:inline-block;padding:20px 34px 22px;font:400 64px/1 Lora,serif;letter-spacing:-.03em;rotate:var(--r);
+  border-radius:4px 4px 26px 4px/4px 4px 10px 4px;box-shadow:0 14px 30px rgba(20,50,80,.16),0 2px 4px rgba(0,0,0,.08);
+  background-image:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,0) 45%)}
+.tags .note{animation:pop .5s var(--spring) var(--d) both,dim .5s ease var(--dd) forwards}
+
+/* pastilles */
+.chips{position:absolute;left:96px;top:330px;width:840px;display:flex;flex-wrap:wrap;gap:20px}
+.chip{display:inline-flex;align-items:center;gap:16px;background:#fff;border-radius:999px;padding:20px 32px 20px 26px;
+  font:500 42px/1 Figtree,sans-serif;letter-spacing:-.01em;box-shadow:0 8px 20px rgba(20,50,80,.12)}
+.chip svg{width:48px;height:48px;fill:none;stroke:var(--papaya);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pill{position:absolute;left:96px;display:inline-flex;align-items:center;gap:16px;background:#fff;border-radius:999px;padding:18px 30px;
+  font:500 40px/1 Figtree,sans-serif;box-shadow:0 8px 20px rgba(20,50,80,.12)}
+.pill::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--papaya)}
+
+/* polaroïd */
+.pola{position:absolute;background:#fff;padding:22px 22px 92px;rotate:var(--r);box-shadow:0 26px 60px rgba(20,50,80,.22),0 3px 8px rgba(0,0,0,.1);
+  animation:slide-in .8s var(--ease) var(--d) both}
+.pola img{display:block;width:100%;height:100%;object-fit:cover}
+.pola figcaption{position:absolute;left:24px;bottom:26px;font:italic 400 42px/1 Lora,serif;color:var(--graphite)}
+.tape{position:absolute;left:50%;top:-30px;width:190px;height:58px;translate:-50% 0;rotate:-3deg;background:var(--marigold);opacity:.9}
+
+/* carte QCM */
+.card{position:absolute;left:96px;width:830px;background:#fff;border-radius:30px;padding:40px 44px 44px;
+  box-shadow:0 24px 60px rgba(20,50,80,.18),0 2px 6px rgba(0,0,0,.08)}
+.card .lab{font:500 30px/1.2 Figtree,sans-serif;color:var(--graphite);letter-spacing:.01em}
+.card .q{margin-top:18px;font:400 50px/1.2 Lora,serif;letter-spacing:-.02em}
+.vf{display:flex;gap:22px;margin-top:34px;align-items:center}
+.vf b{display:inline-block;min-width:210px;text-align:center;padding:22px 0;border-radius:999px;border:3px solid var(--ink);
+  font:700 40px/1 Figtree,sans-serif}
+.vf b.sel{animation:sel .3s ease var(--d) both}
+.ok{display:inline-flex;align-items:center;gap:12px;margin-left:auto;background:var(--mint);border-radius:999px;padding:18px 28px;
+  font:700 38px/1 Figtree,sans-serif;animation:pop .5s var(--spring) var(--d) both}
+.ok svg,.row svg{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ok svg{width:34px;height:34px}
+
+/* diplôme */
+.dip{position:absolute;left:120px;width:780px;height:520px;background:#fffaf2;border-radius:10px;rotate:-2deg;
+  box-shadow:0 24px 60px rgba(20,50,80,.2),0 2px 6px rgba(0,0,0,.08);padding:46px 56px;animation:up-in .8s var(--ease) var(--d) both}
+.dip::before{content:"";position:absolute;inset:18px;border:3px double rgba(3,3,2,.25);border-radius:6px}
+.dip .t{font:400 64px/1 Lora,serif;letter-spacing:-.03em;text-align:center}
+.dip .st{margin-top:12px;font:500 26px/1 Figtree,sans-serif;letter-spacing:.24em;text-transform:uppercase;text-align:center;color:var(--graphite)}
+.bar{height:16px;border-radius:8px;background:rgba(3,3,2,.1);margin:22px auto 0}
+.seal{position:absolute;left:70px;bottom:52px;width:110px;height:110px;border-radius:50%;background:var(--marigold);
+  box-shadow:inset 0 0 0 10px rgba(255,255,255,.55)}
+.stamp{position:absolute;right:46px;bottom:56px;padding:20px 30px;border:7px solid var(--papaya);border-radius:14px;color:var(--papaya);
+  font:700 50px/1.05 Figtree,sans-serif;letter-spacing:.06em;text-align:center;rotate:-10deg;background:rgba(255,250,242,.7);
+  animation:stamp .5s var(--spring) var(--d) both}
+
+/* liste */
+.list{position:absolute;left:96px;width:830px;background:#fff;border-radius:30px;padding:30px 40px;box-shadow:0 24px 60px rgba(20,50,80,.18),0 2px 6px rgba(0,0,0,.08)}
+.row{display:flex;align-items:center;gap:28px;padding:27px 0;font:500 46px/1.15 Figtree,sans-serif;letter-spacing:-.01em;animation:up-in .5s var(--ease) var(--d) both}
+.row+.row{border-top:2px solid #efefef}
+.box{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;border:3px solid var(--ink);animation:fill .25s ease var(--t) both}
+.box svg{width:36px;height:36px}
+.box path{stroke-dasharray:30;animation:tick .35s ease var(--t) both}
+
+/* fin */
+.end-mark{position:absolute;left:50%;top:400px;width:190px;height:190px;translate:-50% 0;animation:pop .6s var(--spring) var(--d) both}
+.end-name{position:absolute;left:0;right:0;top:640px;text-align:center;font:400 124px/1 Lora,serif;letter-spacing:-.04em;animation:up-in .7s var(--ease) var(--d) both}
+.end-sub{position:absolute;left:0;right:0;top:800px;text-align:center;font:500 42px/1 Figtree,sans-serif;color:var(--graphite);animation:up-in .7s var(--ease) var(--d) both}
+.end-note{position:absolute;left:50%;top:920px;translate:-50% 0;background:var(--marigold);font-size:66px;padding:26px 44px 30px;white-space:nowrap;
+  animation:pop .55s var(--spring) var(--d) both}
+.end-btn{position:absolute;left:50%;top:1150px;translate:-50% 0;display:inline-flex;align-items:center;gap:18px;background:var(--ink);color:#fff;
+  border-radius:999px;padding:30px 52px;font:700 50px/1 Figtree,sans-serif;white-space:nowrap;animation:pop .55s var(--spring) var(--d) both}
+.end-btn svg{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.end-url{position:absolute;left:0;right:0;top:1300px;text-align:center;font:500 44px/1 Figtree,sans-serif;animation:up-in .6s var(--ease) var(--d) both}
+
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
+@keyframes up-in{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes out-up{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-70px)}}
+@keyframes pop{0%{opacity:0;scale:.6}60%{opacity:1;scale:1.06}100%{opacity:1;scale:1}}
+@keyframes dim{to{opacity:.38}}
+@keyframes hl{from{background-size:0% 34%}to{background-size:100% 34%}}
+@keyframes slide-in{from{opacity:0;transform:translateX(160px)}to{opacity:1;transform:none}}
+@keyframes sel{from{background:#fff;color:var(--ink)}to{background:var(--ink);color:#fff}}
+@keyframes stamp{0%{opacity:0;scale:2.3}55%{opacity:1;scale:.93}100%{opacity:1;scale:1}}
+@keyframes fill{from{background:#fff}to{background:var(--mint);border-color:var(--mint)}}
+@keyframes tick{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mk" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#030302"/><rect x="25" y="15.4" width="14" height="33.2" rx="2.4" fill="#ff4500"/><rect x="15.4" y="25" width="33.2" height="14" rx="2.4" fill="#ff4500"/></symbol>
+  <symbol id="steth" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+  <symbol id="tooth" viewBox="0 0 24 24"><path d="M7.2 3C5 3 3.5 4.7 3.5 7.1c0 2 .7 3.4 1.3 4.7.6 1.4.8 3 1.1 4.9.3 2 .8 4.3 2.2 4.3 1.6 0 1.7-2.5 2.1-4.3.2-1 .8-1.7 1.8-1.7s1.6.7 1.8 1.7c.4 1.8.5 4.3 2.1 4.3 1.4 0 1.9-2.3 2.2-4.3.3-1.9.5-3.5 1.1-4.9.6-1.3 1.3-2.7 1.3-4.7C20.5 4.7 19 3 16.8 3c-1.7 0-2.6 1-4.8 1S8.9 3 7.2 3Z"/></symbol>
+  <symbol id="paw" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
+</defs></svg>
+
+<span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+<div class="mini"><svg class="mark" aria-hidden="true"><use href="#mk"/></svg>Cap EuroMed</div>
+
+<!-- 1. L'accroche (0 – 4 s) -->
+<section class="scene" style="--out:3.75s">
+  <div class="tags">
+    <span class="note" style="--r:-4deg;--d:.15s;--dd:1.3s;background-color:var(--marigold)">PASS</span>
+    <span class="note" style="--r:3deg;--d:.45s;--dd:1.3s;background-color:var(--mint)">LAS</span>
+    <span class="note" style="--r:-2deg;--d:.75s;--dd:1.3s;background-color:var(--peri)">Parcoursup</span>
+  </div>
+  <h1 class="h" style="top:700px;--fs:128px">
+    <span class="up" style="--d:1.3s">Et si tu faisais</span>
+    <span class="up" style="--d:1.55s"><span class="hl" style="--hd:2.05s">médecine</span></span>
+    <span class="up" style="--d:1.8s"><em>ailleurs&#8239;?</em></span>
+  </h1>
+</section>
+
+<!-- 2. Les filières, la ville (4 – 8,6 s) -->
+<section class="scene" style="--out:8.35s">
+  <div class="chips">
+    <span class="chip pop" style="--d:4.15s"><svg><use href="#steth"/></svg>Médecine</span>
+    <span class="chip pop" style="--d:4.35s"><svg><use href="#tooth"/></svg>Dentaire</span>
+    <span class="chip pop" style="--d:4.55s"><svg><use href="#paw"/></svg>Vétérinaire</span>
+  </div>
+  <h2 class="h" style="top:590px;--fs:118px">
+    <span class="up" style="--d:4.9s">En anglais,</span>
+    <span class="up" style="--d:5.15s">à <span class="hl" style="--hd:5.6s">Košice.</span></span>
+  </h2>
+  <p class="sub up" style="top:868px;--d:5.5s">En Slovaquie, dans l'Union européenne</p>
+  <figure class="pola" style="left:250px;top:990px;width:650px;height:470px;--r:3deg;--d:5.8s">
+    <img src="../../assets/img/kosice-theatre-national-fontaine-960.webp" alt="" style="object-position:50% 45%">
+    <figcaption>Košice, ta future ville</figcaption><span class="tape"></span>
+  </figure>
+</section>
+
+<!-- 3. Le test d'entrée (8,6 – 13,6 s) -->
+<section class="scene" style="--out:13.35s">
+  <span class="pill up" style="top:330px;--d:8.75s">L'admission</span>
+  <h2 class="h" style="top:470px;--fs:106px">
+    <span class="up" style="--d:8.95s"><span class="hl" style="--hd:9.5s">Un test d'entrée</span></span>
+    <span class="up" style="--d:9.2s">en biologie</span>
+    <span class="up" style="--d:9.45s"><em>et en chimie.</em></span>
+  </h2>
+  <div class="card up" style="top:900px;--d:10.1s">
+    <p class="lab">Exemple au format du test de l'UPJŠ&#8239;: vrai ou faux</p>
+    <p class="q">The two strands of DNA are antiparallel.</p>
+    <div class="vf"><b class="sel" style="--d:11.5s">Vrai</b><b>Faux</b>
+      <span class="ok" style="--d:12s"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Juste</span></div>
+  </div>
+</section>
+
+<!-- 4. Le diplôme (13,6 – 17,8 s) -->
+<section class="scene" style="--out:17.55s">
+  <h2 class="h" style="top:330px;--fs:118px">
+    <span class="up" style="--d:13.75s">Un diplôme</span>
+    <span class="up" style="--d:14s"><span class="hl" style="--hd:14.45s">reconnu</span></span>
+    <span class="up" style="--d:14.25s"><em>en France.</em></span>
+  </h2>
+  <div class="dip" style="top:780px;--d:14.6s">
+    <p class="t">Diplôme</p>
+    <p class="st">Union européenne</p>
+    <div class="bar" style="width:72%;margin-top:40px"></div>
+    <div class="bar" style="width:60%"></div>
+    <div class="bar" style="width:66%"></div>
+    <span class="seal"></span>
+    <span class="stamp" style="--d:15.5s">RECONNU<br>EN FRANCE</span>
+  </div>
+  <p class="sub up" style="top:1356px;--d:16s;font-size:34px">Reconnaissance automatique dans l'Union européenne (directive 2005/36/CE)</p>
+</section>
+
+<!-- 5. L'accompagnement (17,8 – 22,4 s) -->
+<section class="scene" style="--out:22.15s">
+  <h2 class="h" style="top:330px;--fs:104px">
+    <span class="up" style="--d:17.95s">Une équipe</span>
+    <span class="up" style="--d:18.2s">d'étudiants <span class="hl" style="--hd:18.7s">sur place</span></span>
+    <span class="up" style="--d:18.45s"><em>t'accompagne.</em></span>
+  </h2>
+  <div class="list up" style="top:780px;--d:18.9s">
+    <div class="row" style="--d:19.1s"><span class="box" style="--t:19.5s"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Ton dossier d'admission</div>
+    <div class="row" style="--d:19.3s"><span class="box" style="--t:19.95s"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>La préparation au test</div>
+    <div class="row" style="--d:19.5s"><span class="box" style="--t:20.4s"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Ton installation à Košice</div>
+    <div class="row" style="--d:19.7s"><span class="box" style="--t:20.85s"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Le suivi pendant tes études</div>
+  </div>
+</section>
+
+<!-- 6. Fin (22,4 – 27 s) -->
+<section class="scene" style="--out:99s">
+  <svg class="end-mark" style="--d:22.5s" aria-hidden="true"><use href="#mk"/></svg>
+  <p class="end-name" style="--d:22.8s">Cap EuroMed</p>
+  <p class="end-sub" style="--d:23.05s">Médecine · Dentaire · Vétérinaire</p>
+  <span class="note end-note" style="--r:-3deg;--d:23.5s">Premier échange gratuit</span>
+  <span class="end-btn" style="--d:24.1s"><svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>Lien en bio</span>
+  <p class="end-url" style="--d:24.5s">cap-euromed.fr</p>
+</section>
+
+<script>
+// Recale le minutage sur une voix off : ancres = [[ancien temps, nouveau temps], ...] en secondes,
+// interpolation linéaire entre les ancres (les durées des animations ne changent pas).
+window.__caler = (ancres) => {
+  const conv = (x) => {
+    for (let i = 1; i < ancres.length; i++) {
+      const [o0, n0] = ancres[i - 1], [o1, n1] = ancres[i];
+      if (x <= o1) return n0 + ((x - o0) * (n1 - n0)) / (o1 - o0);
+    }
+    const [o, n] = ancres[ancres.length - 1];
+    return n + (x - o);
+  };
+  const mini = document.querySelector('.mini');
+  if (!mini.style.getPropertyValue('--fin')) mini.style.setProperty('--fin', '22.2s');
+  for (const el of document.querySelectorAll('[style]')) {
+    for (const v of ['--d', '--dd', '--hd', '--t', '--out', '--fin']) {
+      const val = el.style.getPropertyValue(v).trim();
+      if (val.endsWith('s')) el.style.setProperty(v, conv(parseFloat(val)).toFixed(3) + 's');
+    }
+  }
+};
+// Ajuste la taille des titres trop larges pour la zone sûre (840 px)
+window.__fit = () => {
+  for (const h of document.querySelectorAll('.h')) {
+    let fs = parseFloat(getComputedStyle(h).fontSize);
+    const tooWide = () => [...h.children].some((l) => l.scrollWidth > 840);
+    while (tooWide() && fs > 60) { fs -= 2; h.style.setProperty('--fs', fs + 'px'); }
+  }
+};
+</script>
+</body></html>

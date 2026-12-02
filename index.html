@@ -33,7 +33,7 @@ verification: true
   "description": "Agence d'accompagnement pour les étudiants français qui veulent étudier la médecine, le dentaire ou le vétérinaire en anglais dans une université européenne.",
   "url": "https://cap-euromed.fr/",
   "logo": "https://cap-euromed.fr/assets/favicon-192.png",
-  "image": "https://cap-euromed.fr/assets/og-image.jpg",
+  "image": "https://cap-euromed.fr/assets/og-cap-euromed.jpg",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Košice",
@@ -48,7 +48,8 @@ verification: true
       "English"
     ]
   },
-  "areaServed": "FR"
+  "areaServed": "FR",
+  "sameAs": [{{ t.gbp_url | jsonify }}{% for r in site.data.reseaux %}{% if r.url != "" %}, {{ r.url | jsonify }}{% endif %}{% endfor %}]
 }
 </script>
 
@@ -102,7 +103,7 @@ verification: true
                 <span class="t-mid"><svg class="ic"><use href="#i-plane"/></svg></span>
                 <div><strong>UE</strong><small>Europe</small></div>
               </div>
-              <div class="t-meta"><span><small>Passager</small>Futur(e) docteur(e)</span><span><small>Rentrée</small>Septembre</span><span><small>Porte</small>Ta fac</span></div>
+              <div class="t-meta"><span><small>Passager</small>Toi</span><span><small>Rentrée</small>Septembre</span><span><small>Porte</small>Ta fac</span></div>
             </div>
             <div class="t-stub"><span class="barcode"></span></div>
           </div>

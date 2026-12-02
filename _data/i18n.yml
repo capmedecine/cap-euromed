@@ -8,6 +8,8 @@ fr:
   menu_open: Ouvrir le menu
   menu_close: Fermer le menu
   cta_nav: Nous contacter
+  student_label: Espace étudiant
+  student_url: /espace-etudiant/
   wa_short: "https://wa.me/33783119180?text=Bonjour%2C%20je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20les%20%C3%A9tudes%20de%20m%C3%A9decine%2C%20dentaire%20ou%20v%C3%A9t%C3%A9rinaire%20%C3%A0%20l%27%C3%A9tranger%20%21"
   wa_long: "https://wa.me/33783119180?text=Bonjour%20Cap%20EuroMed%20%F0%9F%91%8B%20Je%20suis%20int%C3%A9ress%C3%A9%28e%29%20par%20les%20%C3%A9tudes%20de%20m%C3%A9decine%2C%20dentaire%20ou%20v%C3%A9t%C3%A9rinaire%20%C3%A0%20l%27%C3%A9tranger.%20Pouvez-vous%20m%27en%20dire%20plus%20%3F"
   wa_float_label: Nous écrire sur WhatsApp
@@ -40,11 +42,16 @@ fr:
       href: /faq/
   footer_about: "Agence d'accompagnement pour les études de médecine, de dentaire et de vétérinaire en Europe, en anglais."
   footer_wa: "WhatsApp : +33 7 83 11 91 80"
+  gbp_url: "https://share.google/aa0cQj19h6jhqdwqx"
+  gbp_label: "Nos avis Google"
+  social_title: "Suis-nous"
+  social_label: "Cap EuroMed sur les réseaux sociaux"
+  social_on: "Cap EuroMed sur %s"
   footer_nav_label: Liens du pied de page
   footer_tagline: "Agence d'accompagnement étudiant"
   other_lang: English version
   credits_title: Crédits photos
-  og_image: /assets/og-image.jpg
+  og_image: /assets/og-cap-euromed.jpg
   og_locale: fr_FR
   og_locale_alt: en_GB
   credits_html: |
@@ -68,6 +75,8 @@ en:
   menu_open: Open menu
   menu_close: Close menu
   cta_nav: Contact us
+  student_label: Student area
+  student_url: /en/student-area/
   wa_short: "https://wa.me/33783119180?text=Hello%2C%20I%27m%20interested%20in%20studying%20medicine%2C%20dentistry%20or%20veterinary%20medicine%20abroad%21"
   wa_long: "https://wa.me/33783119180?text=Hello%20Cap%20EuroMed%20%F0%9F%91%8B%20I%27m%20interested%20in%20studying%20medicine%2C%20dentistry%20or%20veterinary%20medicine%20abroad.%20Could%20you%20tell%20me%20more%3F"
   wa_float_label: Message us on WhatsApp
@@ -97,11 +106,16 @@ en:
       href: /en/faq/
   footer_about: "Support agency for studying medicine, dentistry and veterinary medicine in Europe, in English."
   footer_wa: "WhatsApp: +33 7 83 11 91 80"
+  gbp_url: "https://share.google/aa0cQj19h6jhqdwqx"
+  gbp_label: "Our Google reviews"
+  social_title: "Follow us"
+  social_label: "Cap EuroMed on social media"
+  social_on: "Cap EuroMed on %s"
   footer_nav_label: Footer links
   footer_tagline: "Student support agency"
   other_lang: Version française
   credits_title: Photo credits
-  og_image: /assets/og-image-en.jpg
+  og_image: /assets/og-cap-euromed-en.jpg
   og_locale: en_GB
   og_locale_alt: fr_FR
   credits_html: |

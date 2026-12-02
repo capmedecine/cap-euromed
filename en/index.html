@@ -20,7 +20,7 @@ priority: 0.8
   "description": "Support agency for French students who want to study medicine, dentistry or veterinary medicine in English at a European university.",
   "url": "https://cap-euromed.fr/en/",
   "logo": "https://cap-euromed.fr/assets/favicon-192.png",
-  "image": "https://cap-euromed.fr/assets/og-image-en.jpg",
+  "image": "https://cap-euromed.fr/assets/og-cap-euromed-en.jpg",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Košice",
@@ -35,7 +35,8 @@ priority: 0.8
       "English"
     ]
   },
-  "areaServed": "FR"
+  "areaServed": "FR",
+  "sameAs": [{{ t.gbp_url | jsonify }}{% for r in site.data.reseaux %}{% if r.url != "" %}, {{ r.url | jsonify }}{% endif %}{% endfor %}]
 }
 </script>
 

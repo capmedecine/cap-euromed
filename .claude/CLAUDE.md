@@ -6,14 +6,24 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
 ## Structure
 - `_layouts/base.html` : `<head>` SEO (title, description, canonical, hreflang, Open Graph), menu, pied de page, bouton WhatsApp flottant.
 - `_includes/` : `nav.html`, `footer.html`, `lang-switch.html` (bouton FR/EN), `sprite.html` (icônes SVG),
-  `cta-contact.html` (carte postale « Contact » en bas de page), `faq-page.html` (gabarit des pages FAQ).
+  `cta-contact.html` (carte postale « Contact » en bas de page), `faq-page.html` (gabarit des pages FAQ),
+  `guides-lies.html` (bloc « Pour aller plus loin », `id="guides"` : en FR, cartes vers les guides passés dans
+  `slugs="slug1,slug2"` ; en EN, cartes fixes vers Our support / Team / FAQ). Utilisé sur les pages des facs et Accompagnement :
+  penser à y ajouter les nouveaux guides pertinents (maillage interne vers et depuis les pages qui convertissent).
 - `_data/i18n.yml` : textes d'interface FR/EN (menu, pied de page, liens WhatsApp, bloc contact `cta_*`, crédits photos).
 - `_data/universites.yml` : cartes « Nos destinations » de la page d'accueil.
+- `_data/guides_a_venir.yml` : guides annoncés « En cours de création » sur `/guides/` (sans page). Retirer le bloc quand le guide est publié.
 - `_data/faq.yml` : questions/réponses de la page FAQ (FR et EN, mêmes groupes `id`). Les données structurées FAQPage en sont générées.
+- `_data/reseaux.yml` : comptes Instagram, TikTok et Facebook (icônes du pied de page + `sameAs` du JSON-LD des deux accueils).
+  Adresses sans paramètres de suivi ; icônes `i-instagram`, `i-tiktok`, `i-facebook` dans `sprite.html` (Simple Icons, CC0).
 - Pages : `index.html` (accueil FR), `en/index.html` (accueil EN), `universites/<slug>/index.html` (FR), `en/universities/<slug>/index.html` (EN)
   — aujourd'hui `upjs-kosice` (médecine, dentaire) et `uvlf-kosice` (vétérinaire) —,
   `accompagnement/index.html` ↔ `en/support/index.html` (parcours en 5 étapes), `equipe/index.html` ↔ `en/team/index.html` (équipe),
-  `faq/index.html` ↔ `en/faq/index.html` (FAQ), `404.html`, `sitemap.xml` (généré).
+  `faq/index.html` ↔ `en/faq/index.html` (FAQ), `espace-etudiant/index.html` ↔ `en/student-area/index.html`
+  (vitrine avant connexion : captures `assets/img/espace/` faites avec des données fictives, mini-démo `assets/js/apercu.js`
+  avec 3 questions écrites par nous ; badge « Ouverture prochaine », remplacé par « Se connecter » dès que `supabase_url`
+  est renseigné ; noindex, hors sitemap ; bouton « Espace étudiant » de l'en-tête, lien `student_url` dans `_data/i18n.yml`),
+  `404.html`, `sitemap.xml` (généré).
   L'accompagnement, l'équipe et la FAQ ne sont plus sur l'accueil ; les anciennes ancres `/#accompagnement`, `/#equipe` et `/#faq`
   sont redirigées par `site.js`. Les pages d'université gardent leur propre section « Accompagnement » (pages d'arrivée des pubs).
 - Menu : `nav` dans `_data/i18n.yml`. Une entrée avec `children` (label, note, href) devient un menu déroulant (« Universités »).
@@ -22,7 +32,19 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
 - `assets/css/site.css`, `assets/js/site.js` : styles et interactions communs. Après modification, incrémenter `asset_version` dans `_config.yml`.
 - `_guides/` : collection d'articles (FR uniquement), publiés sous `/guides/<nom>/` avec le layout `_layouts/guide.html`
   (sommaire, FAQ, sources, données structurées Article). Index : `guides/index.html`.
+- Espace étudiant (révision du test d'entrée) : page cachée `espace-etudiant/app/index.html` (layout `_layouts/espace.html`,
+  `assets/js/espace.js`, `assets/css/espace.css`), comptes et données chez Supabase (`supabase_url` / `supabase_anon_key`
+  dans `_config.yml`). Structure SQL et mode d'emploi : `_supabase/`. La banque de questions de l'UPJŠ ne doit jamais
+  être commitée (dépôt public) : elle s'importe à part dans Supabase.
 - `_brouillons/` : non publié (Jekyll ignore les dossiers en `_`). Contient la page mentions légales en attente des infos de l'éditeur.
+- `_outils/visuels/` : non publié. Gabarit `visuel.html` + `rendu.js` (`NODE_PATH=$(npm root -g) node rendu.js`) qui génère les images
+  d'aperçu du site (`assets/og-cap-euromed.jpg` et `-en.jpg`, référencées dans `_data/i18n.yml` et le JSON-LD des accueils),
+  la photo de profil et la couverture Facebook. À relancer si le titre de l'accueil change, en renommant les images d'aperçu
+  (Facebook garde l'ancienne en cache tant que l'adresse ne change pas). Photos utilisées : théâtre de Košice (CC0) et Unsplash, sans crédit à afficher.
+  Aussi `video.html` + `rendu-video.js` : vidéo de présentation animée 9:16 (27 s, sans musique), rendue image par image
+  en MP4 (`node rendu-video.js`, ou `--images 3,8,13` pour vérifier des images). Le MP4 n'est pas commité (refaisable).
+  Voix off : `--voix fichier.mp3 --retard 0.25 --ancres "ancien:nouveau,…"` recale les écrans sur les débuts de phrase
+  (repérés avec `silencedetect`, voir l'en-tête du script). Voix ElevenLabs : étiqueter « contenu IA » en publiant.
 
 ## Notes de travail (non publiées)
 - `.claude/notes/plan-reseaux-sociaux.md` : plan réseaux sociaux mis de côté. Le ressortir dès que l'utilisateur parle de
@@ -31,7 +53,8 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
 ## Front matter d'une page
 `layout: base`, `lang: fr|en`, `alt_url` (page équivalente dans l'autre langue, sert au bouton FR/EN et aux hreflang),
 `title` (≤ 60 caractères), `description` (≤ 155), `sitemap: true`, `priority`, et optionnellement `og_title`, `og_description`, `og_image`,
-`wa_short` / `wa_long` (message WhatsApp pré-rempli spécifique à la page), `robots`, `verification: true` (accueil FR uniquement).
+`wa_short` / `wa_long` (message WhatsApp pré-rempli spécifique à la page), `robots`, `verification: true` (accueil FR uniquement),
+`extra_css` / `extra_js` (feuille de style ou script en plus pour cette page seulement).
 
 ## Ajouter une université
 1. Copier `universites/upjs-kosice/` vers `universites/<slug>/` et `en/universities/upjs-kosice/` vers `en/universities/<slug>/`, puis réécrire le contenu.
