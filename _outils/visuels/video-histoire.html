@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéo « Léa, de la PASS à Košice » 1080x1920 (TikTok, Reels), rendue par rendu-video.js --page video-histoire.html.
+     Personnages en SVG articulé : les bras sont posés par cinématique inverse (main -> angles) et tous les mouvements
+     sont calculés image par image dans window.__tick (rendu exact). Le reste (apparitions, fondus) est en animations CSS.
+     Zones à garder libres : haut (< 230 px), bas (> 1460 px), bord droit (> 930 px) sous l'interface des applis. -->
+<style>
+@font-face{font-family:"Lora";src:url(../../assets/fonts/lora-400.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"Lora";src:url(../../assets/fonts/lora-400i.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-700.woff2) format("woff2");font-weight:700}
+:root{--ink:#030302;--graphite:#41413f;--papaya:#ff4500;--marigold:#fde99b;--mint:#9bd8a9;--peri:#b8caf5;--blush:#ffd8c7;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.5,.5,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{position:relative;font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .035'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,#a3d4ee 0%,#c6e7f6 50%,#daf0fa 100%)}
+.cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0));animation:drift 48s linear both}
+.cloud.c1{width:1100px;height:560px;right:-380px;top:-120px}
+.cloud.c2{width:900px;height:480px;left:-360px;top:900px;animation-direction:reverse}
+.cloud.c3{width:800px;height:420px;right:-300px;bottom:-140px}
+@keyframes drift{from{translate:0 0}to{translate:-180px 0}}
+.mini{position:absolute;left:96px;top:236px;display:flex;align-items:center;gap:16px;font:400 44px/1 Lora,serif;letter-spacing:-.035em;
+  animation:fade-in .6s var(--ease) .1s both,fade-out .5s ease-in var(--fin,40.8s) forwards}
+.mark{width:1.3em;height:1.3em;flex:none;display:block}
+
+.scene{position:absolute;inset:0;animation:s-in .55s ease var(--in) both,s-out .55s ease var(--out) forwards}
+.cap{position:absolute;left:96px;top:322px;width:860px;font:400 var(--fs,72px)/1.1 Lora,serif;letter-spacing:-.03em}
+.cap>span{display:block;white-space:nowrap}
+.cap .l2{font-size:.74em;font-style:italic;margin-top:.12em}
+sup{font-size:.55em;vertical-align:.6em;line-height:0}
+.hl{background:linear-gradient(var(--marigold),var(--marigold)) 0 90%/0% 34% no-repeat;padding:0 .06em;margin:0 -.06em;animation:hl .6s var(--ease) var(--hd) both}
+.up{animation:up-in .7s var(--ease) var(--d) both}
+.card{position:absolute;left:90px;top:520px;width:900px;height:780px;border-radius:44px;overflow:hidden;background:#fff;
+  box-shadow:0 30px 70px rgba(20,50,80,.22),0 3px 10px rgba(0,0,0,.08);animation:card-in .7s var(--ease) var(--in) both}
+.card>svg{display:block;width:900px;height:780px;animation:kb var(--len) linear var(--in) both}
+.src{position:absolute;left:96px;width:860px;top:1326px;font:400 25px/1.35 Figtree,sans-serif;color:var(--graphite)}
+svg text{font-family:Figtree,sans-serif}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .5s var(--spring) var(--d) both}
+.popb{transform-box:fill-box;transform-origin:50% 100%;animation:pop .45s var(--spring) var(--d) both}
+.fade{animation:fade-in .5s ease var(--d) both}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .7s ease-out var(--d) both}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 3.6s linear var(--bd,0s) infinite both}
+.tw{animation:tw 1.4s ease-in-out var(--bd,0s) infinite alternate both}
+.flyl{animation:fly-l .75s var(--ease) var(--d) both}
+.grow{transform-box:fill-box;transform-origin:0 50%;animation:grow 2s ease-in-out var(--d) both}
+.stamp{transform-box:fill-box;transform-origin:center;animation:stamp .45s var(--spring) var(--d) both}
+.glow{transform-box:fill-box;transform-origin:center;animation:glow 1s ease-in-out var(--d) infinite alternate both}
+.rays{transform-box:fill-box;transform-origin:center;animation:spin 40s linear both}
+.fill-mint{animation:fill-mint .3s ease var(--d) both}
+
+/* fin */
+.portrait{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.end-name{position:absolute;left:0;right:0;top:1040px;display:flex;justify-content:center;align-items:center;gap:22px;
+  font:400 84px/1 Lora,serif;letter-spacing:-.04em;animation:up-in .7s var(--ease) var(--d) both}
+.end-name svg{width:96px;height:96px}
+.end-url{position:absolute;left:0;right:0;top:1146px;text-align:center;font:500 36px/1 Figtree,sans-serif;color:var(--graphite);animation:up-in .6s var(--ease) var(--d) both}
+.end-note{position:absolute;left:50%;top:1205px;translate:-50% 0;rotate:-3deg;background:var(--marigold);padding:22px 40px 26px;white-space:nowrap;
+  font:400 60px/1 Lora,serif;letter-spacing:-.03em;border-radius:4px 4px 26px 4px/4px 4px 10px 4px;
+  box-shadow:0 14px 30px rgba(20,50,80,.16),0 2px 4px rgba(0,0,0,.08);animation:pop .55s var(--spring) var(--d) both}
+.end-btn{position:absolute;left:50%;top:1330px;translate:-50% 0;display:inline-flex;align-items:center;gap:18px;background:var(--ink);color:#fff;
+  border-radius:999px;padding:26px 50px;font:700 48px/1 Figtree,sans-serif;white-space:nowrap;animation:pop .55s var(--spring) var(--d) both}
+.end-btn svg{width:44px;height:44px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
+@keyframes s-in{from{opacity:0}to{opacity:1}}
+@keyframes s-out{to{opacity:0}}
+@keyframes up-in{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes hl{from{background-size:0% 34%}to{background-size:100% 34%}}
+@keyframes card-in{from{opacity:0;transform:translateY(50px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes pop{0%{opacity:0;scale:.4}60%{opacity:1;scale:1.08}100%{opacity:1;scale:1}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes blink{0%,93%,100%{scale:1 1}96%{scale:1 .08}}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+@keyframes fly-l{from{opacity:0;translate:-520px -60px;rotate:-25deg}to{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes grow{from{scale:0 1}to{scale:1 1}}
+@keyframes stamp{0%{opacity:0;scale:2.2}55%{opacity:1;scale:.92}100%{opacity:1;scale:1}}
+@keyframes glow{from{opacity:.45;scale:.9}to{opacity:.95;scale:1.12}}
+@keyframes spin{from{rotate:0deg}to{rotate:360deg}}
+@keyframes fill-mint{from{fill:#fff}to{fill:#9bd8a9}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mk" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#030302"/><rect x="25" y="15.4" width="14" height="33.2" rx="2.4" fill="#ff4500"/><rect x="15.4" y="25" width="33.2" height="14" rx="2.4" fill="#ff4500"/></symbol>
+</defs></svg>
+<span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+<div class="mini" style="--fin:40.8s"><svg class="mark" aria-hidden="true"><use href="#mk"/></svg>Cap EuroMed</div>
+<div id="scenes"></div>
+
+<script>
+window.__duree = 48;
+// Débuts et fins des scènes (minutage de base, recalé ensuite sur la voix par __caler)
+const S = [[0, 6.5], [6.5, 12], [12, 17.5], [17.5, 24.5], [24.5, 30], [30, 35.5], [35.5, 41], [41, 48]];
+const f2 = (x) => (+x).toFixed(2);
+
+// ---------- moteur de mouvement (évalué à chaque image) ----------
+const MOT = [], EL = {};
+const $ = (id) => EL[id] || (EL[id] = document.getElementById(id));
+const tr = (id, v) => { const e = $(id); if (e) e.setAttribute('transform', v); };
+const op = (id, v) => { const e = $(id); if (e) e.setAttribute('opacity', v); };
+const sm = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+const seg = (t, a, b) => sm((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const sin = (t, hz, ph = 0) => Math.sin(2 * Math.PI * (hz * t + ph));
+const L1 = 97, L2 = 94; // bras (épaule -> coude), avant-bras (coude -> main)
+function ik(sx, hx, hy, out) {
+  const sy = -185;
+  let dx = hx - sx, dy = hy - sy, d = Math.hypot(dx, dy);
+  const dmax = L1 + L2 - 0.5, dmin = Math.abs(L1 - L2) + 2;
+  if (d > dmax) { dx *= dmax / d; dy *= dmax / d; d = dmax; }
+  if (d < dmin) { dx *= dmin / d; dy *= dmin / d; d = dmin; }
+  const phi = Math.atan2(-dx, dy);
+  const alpha = Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))));
+  let best = null;
+  for (const s of [1, -1]) {
+    const a = phi + s * alpha, ex = sx - L1 * Math.sin(a), ey = sy + L1 * Math.cos(a);
+    const th = Math.atan2(-(sx + dx - ex), sy + dy - ey);
+    const c = { a, b: th - a, ex };
+    if (!best || (out > 0 ? c.ex > best.ex : c.ex < best.ex)) best = c;
+  }
+  return [best.a * 180 / Math.PI, best.b * 180 / Math.PI];
+}
+function arm(id, side, fn) {
+  const sx = side === 'l' ? -70 : 70, out = side === 'l' ? -1 : 1;
+  MOT.push((t) => {
+    const [hx, hy] = fn(t), [a, b] = ik(sx, hx, hy, out);
+    tr(`${id}-${side}a`, `rotate(${a.toFixed(2)} ${sx} -185)`);
+    tr(`${id}-${side}f`, `rotate(${b.toFixed(2)} ${sx} -88)`);
+  });
+}
+function mouth(id, sched) {
+  MOT.push((t) => {
+    let cur = sched[0][1];
+    for (const [ts, s] of sched) if (t >= ts) cur = s;
+    for (const s of ['smile', 'grin', 'sad', 'open', 'neutral']) op(`${id}-m-${s}`, s === cur ? 1 : 0);
+  });
+}
+const motion = (fn) => MOT.push(fn);
+let SEED = 7;
+const rnd = () => ((SEED = (SEED * 16807) % 2147483647) / 2147483647);
+
+// ---------- personnage ----------
+function perso(id, o) {
+  const skin = o.skin, hair = o.hair || '#3a2419', top = o.top || '#ff8a5c', pants = o.pants || '#36435f';
+  const coat = !!o.coat, sleeve = coat ? '#ffffff' : top, sk = coat ? ' stroke="#d3d9e3" stroke-width="3"' : '';
+  const style = o.style || 'pony', bd = f2(o.bd || 0), m0 = o.mouth || 'smile';
+  const fringe = `<path d="M-61 -266C-66 -332-28 -350 6 -347C46 -344 70 -318 61 -266C52 -294 30 -305 4 -303C-24 -301-48 -292-61 -266Z" fill="${hair}"/>`;
+  const back = {
+    pony: `<g id="${id}-pt"><path d="M38 -300C92 -314 118 -246 99 -184C93 -162 72 -160 74 -186C82 -236 72 -276 34 -286Z" fill="${hair}"/></g><ellipse cx="0" cy="-282" rx="68" ry="70" fill="${hair}"/>`,
+    short: `<ellipse cx="0" cy="-286" rx="63" ry="60" fill="${hair}"/>`,
+    curly: `<ellipse cx="0" cy="-286" rx="70" ry="66" fill="${hair}"/>`,
+    bun: `<circle cx="0" cy="-352" r="30" fill="${hair}"/><ellipse cx="0" cy="-284" rx="66" ry="66" fill="${hair}"/>`,
+  }[style];
+  const front = {
+    pony: `<path d="M-62 -262C-70 -330-24 -354 10 -346C50 -338 72 -306 62 -264C54 -292 36 -304 16 -307C-2 -297-26 -292-42 -299C-53 -291-59 -278-62 -262Z" fill="${hair}"/><circle cx="47" cy="-302" r="7" fill="#ff4500"/>`,
+    short: fringe,
+    curly: [[-46, -300, 24], [-24, -326, 26], [4, -336, 27], [31, -325, 26], [51, -300, 23], [-58, -278, 15], [60, -278, 15]]
+      .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${hair}"/>`).join(''),
+    bun: fringe,
+  }[style];
+  const mo = (s) => (s === m0 ? 1 : 0);
+  const mouths =
+    `<path id="${id}-m-smile" opacity="${mo('smile')}" d="M-15 -233Q0 -219 15 -233" stroke="#6b2a1f" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+    `<path id="${id}-m-grin" opacity="${mo('grin')}" d="M-19 -236Q0 -208 19 -236Z" fill="#6b2a1f"/>` +
+    `<path id="${id}-m-sad" opacity="${mo('sad')}" d="M-14 -223Q0 -236 14 -223" stroke="#6b2a1f" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+    `<ellipse id="${id}-m-open" opacity="${mo('open')}" cx="0" cy="-229" rx="9" ry="12" fill="#6b2a1f"/>` +
+    `<path id="${id}-m-neutral" opacity="${mo('neutral')}" d="M-11 -229H11" stroke="#6b2a1f" stroke-width="5" stroke-linecap="round"/>`;
+  const glasses = o.glasses ? `<g fill="none" stroke="#2a2a2a" stroke-width="4"><circle cx="-22" cy="-262" r="17"/><circle cx="22" cy="-262" r="17"/><path d="M-5 -263h10"/></g>` : '';
+  const phones = o.headphones ? `<path d="M-66 -258C-74 -362 74 -362 66 -258" stroke="#2a2a2a" stroke-width="11" fill="none" stroke-linecap="round"/><rect x="-82" y="-286" width="24" height="48" rx="11" fill="#2a2a2a"/><rect x="58" y="-286" width="24" height="48" rx="11" fill="#2a2a2a"/>` : '';
+  const head = `<g id="${id}-h">${back}<rect x="-14" y="-228" width="28" height="36" rx="10" fill="${skin}"/>` +
+    `<circle cx="-58" cy="-262" r="12" fill="${skin}"/><circle cx="58" cy="-262" r="12" fill="${skin}"/>` +
+    `<ellipse cx="0" cy="-268" rx="60" ry="66" fill="${skin}"/>${front}` +
+    `<path d="M-33 -287Q-22 -293-11 -288M11 -288Q22 -293 33 -287" stroke="${hair}" stroke-width="4.5" fill="none" stroke-linecap="round"/>` +
+    `<g class="eye" style="--bd:${bd}s"><ellipse cx="-22" cy="-262" rx="6.5" ry="8.5" fill="#2b1d16"/><circle cx="-20" cy="-265" r="2.2" fill="#fff"/></g>` +
+    `<g class="eye" style="--bd:${bd}s"><ellipse cx="22" cy="-262" rx="6.5" ry="8.5" fill="#2b1d16"/><circle cx="24" cy="-265" r="2.2" fill="#fff"/></g>` +
+    `<path d="M1 -254Q5 -246-1 -243" stroke="rgba(0,0,0,.22)" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+    `<circle cx="-37" cy="-240" r="10" fill="#f0846f" opacity=".3"/><circle cx="37" cy="-240" r="10" fill="#f0846f" opacity=".3"/>` +
+    mouths + glasses + phones + `</g>`;
+  const legs = o.legs ? [-1, 1].map((s) => {
+    const x = s < 0 ? -52 : 4, sx = s < 0 ? -62 : -2;
+    return `<g id="${id}-${s < 0 ? 'l' : 'r'}l"><rect x="${x}" y="-14" width="48" height="206" rx="22" fill="${pants}"/>` +
+      `<path d="M${sx} 196a32 15 0 0 1 64 0v6h-64z" fill="#fff" stroke="#c6ccd6" stroke-width="3"/></g>`;
+  }).join('') : '';
+  const torso = `<path d="M-72 -196Q-86 -100-64 4H64Q86 -100 72 -196Q38 -216 0 -216Q-38 -216-72 -196Z" fill="${top}"/>` +
+    (coat ? '' : `<path d="M-40 -62H40L32 -18H-32Z" fill="rgba(0,0,0,.07)"/><path d="M-30 -208Q0 -186 30 -208" stroke="rgba(0,0,0,.16)" stroke-width="6" fill="none" stroke-linecap="round"/>` +
+      `<path d="M-12 -196V-160M12 -196V-160" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linecap="round"/>`);
+  const coatSvg = coat ? `<path d="M-80 -198Q-94 -90-78 62H78Q94 -90 80 -198Q40 -218 0 -218Q-40 -218-80 -198Z" fill="#fff" stroke="#d3d9e3" stroke-width="3"/>` +
+    `<path d="M-30 -210L0 -120L30 -210Z" fill="${top}"/><path d="M-30 -210L0 -120L30 -210M0 -120V62" stroke="#d3d9e3" stroke-width="3" fill="none"/>` +
+    `<rect x="24" y="-74" width="36" height="42" rx="7" fill="none" stroke="#d3d9e3" stroke-width="3"/><rect x="32" y="-88" width="7" height="24" rx="3" fill="#ff4500"/>` : '';
+  const steth = o.steth ? `<path d="M-34 -206C-46 -150-24 -112 0 -108C24 -112 46 -150 34 -206" stroke="#7d8591" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="0" cy="-104" r="12" fill="#b9c0ca" stroke="#7d8591" stroke-width="4"/>` : '';
+  const armSvg = (side) => {
+    const sx = side === 'l' ? -70 : 70, prop = (o.inHand && o.inHand[side]) ? o.inHand[side](sx) : '';
+    return `<g id="${id}-${side}a"><rect x="${sx - 17}" y="-200" width="34" height="118" rx="17" fill="${sleeve}"${sk}/>` +
+      `<g id="${id}-${side}f"><rect x="${sx - 15}" y="-102" width="30" height="104" rx="15" fill="${sleeve}"${sk}/>${prop}<circle cx="${sx}" cy="6" r="18" fill="${skin}"/></g></g>`;
+  };
+  return `<g id="${id}-b">${legs}<g id="${id}-u">${torso}${coatSvg}${steth}${armSvg('l')}${armSvg('r')}${o.front || ''}${head}</g></g>`;
+}
+const place = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+// respiration, clignement déjà en CSS ; petit balancement de la tête et de la queue de cheval
+function idle(id, ph = 0, amp = 1) {
+  motion((t) => {
+    tr(`${id}-u`, `translate(0 ${(1.6 * amp * sin(t, 0.35, ph)).toFixed(2)})`);
+    tr(`${id}-pt`, `rotate(${(4 * sin(t, 0.6, ph)).toFixed(2)} 40 -296)`);
+  });
+}
+const PHONE = (skin) => `<g id="PHONEID"><rect x="-38" y="-222" width="76" height="128" rx="13" fill="#25282e"/><rect x="-31" y="-214" width="62" height="108" rx="8" fill="#e9eef6"/>` +
+  `<rect x="-23" y="-200" width="46" height="11" rx="5.5" fill="#ff4500"/><rect x="-23" y="-181" width="38" height="8" rx="4" fill="#b8c2d1"/><rect x="-23" y="-166" width="42" height="8" rx="4" fill="#b8c2d1"/>` +
+  `<rect x="-23" y="-151" width="30" height="8" rx="4" fill="#b8c2d1"/><circle cx="-38" cy="-150" r="10" fill="${skin}"/><circle cx="38" cy="-150" r="10" fill="${skin}"/></g>`;
+
+const SK = { lea: '#dba27e', f1: '#8a5a3c', f2: '#f2cba8', men: '#c98f6b' };
+const scenes = [];
+const cap = (k, l1, l2, extra = '') => {
+  const t0 = S[k][0];
+  return `<div class="cap"><span class="up" style="--d:${f2(t0 + 0.3)}s">${l1}</span><span class="l2 up" style="--d:${f2(t0 + 1.3)}s">${l2}</span></div>${extra}`;
+};
+function scene(k, svgInner, caption, after = '') {
+  const [a, b] = S[k];
+  const tin = k === 0 ? -0.6 : a - 0.25; // la première scène est déjà là à la première image
+  scenes.push(`<section class="scene" style="--in:${f2(tin)}s;--out:${f2(b - 0.3)}s">${caption}` +
+    `<div class="card" style="--in:${f2(tin)}s;--len:${f2(b - a + 0.6)}s"><svg viewBox="0 0 900 780">${svgInner}</svg></div>${after}</section>`);
+}
+
+// ---------- 1. Les révisions de PASS ----------
+(() => {
+  const k = 0, t0 = S[k][0];
+  const stars = [[600, 120], [646, 206], [706, 112], [804, 250], [622, 262], [786, 196], [736, 168]]
+    .map(([x, y], i) => `<circle class="tw" style="--bd:${f2(i * 0.37)}s" cx="${x}" cy="${y}" r="${i % 2 ? 3 : 4}" fill="#fff"/>`).join('');
+  const cols = ['#ff8a5c', '#9bd8a9', '#b8caf5', '#f4b942', '#ffd8c7', '#7fb6e6', '#fde99b', '#c3a6f0', '#ff8a5c'];
+  let y = 528, books = '';
+  for (let i = 0; i < 9; i++) {
+    const h = 26 + (i * 7) % 10, w = 124 - (i % 3) * 12, x = 704 - w / 2 + (i % 2 ? 7 : -7);
+    y -= h;
+    books += `<g class="popb" style="--d:${f2(t0 + 0.6 + i * 0.3)}s"><rect x="${x}" y="${y}" width="${w}" height="${h - 2}" rx="5" fill="${cols[i]}"/>` +
+      `<rect x="${x + 12}" y="${y + (h - 2) / 2 - 3}" width="${w * 0.42}" height="6" rx="3" fill="rgba(255,255,255,.65)"/></g>`;
+  }
+  const mugs = [300, 350].map((x, i) => `<g class="popb" style="--d:${f2(t0 + 2 + i * 1.1)}s"><rect x="${x}" y="${486 - i * 4}" width="38" height="42" rx="8" fill="${i ? '#9bd8a9' : '#ffffff'}" stroke="#30333a" stroke-width="3"/>` +
+    `<path d="M${x + 38} ${496 - i * 4}h8a8 8 0 0 1 0 16h-8" fill="none" stroke="#30333a" stroke-width="3"/></g>`).join('');
+  const lea = perso('l1', { skin: SK.lea, bd: 0.4, inHand: { r: (sx) => `<rect x="${sx + 6}" y="-24" width="7" height="42" rx="3" fill="#30333a" transform="rotate(24 ${sx} 6)"/>` } });
+  const svg = `<rect width="900" height="780" fill="#dfe6f7"/><rect y="610" width="900" height="170" fill="#cfd8ee"/>` +
+    `<rect x="560" y="78" width="272" height="234" rx="18" fill="#fff"/><rect x="572" y="90" width="248" height="210" rx="10" fill="#2f3d72"/>${stars}` +
+    `<circle cx="762" cy="138" r="26" fill="#fdf0c2"/><circle cx="752" cy="132" r="5" fill="#f1dfa6"/><rect x="693" y="90" width="6" height="210" fill="#fff"/><rect x="572" y="192" width="248" height="6" fill="#fff"/>` +
+    `<circle cx="150" cy="150" r="74" fill="#fff" stroke="#30333a" stroke-width="8"/>` +
+    [0, 1, 2, 3].map((i) => `<rect x="147" y="86" width="6" height="14" rx="3" fill="#30333a" transform="rotate(${i * 90} 150 150)"/>`).join('') +
+    `<line id="s1-hh" x1="150" y1="150" x2="150" y2="112" stroke="#30333a" stroke-width="8" stroke-linecap="round"/>` +
+    `<line id="s1-mh" x1="150" y1="150" x2="150" y2="96" stroke="#ff4500" stroke-width="5" stroke-linecap="round"/><circle cx="150" cy="150" r="7" fill="#30333a"/>` +
+    `<path d="M310 360L180 528H470Z" fill="#fff6c9" opacity=".55"/>` +
+    place(430, 640, 1.2, lea) +
+    `<rect x="60" y="526" width="780" height="30" rx="10" fill="#b77a4c"/><rect x="92" y="556" width="716" height="240" fill="#a26a40"/>` +
+    `<rect x="122" y="590" width="300" height="70" rx="10" fill="#b77a4c"/><rect x="246" y="618" width="52" height="12" rx="6" fill="#8a5734"/>` +
+    `<path d="M190 528V430L300 350" stroke="#30333a" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<ellipse cx="190" cy="526" rx="48" ry="11" fill="#30333a"/><path d="M276 334L340 330L330 388Z" fill="#30333a"/>` +
+    `<path d="M380 522l120 -6l4 10l-120 6z" fill="#fff" stroke="#d5dbe5" stroke-width="2"/>` + books + mugs;
+  scene(k, svg, cap(k, 'Léa rêve d\'être <span class="hl" style="--hd:' + f2(t0 + 0.9) + 's">médecin.</span>', 'Après le bac, elle se lance en PASS.'));
+  arm('l1', 'l', (t) => {
+    const s = seg(t, t0 + 3.9, t0 + 4.3) * (1 - seg(t, t0 + 4.9, t0 + 5.3));
+    return [lerp(-42, -120, s), lerp(-90, -372, s)];
+  });
+  arm('l1', 'r', (t) => {
+    const s = seg(t, t0 + 3.9, t0 + 4.3) * (1 - seg(t, t0 + 4.9, t0 + 5.3));
+    return [lerp(38 + 7 * sin(t, 2.3), 120, s), lerp(-92 + 3 * sin(t, 4.6), -372, s)];
+  });
+  mouth('l1', [[0, 'smile'], [t0 + 3.95, 'open'], [t0 + 5.0, 'smile']]);
+  idle('l1', 0.1);
+  motion((t) => {
+    const s = seg(t, t0 + 3.9, t0 + 4.3) * (1 - seg(t, t0 + 4.9, t0 + 5.3));
+    tr('l1-h', `rotate(${f2(2.5 * sin(t, 0.4) - 7 * s)} 0 -205)`);
+    tr('s1-mh', `rotate(${f2(((t - t0) * 300) % 360)} 150 150)`);
+    tr('s1-hh', `rotate(${f2(((t - t0) * 25) % 360)} 150 150)`);
+  });
+})();
+
+// ---------- 2. Le résultat ----------
+(() => {
+  const k = 1, t0 = S[k][0];
+  const lea = perso('l2', { skin: SK.lea, bd: 1.1, mouth: 'neutral', front: PHONE(SK.lea).replace('PHONEID', 'l2-ph') });
+  const drops = Array.from({ length: 9 }, (_, i) => `<line id="s2-d${i}" x1="0" y1="0" x2="-4" y2="16" stroke="#7f93ad" stroke-width="5" stroke-linecap="round" opacity="0"/>`).join('');
+  const dots = Array.from({ length: 10 }, (_, i) => `<circle cx="${70 + i * 27}" cy="${716}" r="9.5" fill="${i < 7 ? '#b9c4d2' : '#ff4500'}"/>`).join('');
+  const svg = `<rect width="900" height="780" fill="#f4e7dc"/><path d="M0 560H900V780H0Z" fill="#ecdccd"/>` +
+    `<rect id="s2-dim" width="900" height="780" fill="#5a6b85" opacity="0"/>` +
+    `<g class="pop" style="--d:${f2(t0 + 2.3)}s">` +
+    `<rect x="438" y="236" width="210" height="44" rx="22" fill="#9aa8bc"/><circle cx="486" cy="240" r="40" fill="#9aa8bc"/><circle cx="548" cy="218" r="52" fill="#9aa8bc"/><circle cx="606" cy="244" r="38" fill="#9aa8bc"/></g>` +
+    drops + place(540, 900, 1.55, lea) +
+    `<g class="pop" style="--d:${f2(t0 + 0.8)}s"><rect x="128" y="48" width="652" height="124" rx="26" fill="#fff" stroke="#e3e7ee" stroke-width="2"/>` +
+    `<rect x="156" y="76" width="68" height="68" rx="18" fill="#ff4500"/><rect x="178" y="98" width="24" height="24" rx="4" fill="#fff"/>` +
+    `<text x="248" y="104" font-size="32" font-weight="700" fill="#030302">Résultats PASS</text>` +
+    `<text x="248" y="146" font-size="30" fill="#c0392b">Non admise en 2e année</text></g>` +
+    `<g class="pop" style="--d:${f2(t0 + 3.1)}s"><rect x="36" y="634" width="322" height="112" rx="22" fill="#fff" stroke="#e3e7ee" stroke-width="2"/>` +
+    `<text x="60" y="682" font-size="26" font-weight="700" fill="#030302">Comme 7 étudiants sur 10</text>${dots}</g>`;
+  scene(k, svg, cap(k, 'Des mois de travail…', 'et pas de place en 2<sup>e</sup> année.'),
+    `<p class="src up" style="--d:${f2(t0 + 3.3)}s">7 sur 10 : en 2022, 29,4 % des néo-bacheliers entrés en PASS sont passés en 2<sup>e</sup> année · ministère de l'Enseignement supérieur</p>`);
+  arm('l2', 'l', (t) => [-30, -150 + 10 * seg(t, t0 + 1.8, t0 + 2.4)]);
+  arm('l2', 'r', (t) => [30, -150 + 10 * seg(t, t0 + 1.8, t0 + 2.4)]);
+  mouth('l2', [[0, 'neutral'], [t0 + 1.7, 'sad']]);
+  motion((t) => {
+    const p = seg(t, t0 + 1.8, t0 + 2.4);
+    tr('l2-u', `translate(0 ${f2(10 * p + 1.4 * sin(t, 0.3))})`);
+    tr('l2-ph', `translate(0 ${f2(10 * p)})`);
+    tr('l2-h', `rotate(${f2(5 * p)} 0 -205)`);
+    tr('l2-pt', `rotate(${f2(3 * sin(t, 0.5))} 40 -296)`);
+    op('s2-dim', f2(0.12 * seg(t, t0 + 2.3, t0 + 3)));
+    for (let i = 0; i < 9; i++) {
+      const on = t > t0 + 2.55, y = 296 + (((t - t0) * 360 + i * 41) % 110), x = 468 + i * 19;
+      tr(`s2-d${i}`, `translate(${x} ${f2(y)})`);
+      op(`s2-d${i}`, on ? f2(Math.min(1, (t - t0 - 2.55) * 3) * (1 - ((y - 296) / 110) ** 3)) : 0);
+    }
+  });
+})();
+
+// ---------- 3. La découverte ----------
+(() => {
+  const k = 2, t0 = S[k][0];
+  const lea = perso('l3', { skin: SK.lea, bd: 2.2, mouth: 'neutral', front: PHONE(SK.lea).replace('PHONEID', 'l3-ph') });
+  const svg = `<rect width="900" height="780" fill="#ece6f7"/><rect x="600" y="120" width="210" height="160" rx="12" fill="#fff" opacity=".7"/>` +
+    `<rect x="50" y="470" width="800" height="230" rx="56" fill="#9fb7e8"/>` +
+    place(450, 800, 1.35, lea) +
+    `<rect x="20" y="640" width="860" height="170" rx="50" fill="#8aa6df"/><rect x="60" y="560" width="150" height="120" rx="34" fill="#fde99b" transform="rotate(-8 135 620)"/>` +
+    `<rect x="700" y="566" width="150" height="116" rx="34" fill="#ffd8c7" transform="rotate(7 775 624)"/>` +
+    `<g class="pop" style="--d:${f2(t0 + 1.8)}s"><circle class="glow" style="--d:${f2(t0 + 2.2)}s" cx="452" cy="192" r="72" fill="#fff3a8"/>` +
+    `<circle cx="452" cy="186" r="42" fill="#ffe066" stroke="#30333a" stroke-width="5"/><rect x="434" y="222" width="36" height="26" rx="6" fill="#9aa0a6" stroke="#30333a" stroke-width="4"/>` +
+    `<path d="M440 180q12 18 24 0" fill="none" stroke="#30333a" stroke-width="4" stroke-linecap="round"/>` +
+    [-60, -30, 0, 30, 60].map((a) => `<rect x="449" y="104" width="6" height="22" rx="3" fill="#ff4500" transform="rotate(${a} 452 186)"/>`).join('') + `</g>` +
+    `<g class="pop" style="--d:${f2(t0 + 2.4)}s"><circle cx="548" cy="300" r="13" fill="#fff"/><circle cx="574" cy="262" r="19" fill="#fff"/>` +
+    `<path d="M600 230C560 230 560 160 610 150C610 90 690 70 720 110C760 60 850 90 840 150C890 170 880 250 830 250C820 300 640 300 620 260C590 270 570 250 600 230Z" fill="#fff"/>` +
+    `<path class="draw" style="--d:${f2(t0 + 2.75)}s" d="M650 214Q720 120 790 168" pathLength="1" fill="none" stroke="#ff4500" stroke-width="5" stroke-linecap="round"/>` +
+    `<g class="pop" style="--d:${f2(t0 + 2.6)}s"><rect x="606" y="198" width="96" height="36" rx="18" fill="#030302"/><text x="654" y="223" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">France</text></g>` +
+    `<g class="pop" style="--d:${f2(t0 + 3.35)}s"><rect x="748" y="150" width="96" height="36" rx="18" fill="#ff4500"/><text x="796" y="175" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">Košice</text></g>` +
+    `<g class="pop" style="--d:${f2(t0 + 3.6)}s"><rect x="676" y="104" width="122" height="32" rx="16" fill="#9bd8a9"/><text x="737" y="126" font-size="18" font-weight="700" fill="#030302" text-anchor="middle">en anglais</text></g></g>`;
+  scene(k, svg, cap(k, 'Puis elle découvre…', 'la médecine en <span class="hl" style="--hd:' + f2(t0 + 2.2) + 's">Europe, en anglais.</span>'));
+  arm('l3', 'l', (t) => [-30, -168 + 3 * sin(t, 0.9)]);
+  arm('l3', 'r', (t) => [30, -168 + 3 * sin(t, 0.9)]);
+  mouth('l3', [[0, 'neutral'], [t0 + 1.9, 'grin']]);
+  motion((t) => {
+    const p = seg(t, t0 + 1.8, t0 + 2.3);
+    tr('l3-u', `translate(0 ${f2(1.4 * sin(t, 0.32) - 6 * p)})`);
+    tr('l3-ph', `translate(0 ${f2(3 * sin(t, 0.9) - 18)})`);
+    tr('l3-h', `rotate(${f2(4 - 9 * p + 1.5 * sin(t, 0.4))} 0 -205)`);
+    tr('l3-pt', `rotate(${f2(4 * sin(t, 0.6))} 40 -296)`);
+  });
+})();
+
+// ---------- 4. La préparation ----------
+(() => {
+  const k = 3, t0 = S[k][0];
+  const lea = perso('l4', { skin: SK.lea, bd: 0.7, headphones: true });
+  const men = perso('m4', { skin: SK.men, style: 'short', hair: '#1f1a17', top: '#7fb6e6', glasses: true, bd: 1.9 });
+  const row = (i, label) => {
+    const y = 486 + i * 52, d = t0 + 2.6 + i * 0.6;
+    return `<circle class="fill-mint" style="--d:${f2(d)}s" cx="512" cy="${y}" r="17" fill="#fff" stroke="#30333a" stroke-width="3"/>` +
+      `<path class="draw" style="--d:${f2(d)}s" pathLength="1" d="M504 ${y}l6 6 11-12" fill="none" stroke="#030302" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<text x="544" y="${y + 9}" font-size="26" font-weight="500" fill="#030302">${label}</text>`;
+  };
+  const svg = `<rect width="900" height="780" fill="#e4f3ea"/><rect x="60" y="70" width="300" height="200" rx="16" fill="#fff" opacity=".8"/>` +
+    `<rect x="70" y="80" width="280" height="180" rx="10" fill="#cfe9f7"/><circle cx="300" cy="130" r="26" fill="#ffe28a"/>` +
+    place(330, 660, 1.1, lea) +
+    `<rect x="0" y="560" width="900" height="30" fill="#c58a5c"/><rect x="0" y="590" width="900" height="190" fill="#b37a4d"/>` +
+    `<path d="M238 446h184l-12 116H250z" fill="#c9cfd8"/><circle cx="330" cy="500" r="12" fill="#e9edf2"/><rect x="200" y="556" width="260" height="10" rx="5" fill="#aeb6c2"/>` +
+    `<g class="flyl" style="--d:${f2(t0 + 1.6)}s"><g transform="rotate(-8 120 420)"><rect x="26" y="368" width="190" height="104" rx="14" fill="#9bd8a9"/><text x="121" y="430" font-size="28" font-weight="700" fill="#030302" text-anchor="middle">Biologie</text></g></g>` +
+    `<g class="flyl" style="--d:${f2(t0 + 2.05)}s"><g transform="rotate(6 140 530)"><rect x="40" y="482" width="190" height="104" rx="14" fill="#b8caf5"/><text x="135" y="544" font-size="28" font-weight="700" fill="#030302" text-anchor="middle">Chimie</text></g></g>` +
+    `<g class="pop" style="--d:${f2(t0 + 0.8)}s"><rect x="470" y="54" width="402" height="306" rx="24" fill="#fff" stroke="#e1e6ee" stroke-width="2"/>` +
+    `<circle cx="496" cy="78" r="7" fill="#ff7a6b"/><circle cx="518" cy="78" r="7" fill="#ffd166"/><circle cx="540" cy="78" r="7" fill="#9bd8a9"/>` +
+    `<clipPath id="cp4"><rect x="486" y="100" width="370" height="244" rx="14"/></clipPath><g clip-path="url(#cp4)"><rect x="486" y="100" width="370" height="244" fill="#dbe7fb"/>` +
+    `<rect x="740" y="120" width="96" height="70" rx="8" fill="#fff" opacity=".7"/>` + place(660, 430, 0.62, men) +
+    `<rect x="500" y="300" width="250" height="32" rx="16" fill="rgba(3,3,2,.6)"/><text x="625" y="322" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Équipe Cap EuroMed · Košice</text></g></g>` +
+    `<g class="pop" style="--d:${f2(t0 + 2.2)}s"><rect x="470" y="388" width="402" height="300" rx="24" fill="#fff" stroke="#e1e6ee" stroke-width="2"/>` +
+    `<text x="498" y="436" font-size="26" font-weight="700" fill="#030302">Ma préparation</text>` + row(0, 'Biologie') + row(1, 'Chimie') + row(2, 'Examens blancs') +
+    `<rect x="498" y="636" width="346" height="20" rx="10" fill="#e6ebf2"/><rect class="grow" style="--d:${f2(t0 + 2.4)}s" x="498" y="636" width="346" height="20" rx="10" fill="#ff4500"/></g>` +
+    `<g class="pop" style="--d:${f2(t0 + 4.6)}s"><g transform="rotate(-7 760 690)"><rect x="672" y="652" width="190" height="78" rx="6" fill="#fde99b"/>` +
+    `<text x="767" y="704" font-size="38" fill="#030302" text-anchor="middle" style="font-family:Lora,serif">Prête !</text></g></g>`;
+  scene(k, svg, cap(k, 'Elle prépare le <span class="hl" style="--hd:' + f2(t0 + 0.9) + 's">test d\'entrée,</span>', 'avec des étudiants passés par là.'));
+  arm('l4', 'l', (t) => [-34 + 4 * sin(t, 3.1), -100 + 3 * sin(t, 6.2)]);
+  arm('l4', 'r', (t) => [34 + 4 * sin(t, 3.1, 0.5), -100 + 3 * sin(t, 6.2, 0.3)]);
+  arm('m4', 'l', (t) => [-46, -60]);
+  arm('m4', 'r', (t) => [40 + 10 * sin(t, 0.7), -112 + 8 * sin(t, 1.1)]);
+  mouth('l4', [[0, 'smile'], [t0 + 4.4, 'grin']]);
+  motion((t) => {
+    const talk = t > t0 + 1 && t < t0 + 4.4 && sin(t, 4.2) > 0;
+    op('m4-m-open', talk ? 1 : 0); op('m4-m-smile', talk ? 0 : 1);
+    const nod = t > t0 + 1.2 && t < t0 + 4.6 ? 3 * sin(t, 0.9) : 0;
+    tr('l4-h', `rotate(${f2(nod)} 0 -205)`);
+    tr('l4-u', `translate(0 ${f2(1.4 * sin(t, 0.33))})`);
+    tr('l4-pt', `rotate(${f2(4 * sin(t, 0.6))} 40 -296)`);
+    tr('m4-u', `translate(0 ${f2(1.2 * sin(t, 0.4))})`);
+    tr('m4-h', `rotate(${f2(2 * sin(t, 0.5))} 0 -205)`);
+  });
+})();
+
+// ---------- 5. Le départ ----------
+(() => {
+  const k = 4, t0 = S[k][0];
+  const lea = perso('l5', { skin: SK.lea, bd: 1.5, legs: true, mouth: 'grin' });
+  const hills = (y0, col, w) => `<path d="M0 ${y0}` + Array.from({ length: 8 }, (_, i) => ` Q${i * 225 + 112} ${y0 - (i % 2 ? 60 : 110)} ${(i + 1) * 225} ${y0}`).join('') + ` V780H0Z" fill="${col}"/>`;
+  const tree = (x) => `<g><rect x="${x - 7}" y="560" width="14" height="70" rx="6" fill="#8a5a3c"/><circle cx="${x}" cy="540" r="42" fill="#7cc48a"/><circle cx="${x - 22}" cy="560" r="28" fill="#6fb97e"/></g>`;
+  const svg = `<defs><linearGradient id="sk5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bde3f6"/><stop offset="1" stop-color="#eef8fd"/></linearGradient></defs>` +
+    `<rect width="900" height="780" fill="url(#sk5)"/><circle cx="760" cy="200" r="54" fill="#ffd166"/>` +
+    `<g id="s5-cl"><ellipse cx="200" cy="190" rx="70" ry="24" fill="#fff"/><ellipse cx="240" cy="176" rx="46" ry="26" fill="#fff"/><ellipse cx="560" cy="250" rx="60" ry="20" fill="#fff"/><ellipse cx="1100" cy="170" rx="70" ry="24" fill="#fff"/><ellipse cx="1460" cy="250" rx="60" ry="20" fill="#fff"/></g>` +
+    `<g id="s5-far">${hills(520, '#cfe8c8', 1800)}</g>` +
+    `<g id="s5-trees">${[100, 400, 700, 1000, 1300].map(tree).join('')}</g>` +
+    `<rect y="640" width="900" height="140" fill="#a9d6a0"/><rect y="668" width="900" height="60" fill="#e9e1d3"/>` +
+    `<g id="s5-sign"><rect x="-6" y="520" width="12" height="150" rx="5" fill="#8a5a3c"/><path d="M-70 520h150l24 26-24 26h-150z" fill="#ff4500"/>` +
+    `<text x="10" y="556" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">Košice</text></g>` +
+    `<g id="s5-case"><path d="M250 560L268 458" stroke="#30333a" stroke-width="7" stroke-linecap="round"/><rect x="200" y="556" width="96" height="120" rx="16" fill="#3f63c9"/>` +
+    `<rect x="214" y="568" width="10" height="96" rx="5" fill="rgba(255,255,255,.35)"/><rect x="270" y="568" width="10" height="96" rx="5" fill="rgba(255,255,255,.35)"/>` +
+    `<circle cx="240" cy="600" r="13" fill="#fde99b"/><rect x="232" y="628" width="30" height="20" rx="4" fill="#ffd8c7"/>` +
+    `<g id="s5-w1"><circle cx="218" cy="684" r="10" fill="#30333a"/><rect x="214" y="676" width="8" height="16" fill="#9aa0a6"/></g>` +
+    `<g id="s5-w2"><circle cx="278" cy="684" r="10" fill="#30333a"/><rect x="274" y="676" width="8" height="16" fill="#9aa0a6"/></g></g>` +
+    `<ellipse id="s5-sh" cx="380" cy="688" rx="70" ry="12" fill="rgba(0,0,0,.12)"/>` + place(380, 490, 0.95, lea) +
+    `<rect x="34" y="34" width="832" height="72" rx="36" fill="#fff" opacity=".92"/><text x="70" y="80" font-size="26" font-weight="700" fill="#030302">France</text>` +
+    `<path d="M180 70H730" stroke="#ff4500" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>` +
+    `<text x="836" y="80" font-size="26" font-weight="700" fill="#ff4500" text-anchor="end">Košice</text>` +
+    `<g id="s5-plane"><path d="M14 0L-10 -9L-6 0L-10 9Z M-4 0L-14 -16H-8L4 0L-8 16H-14Z" fill="#030302"/></g>`;
+  scene(k, svg, cap(k, 'En septembre,', 'direction <span class="hl" style="--hd:' + f2(t0 + 1.7) + 's">Košice !</span>'));
+  const W = 1.6; // pas par seconde
+  arm('l5', 'l', (t) => [-118, -36]);
+  arm('l5', 'r', (t) => [72 + 46 * sin(t, W / 2), -8 - 10 * Math.abs(sin(t, W / 2))]);
+  motion((t) => {
+    const u = t - t0, ph = sin(t, W / 2);
+    tr('l5-ll', `rotate(${f2(16 * ph)} -28 -6)`);
+    tr('l5-rl', `rotate(${f2(-16 * ph)} 28 -6)`);
+    tr('l5-u', `translate(0 ${f2(-5 * Math.abs(ph))})`);
+    tr('l5-h', `rotate(${f2(2 * ph)} 0 -205)`);
+    tr('l5-pt', `rotate(${f2(8 * sin(t, W / 2, 0.25))} 40 -296)`);
+    tr('s5-far', `translate(${f2(-((u * 40) % 450))} 0)`);
+    tr('s5-trees', `translate(${f2(-((u * 170) % 300))} 0)`);
+    tr('s5-cl', `translate(${f2(-((u * 22) % 900))} 0)`);
+    tr('s5-sign', `translate(${f2(980 - Math.max(0, u - 2.2) * 260)} 0)`);
+    tr('s5-case', `translate(0 ${f2(-2 * Math.abs(ph))})`);
+    tr('s5-w1', `rotate(${f2(u * 720)} 218 684)`); tr('s5-w2', `rotate(${f2(u * 720)} 278 684)`);
+    tr('s5-plane', `translate(${f2(lerp(196, 714, seg(t, t0 + 0.4, t0 + 5.2)))} 70)`);
+  });
+})();
+
+// ---------- 6. La vie à Košice ----------
+(() => {
+  const k = 5, t0 = S[k][0];
+  const f1 = perso('a6', { skin: SK.f1, style: 'curly', hair: '#1c1512', coat: true, legs: true, top: '#9bd8a9', pants: '#2d3a5a', bd: 0.3 });
+  const lea = perso('l6', { skin: SK.lea, coat: true, legs: true, mouth: 'grin', bd: 1.2 });
+  const f2p = perso('b6', { skin: SK.f2, style: 'bun', hair: '#b5652f', coat: true, legs: true, top: '#b8caf5', pants: '#5a4a86', bd: 2.1,
+    inHand: { l: (sx) => `<rect x="${sx - 30}" y="-44" width="58" height="74" rx="6" fill="#ff8a5c"/><rect x="${sx - 22}" y="-30" width="40" height="8" rx="4" fill="#fff"/>` } });
+  const house = (x, w, h, col, roof) => `<rect x="${x}" y="${520 - h}" width="${w}" height="${h}" fill="${col}"/><path d="M${x - 6} ${520 - h}L${x + w / 2} ${470 - h}L${x + w + 6} ${520 - h}Z" fill="${roof}"/>` +
+    [0, 1].map((r) => [0, 1].map((c) => `<rect x="${x + 18 + c * (w - 60)}" y="${540 - h + r * 70}" width="24" height="34" rx="4" fill="#fff" opacity=".85"/>`).join('')).join('');
+  const bubble = (x, y, txt, d, col = '#fff') => `<g class="pop" style="--d:${f2(d)}s"><rect x="${x - 70}" y="${y - 32}" width="140" height="56" rx="28" fill="${col}" stroke="#e3e7ee" stroke-width="2"/>` +
+    `<path d="M${x - 10} ${y + 22}l8 18 12-18z" fill="${col}"/><text x="${x}" y="${y + 7}" font-size="28" font-weight="700" fill="#030302" text-anchor="middle">${txt}</text></g>`;
+  const svg = `<defs><linearGradient id="sk6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3c8"/><stop offset="1" stop-color="#fff6ec"/></linearGradient></defs>` +
+    `<rect width="900" height="780" fill="url(#sk6)"/>` +
+    `<g class="rays" style="--d:0s"><circle cx="110" cy="110" r="46" fill="#ffd166"/>${Array.from({ length: 10 }, (_, i) => `<rect x="107" y="30" width="6" height="22" rx="3" fill="#ffd166" transform="rotate(${i * 36} 110 110)"/>`).join('')}</g>` +
+    house(20, 124, 190, '#f6d7a7', '#e9a87c') + house(150, 116, 222, '#cfe3c3', '#9cc39a') + house(272, 112, 178, '#f3c5c0', '#e39a8f') + house(392, 118, 206, '#f8e3b3', '#e8b86d') +
+    `<g fill="#f0b49a"><rect x="530" y="300" width="250" height="220"/><path d="M520 300L655 236L790 300Z"/><rect x="600" y="150" width="62" height="370"/>` +
+    `<path d="M592 152L631 40L670 152Z"/><rect x="738" y="230" width="44" height="290"/><path d="M732 232L760 168L788 232Z"/></g>` +
+    `<circle cx="631" cy="350" r="22" fill="#f7cdb9"/><g fill="#f7cdb9">${[548, 700].map((x) => `<path d="M${x} 470v-70a14 14 0 0 1 28 0v70z"/>`).join('')}<path d="M617 250v-40a14 14 0 0 1 28 0v40z"/></g>` +
+    `<rect y="520" width="900" height="260" fill="#ecdccb"/><rect y="520" width="900" height="16" fill="#e2cdb8"/>` +
+    [220, 450, 680].map((x) => `<ellipse cx="${x}" cy="672" rx="62" ry="11" fill="rgba(0,0,0,.1)"/>`).join('') +
+    place(220, 512, 0.78, f1) + place(450, 512, 0.78, lea) + place(680, 512, 0.78, f2p) +
+    bubble(206, 128, 'Ahoj !', t0 + 0.9) + bubble(690, 128, 'Hi!', t0 + 1.4) + bubble(450, 104, 'Salut !', t0 + 1.9, '#fde99b');
+  scene(k, svg, cap(k, 'Des cours en <span class="hl" style="--hd:' + f2(t0 + 0.9) + 's">anglais,</span>', 'des amis du monde entier.'));
+  arm('a6', 'l', () => [-104, -8]);
+  arm('a6', 'r', (t) => (t > t0 + 0.6 ? [112 + 12 * sin(t, 1.6), -330 + 8 * sin(t, 1.6, 0.25)] : [104, -8]));
+  arm('l6', 'l', () => [-96, -16]);
+  arm('l6', 'r', (t) => [96 + 2 * sin(t, 0.4), -16]);
+  arm('b6', 'l', () => [-40, -90]);
+  arm('b6', 'r', () => [100, -12]);
+  mouth('a6', [[0, 'smile'], [t0 + 0.9, 'grin']]);
+  mouth('b6', [[0, 'smile'], [t0 + 1.4, 'grin']]);
+  idle('a6', 0.2); idle('l6', 0.5); idle('b6', 0.8);
+  motion((t) => { tr('l6-h', `rotate(${f2(3 * sin(t, 0.5))} 0 -205)`); tr('a6-h', `rotate(${f2(-3 * sin(t, 0.45))} 0 -205)`); });
+})();
+
+// ---------- 7. Le diplôme ----------
+(() => {
+  const k = 6, t0 = S[k][0];
+  const lea = perso('l7', { skin: SK.lea, coat: true, steth: true, legs: true, mouth: 'grin', bd: 0.9 });
+  SEED = 11;
+  const conf = Array.from({ length: 36 }, (_, i) => `<rect id="s7-c${i}" x="-6" y="-10" width="12" height="20" rx="3" fill="${['#ff4500', '#fde99b', '#9bd8a9', '#b8caf5', '#ffd8c7', '#f4b942'][i % 6]}" opacity="0"/>`).join('');
+  const CF = Array.from({ length: 36 }, () => [rnd() * 900, rnd() * 300, 120 + rnd() * 160, rnd() * 360, (rnd() - 0.5) * 600]);
+  const svg = `<rect width="900" height="780" fill="#fff2d8"/>` +
+    `<rect x="30" y="250" width="230" height="420" fill="#f9dcd5"/><rect x="30" y="230" width="230" height="30" fill="#f2c3b8"/>` +
+    [0, 1, 2].map((r) => [0, 1, 2].map((c) => `<rect x="${54 + c * 70}" y="${300 + r * 90}" width="42" height="52" rx="6" fill="#fff" opacity=".9"/>`).join('')).join('') +
+    `<rect x="110" y="150" width="70" height="70" rx="14" fill="#fff"/><rect x="138" y="160" width="14" height="50" rx="3" fill="#ff4500"/><rect x="120" y="178" width="50" height="14" rx="3" fill="#ff4500"/>` +
+    `<rect y="660" width="900" height="120" fill="#f4e1c0"/>` +
+    `<ellipse cx="390" cy="648" rx="72" ry="12" fill="rgba(0,0,0,.1)"/>` + place(390, 464, 0.9, lea) +
+    `<g id="s7-cap"><path d="M-64 -8L0 -36L64 -8L0 20Z" fill="#030302"/><rect x="-30" y="2" width="60" height="22" rx="4" fill="#030302"/><path d="M40 -6V26" stroke="#ffd166" stroke-width="4"/><circle cx="40" cy="30" r="6" fill="#ffd166"/></g>` +
+    `<g class="pop" style="--d:${f2(t0 + 2.1)}s"><g transform="rotate(3 690 330)"><rect x="520" y="200" width="340" height="250" rx="16" fill="#fffaf2" stroke="#e7dccb" stroke-width="3"/>` +
+    `<text x="690" y="262" font-size="34" fill="#030302" text-anchor="middle" style="font-family:Lora,serif">Diplôme de médecin</text>` +
+    `<text x="690" y="294" font-size="15" font-weight="700" fill="#41413f" text-anchor="middle" letter-spacing="3">UNION EUROPÉENNE</text>` +
+    `<rect x="580" y="318" width="220" height="10" rx="5" fill="#ebe2d4"/><rect x="600" y="340" width="180" height="10" rx="5" fill="#ebe2d4"/></g>` +
+    `<g class="stamp" style="--d:${f2(t0 + 2.9)}s"><g transform="rotate(-9 700 404)"><rect x="536" y="372" width="328" height="66" rx="12" fill="rgba(255,250,242,.9)" stroke="#ff4500" stroke-width="6"/>` +
+    `<text x="700" y="414" font-size="24" font-weight="700" fill="#ff4500" text-anchor="middle">RECONNU EN FRANCE ✓</text></g></g></g>` + conf;
+  scene(k, svg, cap(k, 'Des années plus tard,', 'un diplôme <span class="hl" style="--hd:' + f2(t0 + 2.3) + 's">reconnu en France.</span>'),
+    `<p class="src up" style="--d:${f2(t0 + 3.2)}s">Reconnaissance automatique des diplômes de médecin entre pays de l'Union européenne · directive 2005/36/CE</p>`);
+  const up = (t) => seg(t, t0 + 0.5, t0 + 0.8) * (1 - seg(t, t0 + 1.7, t0 + 2.1));
+  arm('l7', 'l', (t) => [lerp(-98, -124, up(t)), lerp(-14, -352, up(t))]);
+  arm('l7', 'r', (t) => [lerp(98, 124, up(t)), lerp(-14, -352, up(t))]);
+  idle('l7', 0.3);
+  motion((t) => {
+    const u = t - (t0 + 0.75), hx = 390, hy = 464 - 335 * 0.9;
+    if (u < 0) tr('s7-cap', `translate(${hx} ${f2(hy)})`);
+    else tr('s7-cap', `translate(${f2(hx + 120 * u)} ${f2(hy - 700 * u + 60 * u * u)}) rotate(${f2(u * 540)})`);
+    for (let i = 0; i < 36; i++) {
+      const [x, y0, v, r0, vr] = CF[i], u2 = t - (t0 + 1.0) - (i % 6) * 0.05;
+      if (u2 < 0) { op(`s7-c${i}`, 0); continue; }
+      op(`s7-c${i}`, 1);
+      tr(`s7-c${i}`, `translate(${f2(x + 24 * Math.sin(u2 * 3 + i))} ${f2(-40 - y0 + v * u2 * 2.2)}) rotate(${f2(r0 + vr * u2)})`);
+    }
+  });
+})();
+
+// ---------- 8. Et toi ? ----------
+(() => {
+  const k = 7, t0 = S[k][0], [a, b] = S[k];
+  const lea = perso('l8', { skin: SK.lea, mouth: 'grin', bd: 0.6 });
+  scenes.push(`<section class="scene" style="--in:${f2(a - 0.25)}s;--out:99s">` +
+    `<div class="cap" style="top:330px"><span class="up" style="--d:${f2(t0 + 0.2)}s;font-size:120px">Et <span class="hl" style="--hd:${f2(t0 + 0.7)}s">toi&#8239;?</span></span></div>` +
+    `<svg class="portrait" viewBox="0 0 1080 1920"><defs><clipPath id="cp8"><circle cx="540" cy="770" r="232"/></clipPath></defs>` +
+    `<g class="pop" style="--d:${f2(t0 + 0.35)}s"><circle cx="540" cy="770" r="246" fill="#fff"/><circle cx="540" cy="770" r="232" fill="#fde99b"/>` +
+    `<g clip-path="url(#cp8)">${place(540, 1000, 1.22, lea)}</g></g></svg>` +
+    `<div class="end-name" style="--d:${f2(t0 + 1.2)}s"><svg aria-hidden="true"><use href="#mk"/></svg>Cap EuroMed</div>` +
+    `<p class="end-url" style="--d:${f2(t0 + 1.45)}s">cap-euromed.fr</p>` +
+    `<span class="end-note" style="--d:${f2(t0 + 1.9)}s">Premier échange gratuit</span>` +
+    `<span class="end-btn" style="--d:${f2(t0 + 2.6)}s"><svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>Lien en bio</span></section>`);
+  arm('l8', 'l', () => [-92, -14]);
+  arm('l8', 'r', (t) => [112 + 14 * sin(t, 1.5), -326 + 10 * sin(t, 1.5, 0.25)]);
+  idle('l8', 0.1);
+  motion((t) => tr('l8-h', `rotate(${f2(4 * sin(t, 0.75))} 0 -205)`));
+})();
+
+document.getElementById('scenes').innerHTML = scenes.join('');
+
+// ---------- recalage sur la voix ----------
+let ANC = null;
+const conv = (x) => {
+  if (!ANC) return x;
+  for (let i = 1; i < ANC.length; i++) { const [o0, n0] = ANC[i - 1], [o1, n1] = ANC[i]; if (x <= o1) return n0 + ((x - o0) * (n1 - n0)) / (o1 - o0); }
+  const [o, n] = ANC[ANC.length - 1]; return n + (x - o);
+};
+const inv = (y) => {
+  if (!ANC) return y;
+  for (let i = 1; i < ANC.length; i++) { const [o0, n0] = ANC[i - 1], [o1, n1] = ANC[i]; if (y <= n1) return o0 + ((y - n0) * (o1 - o0)) / (n1 - n0); }
+  const [o, n] = ANC[ANC.length - 1]; return o + (y - n);
+};
+window.__caler = (a) => {
+  ANC = a;
+  for (const el of document.querySelectorAll('[style]')) {
+    for (const v of ['--in', '--out', '--d', '--hd', '--fin']) {
+      const val = el.style.getPropertyValue(v).trim();
+      if (val.endsWith('s')) el.style.setProperty(v, conv(parseFloat(val)).toFixed(3) + 's');
+    }
+  }
+  window.__duree = a[a.length - 1][1];
+};
+window.__tick = (ms) => { const t = inv(ms / 1000); for (const f of MOT) f(t); };
+window.__fit = () => {
+  for (const h of document.querySelectorAll('.cap')) {
+    let fs = parseFloat(getComputedStyle(h).fontSize);
+    const trop = () => [...h.children].some((l) => l.scrollWidth > 860);
+    while (trop() && fs > 44) { fs -= 2; h.style.setProperty('--fs', fs + 'px'); }
+  }
+};
+window.__tick(0);
+</script>
+</body></html>

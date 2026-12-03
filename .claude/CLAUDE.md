@@ -47,6 +47,10 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   (repérés avec `silencedetect`, voir l'en-tête du script). Voix ElevenLabs : étiqueter « contenu IA » en publiant.
   `video-chiffres.html` (`--page video-chiffres.html`, 32 s) : vidéo « chiffres clés » (5 000 étudiants à l'étranger, PASS,
   dentistes, médecins, diplôme UE) ; chaque chiffre a sa source à l'écran, à revérifier avant de réutiliser la vidéo.
+  `video-histoire.html` (`--page video-histoire.html`, 48 s) : histoire animée « Léa, de la PASS à Košice », 8 scènes avec
+  personnages SVG articulés (bras par cinématique inverse, mouvements calculés image par image dans `__tick`).
+  Pour la voix, laisser 1 à 2,5 s de silence entre les paragraphes (scènes de 5 à 7 s, retour de l'utilisateur :
+  les écrans trop rapides ne retiennent pas) puis caler les scènes avec `--ancres`.
 
 ## Notes de travail (non publiées)
 - `.claude/notes/plan-reseaux-sociaux.md` : plan réseaux sociaux mis de côté. Le ressortir dès que l'utilisateur parle de
