@@ -45,6 +45,8 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   en MP4 (`node rendu-video.js`, ou `--images 3,8,13` pour vérifier des images). Le MP4 n'est pas commité (refaisable).
   Voix off : `--voix fichier.mp3 --retard 0.25 --ancres "ancien:nouveau,…"` recale les écrans sur les débuts de phrase
   (repérés avec `silencedetect`, voir l'en-tête du script). Voix ElevenLabs : étiqueter « contenu IA » en publiant.
+  `video-chiffres.html` (`--page video-chiffres.html`, 32 s) : vidéo « chiffres clés » (5 000 étudiants à l'étranger, PASS,
+  dentistes, médecins, diplôme UE) ; chaque chiffre a sa source à l'écran, à revérifier avant de réutiliser la vidéo.
 
 ## Notes de travail (non publiées)
 - `.claude/notes/plan-reseaux-sociaux.md` : plan réseaux sociaux mis de côté. Le ressortir dès que l'utilisateur parle de

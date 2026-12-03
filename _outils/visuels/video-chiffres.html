@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<!-- Vidéo « chiffres clés » 1080x1920 (TikTok, Reels). Rendu image par image par rendu-video.js --page video-chiffres.html.
+     Animations CSS (mises en pause et réglées par le rendu) + compteurs mis à jour par window.__tick(ms).
+     Zones à garder libres : haut (< 230 px), bas (> 1460 px), bord droit (> 930 px) sous l'interface des applis.
+     Chiffres et sources : voir les lignes « src » de chaque écran (vérifiés en décembre 2026). -->
+<style>
+@font-face{font-family:"Lora";src:url(../../assets/fonts/lora-400.woff2) format("woff2");font-weight:400;font-style:normal}
+@font-face{font-family:"Lora";src:url(../../assets/fonts/lora-400i.woff2) format("woff2");font-weight:400;font-style:italic}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-700.woff2) format("woff2");font-weight:700}
+:root{--ink:#030302;--graphite:#41413f;--papaya:#ff4500;--marigold:#fde99b;--mint:#9bd8a9;--peri:#b8caf5;--blush:#ffd8c7;--sky:#9ed4ef;
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.5,.5,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{position:relative;font-family:Figtree,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 .035'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,#a3d4ee 0%,#c6e7f6 50%,#daf0fa 100%)}
+.cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0));animation:drift 32s linear both}
+.cloud.c1{width:1100px;height:560px;right:-380px;top:-120px}
+.cloud.c2{width:900px;height:480px;left:-360px;top:900px;animation-direction:reverse}
+.cloud.c3{width:800px;height:420px;right:-300px;bottom:-140px}
+@keyframes drift{from{translate:0 0}to{translate:-150px 0}}
+
+.mini{position:absolute;left:96px;top:236px;display:flex;align-items:center;gap:16px;font:400 44px/1 Lora,serif;letter-spacing:-.035em;
+  animation:fade-in .6s var(--ease) .1s both,fade-out .4s ease-in var(--fin,27.4s) forwards}
+.mark{width:1.3em;height:1.3em;flex:none;display:block}
+.scene{position:absolute;inset:0;animation:hide .01s linear var(--out) both}
+
+/* textes */
+.h{position:absolute;left:96px;width:840px;font:400 var(--fs,96px)/1.06 Lora,serif;letter-spacing:-.035em}
+.h>span{display:block;white-space:nowrap}
+.h em{font-style:italic}
+.big{position:absolute;left:90px;font:400 var(--fs,230px)/1 Lora,serif;letter-spacing:-.05em;white-space:nowrap;animation:pop .6s var(--spring) var(--d) both}
+.big b{font-weight:400;color:var(--papaya)}
+.lead{position:absolute;left:100px;font:500 52px/1 Figtree,sans-serif;letter-spacing:-.01em}
+.hl{background:linear-gradient(var(--marigold),var(--marigold)) 0 90%/0% 34% no-repeat;padding:0 .06em;margin:0 -.06em;animation:hl .55s var(--ease) var(--hd) both}
+.up{animation:up-in .7s var(--ease) var(--d) both}
+.pop{animation:pop .55s var(--spring) var(--d) both}
+.src{position:absolute;left:96px;width:830px;font:400 26px/1.35 Figtree,sans-serif;color:var(--graphite)}
+.pill{position:absolute;left:96px;display:inline-flex;align-items:center;gap:16px;background:#fff;border-radius:999px;padding:18px 30px;
+  font:500 40px/1 Figtree,sans-serif;box-shadow:0 8px 20px rgba(20,50,80,.12)}
+.pill::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--papaya)}
+sup{font-size:.55em;vertical-align:.6em;line-height:0}
+
+/* volets de transition */
+/* --w = instant où le volet couvre tout l'écran (le changement d'écran se fait à ce moment-là) */
+.wipe{position:absolute;top:-120px;left:-160px;width:1400px;height:2160px;background:var(--c);z-index:50;
+  animation:wipe .8s linear calc(var(--w) - .4s) both}
+.wipe svg{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;animation:spin .8s ease-in-out calc(var(--w) - .4s) both}
+
+/* carte (écran 1) */
+.map{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.arc{fill:none;stroke:var(--papaya);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.75;animation:draw .6s ease-out var(--d) both}
+.dot{fill:#fff;stroke:var(--papaya);stroke-width:5;transform-box:fill-box;transform-origin:center;animation:pop .45s var(--spring) var(--d) both}
+.dot.ko{fill:var(--papaya);stroke:#fff;stroke-width:6}
+.home{fill:var(--ink);transform-box:fill-box;transform-origin:center;animation:pop .45s var(--spring) var(--d) both}
+.ring{fill:none;stroke:var(--ink);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:ring 1.4s ease-out var(--d) infinite both}
+.plane{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;offset-rotate:auto;animation:fly .8s ease-in-out var(--d) both}
+.plane svg{width:34px;height:34px;rotate:45deg;fill:var(--papaya);stroke:#fff;stroke-width:1.2;stroke-linejoin:round}
+.lbl{position:absolute;font:500 28px/1 Figtree,sans-serif;background:#fff;border-radius:999px;padding:9px 16px;white-space:nowrap;
+  box-shadow:0 6px 14px rgba(20,50,80,.12);animation:pop .4s var(--spring) var(--d) both}
+.lbl.ko{background:var(--papaya);color:#fff}
+.lbl.t{translate:-50% -100%}.lbl.b{translate:-50% 0}.lbl.l{translate:-100% -50%}
+
+/* silhouettes (écrans 2 et 4) */
+.grid{position:absolute;left:96px;width:830px;display:grid;grid-template-columns:repeat(5,120px);gap:26px 52px}
+.pp{position:relative;width:120px;height:144px;color:var(--ink);animation:pop .45s var(--spring) var(--d) both}
+.pp.off{animation:pop .45s var(--spring) var(--d) both,off .4s ease var(--dd) forwards}
+.pp.on{animation:pop .45s var(--spring) var(--d) both,on .35s ease var(--dd) forwards}
+.pp>svg{width:100%;height:100%;fill:currentColor}
+.badge{position:absolute;right:-12px;top:-10px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  box-shadow:0 4px 10px rgba(20,50,80,.18);animation:pop .4s var(--spring) var(--b) both}
+.badge svg{width:30px;height:30px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.badge.ok{background:var(--mint)}
+.badge.go{background:var(--marigold)}
+.badge.go svg{fill:var(--ink);stroke:none;width:30px;height:30px}
+
+/* anneau (écran 3) */
+.donut{position:absolute;left:50%;width:380px;height:380px;translate:-50% 0;animation:pop .5s var(--spring) var(--d) both}
+.donut svg{width:100%;height:100%;rotate:-90deg}
+.track{fill:none;stroke:rgba(255,255,255,.75);stroke-width:46}
+.fill{fill:none;stroke:var(--papaya);stroke-width:46;stroke-dasharray:100 100;animation:donut 1.3s cubic-bezier(.3,.7,.3,1) var(--a) both}
+.donut .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .n{font:400 70px/1 Lora,serif;letter-spacing:-.04em}
+.donut small{margin-top:10px;font:500 23px/1.2 Figtree,sans-serif;color:var(--graphite)}
+
+/* diplôme et tampons (écran 5) */
+.doc{position:absolute;left:96px;width:830px;height:470px;background:#fffaf2;border-radius:18px;padding:44px 50px;rotate:-1.5deg;
+  box-shadow:0 24px 60px rgba(20,50,80,.2),0 2px 6px rgba(0,0,0,.08);animation:up-in .7s var(--ease) var(--d) both}
+.doc::before{content:"";position:absolute;inset:16px;border:3px double rgba(3,3,2,.22);border-radius:10px}
+.doc .t{font:400 56px/1 Lora,serif;letter-spacing:-.03em;text-align:center}
+.doc .st{margin-top:12px;font:500 24px/1 Figtree,sans-serif;letter-spacing:.24em;text-transform:uppercase;text-align:center;color:var(--graphite)}
+.bar{height:15px;border-radius:8px;background:rgba(3,3,2,.1);margin:20px auto 0}
+.stp{position:absolute;padding:10px 18px;border:5px solid var(--sc,var(--graphite));color:var(--sc,var(--graphite));border-radius:12px;
+  font:700 40px/1 Figtree,sans-serif;letter-spacing:.04em;rotate:var(--r);background:rgba(255,250,242,.75);animation:stamp .45s var(--spring) var(--d) both}
+.stp.fr{--sc:var(--papaya);font-size:64px;padding:14px 28px;border-width:7px}
+
+/* chemin (écran 6) */
+.sw{position:relative;display:inline-block}
+.sw svg{position:absolute;left:-4%;top:48%;width:108%;height:.42em;overflow:visible}
+.sw path{fill:none;stroke:var(--papaya);stroke-width:9;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .45s ease-out var(--d) both}
+.route{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.rmask{fill:none;stroke:#fff;stroke-width:40;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s ease-in-out var(--d) both}
+.rdots{fill:none;stroke:var(--papaya);stroke-width:13;stroke-linecap:round;stroke-dasharray:0 30}
+.stop{position:absolute;font:700 34px/1 Figtree,sans-serif;padding:14px 24px;border-radius:999px;background:#fff;color:var(--graphite);
+  box-shadow:0 6px 14px rgba(20,50,80,.12);translate:-50% -50%;animation:pop .45s var(--spring) var(--d) both}
+.stop.eu{background:var(--marigold);color:var(--ink)}
+.goal{position:absolute;width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;translate:-50% -50%;
+  box-shadow:0 14px 30px rgba(20,50,80,.18);animation:pop .55s var(--spring) var(--d) both}
+.goal svg{width:84px;height:84px;fill:none;stroke:var(--papaya);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.goal-l{position:absolute;font:500 34px/1 Figtree,sans-serif;translate:-50% 0;white-space:nowrap;animation:up-in .5s var(--ease) var(--d) both}
+
+/* fin */
+.note{display:inline-block;padding:20px 34px 22px;font:400 64px/1 Lora,serif;letter-spacing:-.03em;rotate:var(--r);
+  border-radius:4px 4px 26px 4px/4px 4px 10px 4px;box-shadow:0 14px 30px rgba(20,50,80,.16),0 2px 4px rgba(0,0,0,.08);
+  background-image:linear-gradient(160deg,rgba(255,255,255,.4),rgba(255,255,255,0) 45%)}
+.end-mark{position:absolute;left:50%;top:400px;width:190px;height:190px;translate:-50% 0;animation:pop .6s var(--spring) var(--d) both}
+.end-name{position:absolute;left:0;right:0;top:640px;text-align:center;font:400 124px/1 Lora,serif;letter-spacing:-.04em;animation:up-in .7s var(--ease) var(--d) both}
+.end-sub{position:absolute;left:0;right:0;top:800px;text-align:center;font:500 42px/1 Figtree,sans-serif;color:var(--graphite);animation:up-in .7s var(--ease) var(--d) both}
+.end-note{position:absolute;left:50%;top:920px;translate:-50% 0;background-color:var(--marigold);font-size:66px;padding:26px 44px 30px;white-space:nowrap;
+  animation:pop .55s var(--spring) var(--d) both}
+.end-btn{position:absolute;left:50%;top:1150px;translate:-50% 0;display:inline-flex;align-items:center;gap:18px;background:var(--ink);color:#fff;
+  border-radius:999px;padding:30px 52px;font:700 50px/1 Figtree,sans-serif;white-space:nowrap;animation:pop .55s var(--spring) var(--d) both}
+.end-btn svg{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.end-url{position:absolute;left:0;right:0;top:1300px;text-align:center;font:500 44px/1 Figtree,sans-serif;animation:up-in .6s var(--ease) var(--d) both}
+
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
+@keyframes hide{to{opacity:0;visibility:hidden}}
+@keyframes up-in{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;scale:.5}60%{opacity:1;scale:1.08}100%{opacity:1;scale:1}}
+@keyframes hl{from{background-size:0% 34%}to{background-size:100% 34%}}
+@keyframes wipe{0%{transform:translateX(110%) skewX(-8deg);animation-timing-function:cubic-bezier(.6,0,.4,1)}42%,58%{transform:translateX(0) skewX(-8deg);animation-timing-function:cubic-bezier(.6,0,.4,1)}100%{transform:translateX(-110%) skewX(-8deg)}}
+@keyframes spin{from{transform:skewX(8deg) rotate(-120deg)}to{transform:skewX(8deg) rotate(120deg)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ring{0%{opacity:.7;scale:1}100%{opacity:0;scale:2.6}}
+@keyframes fly{0%{offset-distance:0%;opacity:0}15%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes off{to{color:#a9bccb;scale:.88}}
+@keyframes on{to{color:var(--papaya);scale:1.12}}
+@keyframes donut{from{stroke-dashoffset:100}to{stroke-dashoffset:49.7}}
+@keyframes stamp{0%{opacity:0;scale:2.2}55%{opacity:1;scale:.92}100%{opacity:1;scale:1}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mk" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#030302"/><rect x="25" y="15.4" width="14" height="33.2" rx="2.4" fill="#ff4500"/><rect x="15.4" y="25" width="33.2" height="14" rx="2.4" fill="#ff4500"/></symbol>
+  <symbol id="mkw" viewBox="0 0 64 64"><rect x="25" y="15.4" width="14" height="33.2" rx="2.4" fill="#fff"/><rect x="15.4" y="25" width="33.2" height="14" rx="2.4" fill="#fff"/></symbol>
+  <symbol id="pers" viewBox="0 0 40 48"><circle cx="20" cy="11" r="9"/><path d="M3 47c0-10.5 7.6-18 17-18s17 7.5 17 18z"/></symbol>
+  <symbol id="doc" viewBox="0 0 40 48"><circle cx="20" cy="11" r="9"/><path d="M3 47c0-10.5 7.6-18 17-18s17 7.5 17 18z"/><path d="M18.2 33h3.6v3.2H25v3.6h-3.2V43h-3.6v-3.2H15v-3.6h3.2z" fill="#fff"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="steth" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+</defs></svg>
+
+<span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+<div class="mini" style="--fin:27.4s"><svg class="mark" aria-hidden="true"><use href="#mk"/></svg>Cap EuroMed</div>
+
+<!-- 1. Plus de 5 000 (0 – 5,2 s) -->
+<section class="scene" id="s1" style="--out:5.2s">
+  <p class="lead up" style="top:330px;--d:.15s">Plus de</p>
+  <p class="big" style="top:388px;--d:.25s"><span data-count data-to="5000" data-start=".3" data-dur="1.6">0</span></p>
+  <h1 class="h" style="top:640px;--fs:80px">
+    <span class="up" style="--d:.8s">étudiants français</span>
+    <span class="up" style="--d:1s">font médecine</span>
+    <span class="up" style="--d:1.2s"><em><span class="hl" style="--hd:1.6s">à l'étranger.</span></em></span>
+  </h1>
+  <p class="src up" style="top:905px;--d:1.9s">Estimation basse, tous cycles confondus · enquête du Quotidien du Médecin, 2024</p>
+  <svg class="map" id="map" viewBox="0 0 1080 1920"></svg>
+  <div id="map-html"></div>
+</section>
+
+<!-- 2. 7 sur 10 (5,2 – 10,2 s) -->
+<section class="scene" style="--out:10.2s">
+  <span class="pill up" style="top:330px;--d:5.35s">Pourquoi&#8239;?</span>
+  <p class="h up" style="top:455px;--fs:96px;--d:5.5s">En PASS,</p>
+  <p class="big" style="top:560px;--fs:210px;--d:5.7s"><b>7</b> sur 10</p>
+  <h2 class="h" style="top:790px;--fs:76px">
+    <span class="up" style="--d:5.95s">ne passent pas</span>
+    <span class="up" style="--d:6.1s"><em>en 2<sup>e</sup> année.</em></span>
+  </h2>
+  <div class="grid" id="g7" style="top:1000px"></div>
+  <p class="src up" style="top:1365px;--d:8.1s">Taux de passage en 2<sup>e</sup> année des néo-bacheliers entrés en PASS en 2022 : 29,4 % · ministère de l'Enseignement supérieur</p>
+</section>
+
+<!-- 3. 1 dentiste sur 2 (10,2 – 15,4 s) -->
+<section class="scene" style="--out:15.4s">
+  <span class="pill up" style="top:330px;--d:10.35s">Partir, c'est devenu courant</span>
+  <p class="h up" style="top:455px;--fs:90px;--d:10.5s">En 2022,</p>
+  <p class="big" style="top:555px;--fs:210px;--d:10.7s"><b>1</b> sur 2</p>
+  <h2 class="h" style="top:785px;--fs:72px">
+    <span class="up" style="--d:10.95s">nouveaux dentistes</span>
+    <span class="up" style="--d:11.1s"><em>a un <span class="hl" style="--hd:11.5s">diplôme étranger.</span></em></span>
+  </h2>
+  <div class="donut" style="top:965px;--d:11.3s;--a:11.45s">
+    <svg viewBox="0 0 400 400"><circle class="track" cx="200" cy="200" r="160"/><circle class="fill" cx="200" cy="200" r="160" pathLength="100"/></svg>
+    <div class="c"><span class="n" data-count data-to="50.3" data-dec="1" data-suffix="&#8239;%" data-start="11.45" data-dur="1.3">0</span><small>diplômés<br>hors de France</small></div>
+  </div>
+  <p class="src up" style="top:1365px;--d:12.6s">Chirurgiens-dentistes nouvellement inscrits à l'Ordre en 2022 · données de l'Ordre relayées par Dynamique Dentaire</p>
+</section>
+
+<!-- 4. 1 médecin sur 10 (15,4 – 19,8 s) -->
+<section class="scene" style="--out:19.8s">
+  <span class="pill up" style="top:330px;--d:15.55s">Chez les médecins</span>
+  <p class="h up" style="top:455px;--fs:90px;--d:15.7s">Plus de</p>
+  <p class="big" style="top:555px;--fs:210px;--d:15.9s"><b>1</b> sur 10</p>
+  <h2 class="h" style="top:785px;--fs:72px">
+    <span class="up" style="--d:16.15s">en France</span>
+    <span class="up" style="--d:16.3s"><em>a un <span class="hl" style="--hd:16.7s">diplôme étranger.</span></em></span>
+  </h2>
+  <div class="grid" id="g10" style="top:1000px"></div>
+  <p class="src up" style="top:1365px;--d:17.7s">Médecins diplômés à l'étranger : 11 % (DREES) à 14 % (Ordre des médecins) selon le périmètre, 2026</p>
+</section>
+
+<!-- 5. Diplôme reconnu (19,8 – 24,2 s) -->
+<section class="scene" style="--out:24.2s">
+  <h2 class="h" style="top:330px;--fs:104px">
+    <span class="up" style="--d:19.95s">Diplômé dans l'UE&#8239;?</span>
+    <span class="up" style="--d:20.15s"><span class="hl" style="--hd:20.6s">Reconnu</span></span>
+    <span class="up" style="--d:20.3s"><em>en France.</em></span>
+  </h2>
+  <div class="doc" style="top:760px;--d:20.55s">
+    <p class="t">Diplôme de médecine</p>
+    <p class="st">Union européenne</p>
+    <div class="bar" style="width:70%;margin-top:40px"></div>
+    <div class="bar" style="width:56%"></div>
+    <div class="bar" style="width:63%"></div>
+    <span class="stp" style="left:46px;bottom:44px;--r:7deg;--d:21.35s">RO&#8239;✓</span>
+    <span class="stp" style="left:250px;bottom:28px;--r:-5deg;--d:21.55s">BE&#8239;✓</span>
+    <span class="stp" style="left:60px;top:150px;--r:-8deg;--d:21.75s">SK&#8239;✓</span>
+    <span class="stp" style="right:50px;top:160px;--r:9deg;--d:21.95s">ES&#8239;✓</span>
+    <span class="stp fr" style="right:44px;bottom:44px;--r:-9deg;--d:21.1s">FR&#8239;✓</span>
+  </div>
+  <p class="src up" style="top:1290px;--d:22.4s;font-size:30px">Reconnaissance automatique entre pays de l'Union européenne · directive 2005/36/CE</p>
+</section>
+
+<!-- 6. Un autre chemin (24,2 – 27,6 s) -->
+<section class="scene" style="--out:27.6s">
+  <h2 class="h" style="top:330px;--fs:120px">
+    <span class="up" style="--d:24.35s">Un <span class="sw">échec<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M2 13C30 5 62 17 98 7" pathLength="1" style="--d:24.9s"/></svg></span>&#8239;?</span>
+  </h2>
+  <h2 class="h" style="top:520px;--fs:100px">
+    <span class="up" style="--d:25.15s">Un autre chemin</span>
+    <span class="up" style="--d:25.35s"><em>vers le <span class="hl" style="--hd:25.75s">même métier.</span></em></span>
+  </h2>
+  <svg class="route" viewBox="0 0 1080 1920">
+    <defs><mask id="rm" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+      <path class="rmask" d="M200 1250C340 1080 440 1390 590 1210S790 1010 820 1020" pathLength="1" style="--d:25.5s"/></mask></defs>
+    <path class="rdots" d="M200 1250C340 1080 440 1390 590 1210S790 1010 820 1020" mask="url(#rm)"/>
+  </svg>
+  <span class="stop" style="left:200px;top:1250px;--d:25.4s">PASS / LAS</span>
+  <span class="stop eu" style="left:590px;top:1210px;--d:26s">Europe</span>
+  <span class="goal" style="left:820px;top:1020px;--d:26.5s"><svg><use href="#steth"/></svg></span>
+  <span class="goal-l" style="left:820px;top:1115px;--d:26.65s">Ton métier</span>
+</section>
+
+<!-- 7. Fin (27,6 – 32 s) -->
+<section class="scene" style="--out:99s">
+  <svg class="end-mark" style="--d:27.75s" aria-hidden="true"><use href="#mk"/></svg>
+  <p class="end-name" style="--d:28.05s">Cap EuroMed</p>
+  <p class="end-sub" style="--d:28.3s">Médecine · Dentaire · Vétérinaire</p>
+  <span class="note end-note" style="--r:-3deg;--d:28.75s">Premier échange gratuit</span>
+  <span class="end-btn" style="--d:29.35s"><svg viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>Lien en bio</span>
+  <p class="end-url" style="--d:29.75s">cap-euromed.fr</p>
+</section>
+
+<!-- volets entre les écrans -->
+<div class="wipe" style="--c:var(--marigold);--w:5.2s"><svg><use href="#mkw"/></svg></div>
+<div class="wipe" style="--c:var(--mint);--w:10.2s"><svg><use href="#mkw"/></svg></div>
+<div class="wipe" style="--c:var(--peri);--w:15.4s"><svg><use href="#mkw"/></svg></div>
+<div class="wipe" style="--c:var(--blush);--w:19.8s"><svg><use href="#mkw"/></svg></div>
+<div class="wipe" style="--c:var(--sky);--w:24.2s"><svg><use href="#mkw"/></svg></div>
+<div class="wipe" style="--c:var(--marigold);--w:27.6s"><svg><use href="#mkw"/></svg></div>
+
+<script>
+window.__duree = 32;
+// --- carte de l'écran 1 : Paris vers les pays où partent les étudiants ---
+(() => {
+  const P = (lon, lat) => [96 + (lon + 10) * 21, 945 + (56 - lat) * 28];
+  const [px, py] = P(2.35, 48.86);
+  const dest = [ // nom, longitude, latitude, place de l'étiquette (t: dessus, b: dessous, l: à gauche), mise en avant
+    ['Belgique', 4.35, 50.85, 'l'], ['Allemagne', 10.0, 51.2, 't'], ['Suisse', 7.45, 46.95, 'b'],
+    ['Espagne', -3.7, 40.42, 'b'], ['Portugal', -8.61, 41.15, 't'], ['Roumanie', 23.59, 46.77, 'b'],
+    ['Košice', 21.26, 48.72, 't', true]];
+  const svg = document.getElementById('map'), html = document.getElementById('map-html');
+  let s = `<circle class="ring" cx="${px}" cy="${py}" r="16" style="--d:1s"/><circle class="home" cx="${px}" cy="${py}" r="14" style="--d:.9s"/>`;
+  let h = `<span class="lbl b" style="left:${px}px;top:${py + 24}px;--d:1s">France</span>`;
+  dest.forEach(([nom, lon, lat, side, ko], i) => {
+    const [x, y] = P(lon, lat);
+    const dx = x - px, dy = y - py, len = Math.hypot(dx, dy);
+    let nx = dy / len, ny = -dx / len; if (ny > 0) { nx = -nx; ny = -ny; }
+    const k = Math.max(26, len * 0.3), cx = (px + x) / 2 + nx * k, cy = (py + y) / 2 + ny * k;
+    const d = `M${px.toFixed(1)} ${py.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;
+    const t0 = 1.1 + i * 0.1;
+    s += `<path class="arc" d="${d}" pathLength="1" style="--d:${t0.toFixed(2)}s"/>` +
+         `<circle class="dot${ko ? ' ko' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${ko ? 14 : 11}" style="--d:${(t0 + 0.55).toFixed(2)}s"/>`;
+    h += `<span class="plane" style="offset-path:path('${d}');--d:${t0.toFixed(2)}s"><svg viewBox="0 0 24 24"><use href="#plane"/></svg></span>`;
+    const lx = side === 'l' ? x - 22 : x, ly = side === 't' ? y - 22 : side === 'b' ? y + 22 : y;
+    h += `<span class="lbl ${side}${ko ? ' ko' : ''}" style="left:${lx.toFixed(1)}px;top:${ly.toFixed(1)}px;--d:${(t0 + 0.65).toFixed(2)}s">${nom}</span>`;
+  });
+  svg.innerHTML = s; html.innerHTML = h;
+})();
+// --- silhouettes : 3 sur 10 passent (écran 2), 1 sur 10 diplômé à l'étranger (écran 4) ---
+(() => {
+  const mk = (id, t0, sym, onIdx, tOn, cls) => {
+    let g = '';
+    for (let i = 0; i < 10; i++) {
+      const on = onIdx.includes(i);
+      const d = (t0 + i * 0.05).toFixed(2), dd = (tOn + i * 0.03).toFixed(2);
+      g += `<span class="pp ${on ? cls : 'off'}" style="--d:${d}s;--dd:${dd}s"><svg viewBox="0 0 40 48"><use href="#${sym}"/></svg>` +
+           (on ? (cls === 'on' ? `<span class="badge go" style="--b:${(tOn + 0.2).toFixed(2)}s"><svg viewBox="0 0 24 24"><use href="#plane"/></svg></span>`
+                               : `<span class="badge ok" style="--b:${(tOn + 0.25).toFixed(2)}s"><svg viewBox="0 0 24 24"><use href="#check"/></svg></span>`) : '') +
+           `</span>`;
+    }
+    document.getElementById(id).innerHTML = g;
+  };
+  mk('g7', 6.3, 'pers', [0, 4, 7], 7.4, 'keep');
+  mk('g10', 16.5, 'doc', [0], 17.25, 'on');
+  // les silhouettes « off » de l'écran 4 restent sombres : seule la première change de couleur
+  document.querySelectorAll('#g10 .pp.off').forEach((el) => el.classList.replace('off', 'stay'));
+})();
+// --- compteurs ---
+const fmt = (v, dec) => {
+  const [i, d] = v.toFixed(dec).split('.');
+  return i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (d ? ',' + d : '');
+};
+window.__tick = (ms) => {
+  const t = ms / 1000;
+  for (const el of document.querySelectorAll('[data-count]')) {
+    const p = Math.max(0, Math.min(1, (t - +el.dataset.start) / +el.dataset.dur));
+    el.textContent = fmt(+el.dataset.to * (1 - Math.pow(1 - p, 3)), +(el.dataset.dec || 0)) + (el.dataset.suffix || '');
+  }
+};
+// --- recalage sur une voix off : ancres = [[ancien, nouveau], ...] en secondes ---
+window.__caler = (ancres) => {
+  const conv = (x) => {
+    for (let i = 1; i < ancres.length; i++) {
+      const [o0, n0] = ancres[i - 1], [o1, n1] = ancres[i];
+      if (x <= o1) return n0 + ((x - o0) * (n1 - n0)) / (o1 - o0);
+    }
+    const [o, n] = ancres[ancres.length - 1];
+    return n + (x - o);
+  };
+  for (const el of document.querySelectorAll('[style]')) {
+    for (const v of ['--d', '--dd', '--hd', '--out', '--fin', '--a', '--b', '--w']) {
+      const val = el.style.getPropertyValue(v).trim();
+      if (val.endsWith('s')) el.style.setProperty(v, conv(parseFloat(val)).toFixed(3) + 's');
+    }
+  }
+  for (const el of document.querySelectorAll('[data-count]')) el.dataset.start = conv(+el.dataset.start).toFixed(3);
+  window.__duree = ancres[ancres.length - 1][1];
+};
+// --- titres trop larges : on réduit la taille jusqu'à tenir dans 840 px ---
+window.__fit = () => {
+  for (const h of document.querySelectorAll('.h')) {
+    let fs = parseFloat(getComputedStyle(h).fontSize);
+    const trop = () => (h.children.length ? [...h.children] : [h]).some((l) => l.scrollWidth > 840);
+    while (trop() && fs > 50) { fs -= 2; h.style.setProperty('--fs', fs + 'px'); }
+  }
+};
+</script>
+</body></html>

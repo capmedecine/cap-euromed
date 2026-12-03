@@ -1,6 +1,6 @@
 // Rend video.html en MP4 vertical 1080x1920, 30 images/s, image par image (rendu exact, sans saccade).
 // Lancer depuis ce dossier :
-//   NODE_PATH=$(npm root -g) node rendu-video.js [--sortie fichier.mp4]
+//   NODE_PATH=$(npm root -g) node rendu-video.js [--page video.html] [--sortie fichier.mp4]
 //   NODE_PATH=$(npm root -g) node rendu-video.js --images 2,6,11,15.8,20.9,25 [--dossier images-video]
 // Avec une voix off (fichier audio) calée sur les écrans :
 //   node rendu-video.js --voix voix.mp3 --ancres "0:0,1.3:2.75,4:4.54,...,27:27.6" [--retard 0.25]
@@ -19,26 +19,30 @@ for (let i = 0; i < argv.length; i++) {
   if (argv[i].startsWith('--')) { opt[argv[i].slice(2)] = argv[i + 1]; i++; } else opt.sortie = argv[i];
 }
 const ancres = opt.ancres ? opt.ancres.split(',').map((a) => a.split(':').map(Number)) : null;
-const DUREE = ancres ? ancres[ancres.length - 1][1] : 27; // secondes
+let DUREE = ancres ? ancres[ancres.length - 1][1] : 27; // secondes (sinon window.__duree de la page)
 
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   const erreurs = [];
   p.on('pageerror', (e) => erreurs.push(e.message));
-  await p.goto('file://' + path.join(__dirname, 'video.html'));
+  await p.goto('file://' + path.join(__dirname, opt.page || 'video.html'));
   const info = await p.evaluate(async (ancres) => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
     window.__fit();
     if (ancres) window.__caler(ancres);
-    return { polices: [...document.fonts].filter((f) => f.status === 'loaded').length,
+    return { duree: window.__duree, polices: [...document.fonts].filter((f) => f.status === 'loaded').length,
              images: [...document.images].every((i) => i.naturalWidth > 0),
              animations: document.getAnimations().length };
   }, ancres);
   if (!info.images) throw new Error('Image non chargée');
+  if (!ancres && info.duree) DUREE = info.duree;
   console.log('polices chargées :', info.polices, '· animations :', info.animations, '· durée :', DUREE, 's');
-  const regler = (ms) => p.evaluate((ms) => { for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; } }, ms);
+  const regler = (ms) => p.evaluate((ms) => {
+    for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; }
+    if (window.__tick) window.__tick(ms); // compteurs
+  }, ms);
 
   if (opt.images) {
     const dossier = opt.dossier || path.join(__dirname, 'images-video');
