@@ -46,5 +46,6 @@
       "mcp__Claude_Docs__batch",
       "mcp__claude-code-remote__read_documentation"
     ]
-  }
+  },
+  "autoCompactWindow": "400k"
 }
