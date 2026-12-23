@@ -36,7 +36,9 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   `assets/js/espace.js`, `assets/css/espace.css`), comptes et données chez Supabase (`supabase_url` / `supabase_anon_key`
   dans `_config.yml`). Structure SQL et mode d'emploi : `_supabase/`. La banque de questions de l'UPJŠ ne doit jamais
   être commitée (dépôt public) : elle s'importe à part dans Supabase.
-- `_brouillons/` : non publié (Jekyll ignore les dossiers en `_`). Contient la page mentions légales en attente des infos de l'éditeur.
+- `mentions-legales/index.html` : FR uniquement, noindex, liée dans le pied de page. Forme juridique, adresse et immatriculation « En cours » : à compléter.
+  À mettre à jour si l'espace étudiant collecte d'autres données.
+- Portrait d'Antoine (dirigeant) : section `id="antoine"` de `equipe/` et `en/team/`, cible du lien auteur des guides.
 - `_outils/visuels/` : non publié. Gabarit `visuel.html` + `rendu.js` (`NODE_PATH=$(npm root -g) node rendu.js`) qui génère les images
   d'aperçu du site (`assets/og-cap-euromed.jpg` et `-en.jpg`, référencées dans `_data/i18n.yml` et le JSON-LD des accueils),
   la photo de profil et la couverture Facebook. À relancer si le titre de l'accueil change, en renommant les images d'aperçu

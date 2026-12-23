@@ -48,6 +48,7 @@ fr:
   social_label: "Cap EuroMed sur les réseaux sociaux"
   social_on: "Cap EuroMed sur %s"
   footer_nav_label: Liens du pied de page
+  legal_label: Mentions légales
   footer_tagline: "Agence d'accompagnement étudiant"
   other_lang: English version
   credits_title: Crédits photos
@@ -112,6 +113,7 @@ en:
   social_label: "Cap EuroMed on social media"
   social_on: "Cap EuroMed on %s"
   footer_nav_label: Footer links
+  legal_label: Legal notice (in French)
   footer_tagline: "Student support agency"
   other_lang: Version française
   credits_title: Photo credits

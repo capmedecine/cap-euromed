@@ -424,6 +424,14 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .badge.more .badge-av{background:transparent;box-shadow:none;font:400 44px/1 var(--serif)}
 @media (min-width:960px){.team-grid{grid-template-columns:1.05fr .95fr;gap:72px}}
 
+.founder{padding-bottom:0}
+.founder-grid{display:grid;gap:36px;align-items:center;max-width:980px}
+.founder-photo{width:min(100%,340px);height:auto;border-radius:22px;border:8px solid #fff;box-shadow:var(--sh-xl);rotate:-2deg}
+.founder-role{margin-top:12px;font-size:17px;line-height:1.45;font-weight:500}
+.founder p:not(.founder-role){margin-top:16px;font-size:17px;line-height:1.6;max-width:56ch}
+.founder .btn{margin-top:26px}
+@media (min-width:760px){.founder-grid{grid-template-columns:340px minmax(0,1fr);gap:64px}}
+
 /* ==========================================================================
    BANDE PHOTOS
    ========================================================================== */

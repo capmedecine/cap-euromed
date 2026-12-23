@@ -32,6 +32,7 @@
       {%- else %}
       <a href="{{ page.alt_url | default: '/en/' }}" lang="en" hreflang="en" data-lang-switch>{{ t.other_lang }}</a>
       {%- endif %}
+      <a href="/mentions-legales/"{% if page.lang == "en" %} hreflang="fr"{% endif %}>{{ t.legal_label }}</a>
     </nav>
   </div>
   <div class="wrap foot-bottom">
