@@ -36,6 +36,9 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   `assets/js/espace.js`, `assets/css/espace.css`), comptes et données chez Supabase (`supabase_url` / `supabase_anon_key`
   dans `_config.yml`). Structure SQL et mode d'emploi : `_supabase/`. La banque de questions de l'UPJŠ ne doit jamais
   être commitée (dépôt public) : elle s'importe à part dans Supabase.
+- `inscription/index.html` : page cachée (FR, noindex, hors menu et sitemap) envoyée par lien aux étudiants qui démarrent. Tarifs dans
+  `_data/inscription.yml` (frais d'examen à revérifier chaque année), `assets/js/inscription.js`, `assets/css/inscription.css`,
+  enregistrement dans Supabase (`_supabase/3-inscriptions.sql`). Pas de paiement en ligne. Jamais de RIB ni de données d'étudiant dans le dépôt.
 - `mentions-legales/index.html` : FR uniquement, noindex, liée dans le pied de page. Forme juridique, adresse et immatriculation « En cours » : à compléter.
   À mettre à jour si l'espace étudiant collecte d'autres données.
 - Portrait d'Antoine (dirigeant) : section `id="antoine"` de `equipe/` et `en/team/`, cible du lien auteur des guides.

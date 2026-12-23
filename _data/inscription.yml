@@ -1,0 +1,23 @@
+# Page d'inscription cachée (/inscription/) : tarifs affichés et ajoutés au total.
+# Les frais d'examen sont ceux des facultés, à revérifier chaque année sur leurs sites :
+#   Košice    : https://www.upjs.sk/lekarska-fakulta/en/applicants/entrance-examination/ (30 €, vérifié le 23/12/2026)
+#   Bratislava : https://www.fmed.uniba.sk/en/study/for-applicants/admission-process (85 € par candidature, vérifié le 23/12/2026)
+agence: 250
+filieres:
+  - id: dentaire
+    nom: Dentaire
+    note: 5 ans, en anglais
+  - id: medecine
+    nom: Médecine
+    note: 6 ans, en anglais
+facs:
+  - id: kosice
+    ville: Košice
+    nom: Université Pavol Jozef Šafárik (UPJŠ)
+    examen: Examen sur place, à Košice
+    frais: 30
+  - id: bratislava
+    ville: Bratislava
+    nom: Université Comenius
+    examen: Examen en ligne en mars, en ligne ou sur place en août
+    frais: 85

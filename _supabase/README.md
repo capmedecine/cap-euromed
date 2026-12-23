@@ -25,3 +25,10 @@ et la bibliothèque `assets/js/vendor/supabase-2.119.0.js`. Les comptes et les d
 - Sans compte : aucune donnée lisible.
 - Étudiant : lit les questions complètes, sa propre progression et ses propres examens blancs.
 - Admin (`profils.role = 'admin'`) : lit aussi la progression et les examens de tous (onglet « Suivi des étudiants »).
+
+## Inscriptions (page cachée `/inscription/`)
+- Installation : SQL Editor, coller `3-inscriptions.sql`, Run (après `1-structure.sql`).
+- Voir les inscriptions : Table Editor > `inscriptions`. Mettre à jour `statut` à la main (recue, contrat_envoye, validee, annulee).
+- Aucun e-mail n'est envoyé : l'étudiant prévient Antoine par WhatsApp depuis la page de confirmation.
+- Un visiteur peut seulement déposer une inscription (fonction `inscrire`), jamais lire la table.
+- Projet Supabase en pause : l'enregistrement échoue et la page propose l'envoi par WhatsApp. Le relancer avant d'envoyer le lien.

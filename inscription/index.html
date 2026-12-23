@@ -1,0 +1,108 @@
+---
+# Page cachée : envoyée par lien aux étudiants qui démarrent. Absente du menu, du sitemap et de Google (noindex).
+# Ne pas l'ajouter à robots.txt : cela la rendrait visible et empêcherait Google de lire le noindex.
+# Tarifs : _data/inscription.yml. Enregistrement : fonction Supabase « inscrire » (_supabase/3-inscriptions.sql).
+layout: base
+lang: fr
+title: "Inscription | Cap EuroMed"
+description: "Inscris-toi à l'accompagnement Cap EuroMed : choisis ta filière et tes facs, puis laisse tes coordonnées."
+robots: "noindex, nofollow"
+no_float: true
+extra_css: /assets/css/inscription.css
+extra_js: /assets/js/inscription.js
+---
+{%- assign tarifs = site.data.inscription -%}
+<section class="g-hero ins-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <span class="tag" style="--dot:var(--papaya)">Inscription</span>
+    <h1 id="page-title">Ton inscription commence ici.</h1>
+    <p class="lead">Choisis ta filière et tes facs, puis laisse tes coordonnées. Aucun paiement sur cette page&nbsp;: tu recevras ensuite ton contrat et les informations pour le virement.</p>
+  </div>
+  <svg class="hero-torn" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><use href="#torn"/></svg>
+</section>
+
+<section class="section ins" aria-label="Formulaire d'inscription">
+  <div class="wrap">
+    <form class="ins-form" id="inscription" data-url="{{ site.supabase_url }}" data-key="{{ site.supabase_anon_key }}" data-agence="{{ tarifs.agence }}" novalidate>
+      <div class="ins-champs">
+        <fieldset>
+          <legend>Ta filière</legend>
+          <div class="ins-choix">
+            {%- for f in tarifs.filieres %}
+            <label class="ins-option">
+              <input type="radio" name="filiere" value="{{ f.id }}" data-nom="{{ f.nom }}" required>
+              <span><strong>{{ f.nom }}</strong><small>{{ f.note }}</small></span>
+            </label>
+            {%- endfor %}
+          </div>
+          <p class="ins-erreur" id="err-filiere" hidden>Choisis une filière.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ta ou tes facs</legend>
+          <p class="ins-aide">Tu peux choisir les deux pour avoir deux chances d'admission.</p>
+          <div class="ins-choix">
+            {%- for f in tarifs.facs %}
+            <label class="ins-option">
+              <input type="checkbox" name="facs" value="{{ f.id }}" data-nom="{{ f.ville }}" data-frais="{{ f.frais }}">
+              <span><strong>{{ f.ville }}</strong><small>{{ f.nom }}</small><small>{{ f.examen }}</small><small class="ins-frais">Frais d'examen&nbsp;: {{ f.frais }}&nbsp;€</small></span>
+            </label>
+            {%- endfor %}
+          </div>
+          <p class="ins-erreur" id="err-facs" hidden>Choisis au moins une fac.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tes coordonnées</legend>
+          <div class="ins-grille">
+            <label>Prénom<input name="prenom" autocomplete="given-name" maxlength="80" required></label>
+            <label>Nom<input name="nom" autocomplete="family-name" maxlength="80" required></label>
+            <label>Date de naissance<input name="naissance" type="date" autocomplete="bday" min="1940-01-01" required></label>
+            <label>Téléphone (WhatsApp)<input name="telephone" type="tel" autocomplete="tel" maxlength="30" pattern="[0-9+(). \-]{8,30}" required></label>
+            <label class="ins-large">E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+          </div>
+        </fieldset>
+
+        <fieldset id="parent" hidden disabled>
+          <legend>Ton parent ou représentant légal</legend>
+          <p class="ins-aide">Tu es mineur&nbsp;: c'est lui ou elle qui signera le contrat avec toi.</p>
+          <div class="ins-grille">
+            <label class="ins-large">Prénom et nom<input name="parent_nom" autocomplete="off" maxlength="160" required></label>
+            <label>Téléphone<input name="parent_telephone" type="tel" autocomplete="off" maxlength="30" pattern="[0-9+(). \-]{8,30}" required></label>
+            <label>E-mail<input name="parent_email" type="email" autocomplete="off" maxlength="160" required></label>
+          </div>
+        </fieldset>
+
+        <label class="ins-piege" aria-hidden="true">Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <aside class="ins-recap" aria-labelledby="recap-title">
+        <h2 id="recap-title">Récapitulatif</h2>
+        <dl>
+          <div><dt>Accompagnement Cap EuroMed</dt><dd>{{ tarifs.agence }}&nbsp;€</dd></div>
+          {%- for f in tarifs.facs %}
+          <div data-ligne="{{ f.id }}" hidden><dt>Examen de {{ f.ville }}</dt><dd>{{ f.frais }}&nbsp;€</dd></div>
+          {%- endfor %}
+          <div class="ins-total"><dt>Total</dt><dd id="total" aria-live="polite">{{ tarifs.agence }}&nbsp;€</dd></div>
+        </dl>
+        <p>Les frais d'examen sont fixés par les facs. Nous les leur reversons pour toi.</p>
+        <button class="btn btn-ink" type="submit">Envoyer mon inscription</button>
+        <p class="ins-alerte" id="alerte" role="alert" hidden></p>
+        <a class="btn btn-ghost" id="secours" target="_blank" rel="noopener" hidden><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Envoyer par WhatsApp</a>
+        <p class="ins-petit">Rien à payer maintenant. Tu t'engages seulement en signant le contrat. Tes données servent à préparer ton dossier&nbsp;: <a href="/mentions-legales/#donnees" target="_blank">en savoir plus</a>.</p>
+      </aside>
+    </form>
+
+    <div class="ins-ok" id="confirmation" tabindex="-1" hidden>
+      <h2 class="h2">Inscription bien reçue<span data-r="prenom"></span>&nbsp;!</h2>
+      <p class="ins-ref">Ta référence&nbsp;: <strong data-r="reference"></strong></p>
+      <p><span data-r="choix"></span>. Il reste deux choses à faire pour la valider&nbsp;:</p>
+      <ol>
+        <li><strong>Signer ton contrat.</strong> Antoine te l'envoie avec le RIB<span data-r="parent" hidden>, à toi et à ton parent</span>.</li>
+        <li><strong>Faire le virement de <span data-r="total"></span></strong> en même temps, avec ta référence dans le libellé.</li>
+      </ol>
+      <p>Dès que les deux sont reçus, ton inscription est validée et ton compte étudiant est créé. Ne fais aucun virement avant d'avoir reçu ton contrat.</p>
+      <a class="btn btn-ink" id="prevenir" target="_blank" rel="noopener"><svg class="ic wa-ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Prévenir Antoine sur WhatsApp</a>
+    </div>
+  </div>
+</section>
