@@ -18,6 +18,7 @@ layout: null
 {%- for g in site.guides %}
   <url>
     <loc>{{ site.url }}{{ g.url }}</loc>
+    <lastmod>{{ g.last_modified_at | default: g.date | date: "%Y-%m-%d" }}</lastmod>
     <priority>{{ g.priority | default: 0.7 }}</priority>
   </url>
 {%- endfor %}
