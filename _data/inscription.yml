@@ -1,5 +1,5 @@
 # Page d'inscription cachée (/inscription/) : tarifs affichés et ajoutés au total.
-# Les frais d'examen sont ceux des facultés, à revérifier chaque année sur leurs sites :
+# Frais facturés par les facultés, à revérifier chaque année sur leurs sites :
 #   Košice    : https://www.upjs.sk/lekarska-fakulta/en/applicants/entrance-examination/ (30 €, vérifié le 23/12/2026)
 #   Bratislava : https://www.fmed.uniba.sk/en/study/for-applicants/admission-process (85 € par candidature, vérifié le 23/12/2026)
 agence: 250
@@ -20,4 +20,4 @@ facs:
     ville: Bratislava
     nom: Université Comenius
     examen: Examen en ligne en mars, en ligne ou sur place en août
-    frais: 85
+    frais: 30  # décision d'Antoine (23/12/2026) : tarif demandé à l'étudiant ; la fac facture 85 €, l'agence paie la différence

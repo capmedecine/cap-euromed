@@ -45,7 +45,7 @@ extra_js: /assets/js/inscription.js
             {%- for f in tarifs.facs %}
             <label class="ins-option">
               <input type="checkbox" name="facs" value="{{ f.id }}" data-nom="{{ f.ville }}" data-frais="{{ f.frais }}">
-              <span><strong>{{ f.ville }}</strong><small>{{ f.nom }}</small><small>{{ f.examen }}</small><small class="ins-frais">Frais d'examen&nbsp;: {{ f.frais }}&nbsp;€</small></span>
+              <span><strong>{{ f.ville }}</strong><small>{{ f.nom }}</small><small>{{ f.examen }}</small><small class="ins-frais">Ta participation à l'examen&nbsp;: {{ f.frais }}&nbsp;€</small></span>
             </label>
             {%- endfor %}
           </div>
@@ -85,7 +85,7 @@ extra_js: /assets/js/inscription.js
           {%- endfor %}
           <div class="ins-total"><dt>Total</dt><dd id="total" aria-live="polite">{{ tarifs.agence }}&nbsp;€</dd></div>
         </dl>
-        <p>Les frais d'examen sont fixés par les facs. Nous les leur reversons pour toi.</p>
+        <p>Nous réglons les frais d'examen aux facs pour toi.</p>
         <button class="btn btn-ink" type="submit">Envoyer mon inscription</button>
         <p class="ins-alerte" id="alerte" role="alert" hidden></p>
         <a class="btn btn-ghost" id="secours" target="_blank" rel="noopener" hidden><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg>Envoyer par WhatsApp</a>
