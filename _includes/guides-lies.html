@@ -1,6 +1,7 @@
 {%- comment -%}
   Bloc « Pour aller plus loin » en bas de page.
   FR : cartes vers les guides listés dans include.slugs (slugs séparés par des virgules, ex. slugs="cout-etudes-medecine-kosice,echec-pass-las-que-faire").
+  FR, facultatif : include.titre remplace le titre « Pour aller plus loin » (utilisé sur l'accueil).
   EN : les guides n'existent qu'en français, donc cartes fixes vers Our support / Team / FAQ (sauf la page en cours).
 {%- endcomment -%}
 <!-- ===================== POUR ALLER PLUS LOIN ===================== -->
@@ -12,7 +13,7 @@
       <h2 class="h2" id="guides-title">Everything else <em>you should know.</em></h2>
       {%- else %}
       <span class="tag" style="--dot:var(--marigold)">Nos guides</span>
-      <h2 class="h2" id="guides-title">Pour aller <em>plus loin.</em></h2>
+      <h2 class="h2" id="guides-title">{% if include.titre %}{{ include.titre }}{% else %}Pour aller <em>plus loin.</em>{% endif %}</h2>
       {%- endif %}
     </header>
     <div class="guide-grid">
