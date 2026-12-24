@@ -16,7 +16,7 @@ et la bibliothèque `assets/js/vendor/supabase-2.119.0.js`. Les comptes et les d
 6. S'inviter (Authentication > Users > Invite user), puis passer son compte en admin avec la dernière ligne de `1-structure.sql`.
 
 ## Au quotidien
-- Ajouter un étudiant : Authentication > Users > Invite user. Il reçoit un e-mail pour choisir son mot de passe.
+- Ajouter un étudiant : bouton « Envoyer l'accès par e-mail » dans son dossier (onglet « Élèves »).
 - Retirer un accès : Authentication > Users > supprimer le compte (sa progression est supprimée avec).
 - Mettre à jour ou ajouter des questions : relancer un script `2-questions-<matière>.sql` (il met à jour sans doublon).
 - Plan gratuit : le projet se met en pause après 7 jours sans activité ; le relancer depuis le tableau de bord Supabase.
@@ -32,6 +32,9 @@ et la bibliothèque `assets/js/vendor/supabase-2.119.0.js`. Les comptes et les d
 - À chaque inscription : enregistrement, contrat Word rempli, e-mail à l'adresse `email_agence`. L'étudiant ne reçoit rien automatiquement.
 - Infos de l'agence, RIB et prix du contrat : Table Editor > `contrat_reglages`. Prix à garder identiques à `_data/inscription.yml`.
 - Texte du contrat : `functions/inscription/contrat.js`, à redéployer après modification.
+- Envoyer le contrat signé, le RIB et l'accès : depuis le dossier de l'élève. Fonctions `gestion` et `bienvenue` (sans vérification JWT :
+  elles contrôlent elles-mêmes l'admin ou le jeton), `6-envois.sql`, domaine `cap-euromed.fr` validé dans Resend. Le bouton « M'envoyer un test » marche sans le domaine.
+- Déployer une fonction : la déployée importe `index.ts` depuis GitHub avec un numéro de commit ; changer ce numéro et redéployer.
 - Suivre chaque élève : onglet « Élèves » de l'espace étudiant, visible par un admin (`5-suivi.sql`, `assets/js/eleves.js`).
 - Voir les inscriptions : Table Editor > `inscriptions`. `contrat_recu` à faux = l'e-mail n'est pas parti.
 - Un visiteur peut seulement déposer une inscription, jamais lire la table.
