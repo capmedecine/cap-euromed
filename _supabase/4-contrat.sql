@@ -2,6 +2,7 @@
 -- Contrat rempli automatiquement (fonction « inscription »)
 -- À lancer après 3-inscriptions.sql. Peut être relancé : les réglages déjà saisis sont gardés.
 -- =====================================================================
+alter table public.inscriptions add column if not exists adresse text check (length(adresse) between 5 and 250);
 alter table public.inscriptions add column if not exists contrat_recu boolean not null default false;  -- e-mail parti vers Antoine
 
 -- Informations de l'agence imprimées dans le contrat. Privé : RIB et adresse ne vont jamais dans le dépôt.
