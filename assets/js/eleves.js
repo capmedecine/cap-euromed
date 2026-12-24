@@ -2,6 +2,8 @@
    Chargé par espace.js seulement pour un compte admin. Tables : _supabase/3-inscriptions.sql et 5-suivi.sql.
    Tarifs et dates des facs : _data/inscription.yml (transmis par _layouts/espace.html). */
 
+import { brancherSignature, dessinerImage, effacer, lireSignature } from './signature.js';
+
 const T = window.ESPACE_CONFIG?.tarifs || { agence: 0, filieres: [], facs: [] };
 const FACS = Object.fromEntries(T.facs.map((f) => [f.id, f]));
 const FILIERES = Object.fromEntries(T.filieres.map((f) => [f.id, f.nom]));
@@ -10,7 +12,7 @@ const LIEN = 'https://cap-euromed.fr/inscription/';
 let ctx = null;            // { sb, esc, message, monter } fournis par espace.js
 let eleves = null, attendus = [];
 let filtre = 'tous', cherche = '';
-let envois = [];
+let envois = [], contrats = [];
 let panneau = null;        // envoi en préparation : { ref, type, id, etat, url, manquants }
 let noteEnAttente = null;  // { e, t } : note tapée, pas encore envoyée
 
@@ -55,6 +57,7 @@ const reste = (e) => (e.s.paye_agence ? 0 : T.agence) + (e.s.paye_examen ? 0 : f
 const acces = (e) => !!e.s.acces || !!e.compte;
 const naissance = (e) => e.s.naissance_corrigee || e.naissance;  // la date corrigée par l'admin l'emporte
 const mineur = (e) => age(naissance(e)) < 18;
+const enLigne = (e) => contrats.findLast((c) => c.reference === e.reference);  // dernier contrat envoyé à signer en ligne
 const limite = (e) => { const f = aVerser(e)[0]; return e.s.annule || !f ? null : session(e, f).limite; };
 const etapes = (e) => [
   ['Inscription', 1, 1],
@@ -69,6 +72,7 @@ function suite(e) {
   if (s.annule) return { qui: 'annule', quoi: 'Dossier annulé' };
   if (!s.contrat_envoye && !s.contrat_signe) return { qui: 'toi', quoi: 'Envoyer le contrat', champ: 'contrat_envoye' };
   if (!s.contrat_signe) {
+    if (enLigne(e)?.eleve_signe_le) return { qui: 'eleve', quoi: 'Signé par l’élève, signature du parent attendue' };
     const n = jours(s.contrat_envoye, auj());
     return { qui: 'eleve', quoi: `Contrat à signer, envoyé ${n > 1 ? `il y a ${n} jours` : n === 1 ? 'hier' : 'aujourd’hui'}` };
   }
@@ -89,19 +93,21 @@ const FILTRES = [
 /* ---------- Base ---------- */
 async function charger() {
   const { sb } = ctx;
-  const [i, s, a, c, v] = await Promise.all([
+  const [i, s, a, c, v, k] = await Promise.all([
     sb.from('inscriptions').select('reference, created_at, filiere, facs, total_affiche, prenom, nom, naissance, email, telephone, adresse, parent_nom, parent_email, parent_telephone').order('created_at'),
     sb.from('suivi_eleves').select('*'),
     sb.from('eleves_attendus').select('id, nom').eq('retire', false).order('id'),
     sb.rpc('suivi_etudiants'),
     sb.from('envois').select('reference, type, destinataires, created_at').order('created_at'),
+    sb.from('contrats').select('reference, created_at, expire, choix, eleve_signe_le, parent_signe_le, termine_le').eq('essai', false).is('annule_le', null).order('created_at'),
   ]);
-  for (const r of [i, s, a, c, v]) if (r.error) throw r.error;
+  for (const r of [i, s, a, c, v, k]) if (r.error) throw r.error;
   const suivis = new Map(s.data.map((x) => [x.reference, x]));
   const comptes = new Map(c.data.map((x) => [(x.email || '').toLowerCase(), x]));
   eleves = i.data.map((e) => ({ ...e, s: suivis.get(e.reference) || { note: '' }, compte: comptes.get(e.email.toLowerCase()) }));
   attendus = a.data;
   envois = v.data;
+  contrats = k.data;
 }
 /** Fonction serveur « gestion ». Lève une erreur dont le message est à montrer tel quel. */
 async function gestion(corps) {
@@ -208,25 +214,32 @@ function dernierEnvoi(e, type) {
   const heure = new Date(v.created_at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
   return `<p class="es-petit">Envoyé le ${fmt(iso(new Date(v.created_at)))} à ${heure}, à ${ctx.esc(v.destinataires.join(' et '))}.</p>`;
 }
+function etatEnLigne(e) {
+  const c = enLigne(e);
+  if (!c) return '';
+  if (c.termine_le) return `<p class="es-petit">Signé en ligne le ${fmt(iso(new Date(c.termine_le)))}. ${c.choix === 1 ? 'L’élève demande à commencer tout de suite.' : 'L’élève préfère attendre la fin des 14 jours.'} <button type="button" class="es-lien" data-action="el-signe">Ouvrir le contrat signé</button></p>`;
+  if (new Date(c.expire) < new Date()) return '<p class="es-petit">Le lien pour signer en ligne a expiré : renvoie le contrat.</p>';
+  return `<p class="es-petit">${c.eleve_signe_le ? 'L’élève a signé, son parent a reçu son lien.' : 'Pas encore signé en ligne.'} Lien valable jusqu’au ${fmt(iso(new Date(c.expire)))}. L’étape se cochera toute seule.</p>`;
+}
 /** Bouton d'envoi, puis récapitulatif à confirmer : rien ne part et rien n'est signé avant ce second clic. */
 function blocEnvoi(e, type) {
   const { esc } = ctx, contrat = type === 'contrat';
   const deja = envois.some((x) => x.reference === e.reference && x.type === type);
   if (panneau?.ref !== e.reference || panneau.type !== type) {
-    return `${dernierEnvoi(e, type)}<p class="el-envoi"><button type="button" class="btn btn-ghost btn-sm" id="el-preparer-${type}" data-action="el-preparer" data-type="${type}"${e.s.annule ? ' disabled' : ''}>${contrat ? (deja ? 'Renvoyer le contrat et le RIB' : 'Envoyer le contrat et le RIB') : deja ? 'Renvoyer l’accès' : 'Envoyer l’accès par e-mail'}</button></p>`;
+    return `${dernierEnvoi(e, type)}${contrat ? etatEnLigne(e) : ''}<p class="el-envoi"><button type="button" class="btn btn-ghost btn-sm" id="el-preparer-${type}" data-action="el-preparer" data-type="${type}"${e.s.annule ? ' disabled' : ''}>${contrat ? (deja ? 'Renvoyer le contrat et le RIB' : 'Envoyer le contrat et le RIB') : deja ? 'Renvoyer l’accès' : 'Envoyer l’accès par e-mail'}</button></p>`;
   }
   if (panneau.etat === 'charge') return '<p class="el-panneau" role="status">Préparation du contrat…</p>';
   const occupe = panneau.etat === 'envoi' ? ' disabled' : '', absents = panneau.manquants || [];
-  const a = contrat && mineur(e) && e.parent_email ? `${e.email} et ${e.parent_email}` : e.email;
+  const a = e.email, c = enLigne(e);
   const alertes = contrat ? [
     absents.length ? `Envoi bloqué, il manque : ${absents.map((c) => NOMS[c] || c).join(', ')}. <a href="#/eleves/reglages">Compléter les réglages</a>` : '',
-    e.s.contrat_signe ? 'Tu as déjà coché « Contrat signé reçu ».' : '',
+    e.s.contrat_signe ? 'Le contrat signé est déjà coché : l’élève devra signer de nouveau.' : c && !c.termine_le ? 'Le lien envoyé précédemment ne marchera plus.' : '',
   ] : [
-    !e.s.contrat_signe ? 'Le contrat signé n’est pas encore coché.' : finRetractation(e.s.contrat_signe) >= auj() ? `Délai de rétractation en cours jusqu’au ${fmt(finRetractation(e.s.contrat_signe))} : n’ouvre l’accès que si l’élève a demandé à commencer tout de suite (article 8).` : '',
+    !e.s.contrat_signe ? 'Le contrat signé n’est pas encore coché.' : c?.termine_le && c.choix === 1 ? '' : finRetractation(e.s.contrat_signe) >= auj() ? `Délai de rétractation en cours jusqu’au ${fmt(finRetractation(e.s.contrat_signe))}${c?.termine_le ? ', et l’élève préfère attendre.' : ' : n’ouvre l’accès que si l’élève a demandé à commencer tout de suite (article 8).'}` : '',
     reste(e) ? `Il reste ${reste(e)} € à recevoir.` : '',
   ];
   return `<div class="el-panneau" id="el-panneau" tabindex="-1">
-    ${contrat ? `<p><strong>Contrat signé et RIB</strong></p><p>Ta signature et la date du jour sont déjà posées sur ce contrat. Il partira à ${esc(a)}, avec une copie pour toi.</p><p><a href="${panneau.url}" target="_blank" rel="noopener">Lire le contrat (PDF)</a></p>`
+    ${contrat ? `<p><strong>Contrat signé et RIB</strong></p><p>Ta signature et la date du jour sont déjà posées sur ce contrat. ${esc(a)} recevra ton RIB et un lien pour cocher son choix et signer en ligne.${mineur(e) ? ` Son parent (${esc(e.parent_email || '')}) recevra ensuite son propre lien.` : ''}</p><p><a href="${panneau.url}" target="_blank" rel="noopener">Lire le contrat (PDF)</a></p>`
       : `<p><strong>Accès à l’espace étudiant</strong></p><p>Un lien personnel pour choisir son mot de passe partira à ${esc(a)}. Il est valable 7 jours.</p>`}
     ${alertes.filter(Boolean).map((t) => `<p class="el-alerte">${t}</p>`).join('')}
     <div class="el-boutons"><button type="button" class="btn btn-ink btn-sm" data-action="el-envoyer" data-mode="envoi"${absents.length ? ' disabled' : occupe}>${panneau.etat === 'envoi' ? 'Envoi…' : contrat ? 'J’autorise ma signature, envoyer' : 'Envoyer l’accès'}</button>
@@ -285,56 +298,9 @@ function monterReglages(r, tete) {
       <p class="el-boutons"><button class="btn btn-ink" type="submit">Enregistrer</button></p></form>`, true);
   const c = document.getElementById('el-signature');
   if (r.signature) dessinerImage(c, `data:image/png;base64,${r.signature}`);
-  brancherSignature(c);
+  brancherSignature(c, () => { signature.change = true; });
 }
 let signature = { image: '', change: false };
-function dessinerImage(c, src, photo = false) {
-  return new Promise((ok, ko) => {
-    const im = new Image();
-    im.onerror = ko;
-    im.onload = () => {
-      const x = c.getContext('2d'), e = Math.min(c.width / im.width, c.height / im.height, photo ? Infinity : 1);
-      x.clearRect(0, 0, c.width, c.height);
-      x.drawImage(im, (c.width - im.width * e) / 2, (c.height - im.height * e) / 2, im.width * e, im.height * e);
-      if (photo) { // fond clair rendu transparent, trait gardé en encre foncée
-        const d = x.getImageData(0, 0, c.width, c.height), p = d.data;
-        for (let i = 0; i < p.length; i += 4) {
-          const clair = (p[i] + p[i + 1] + p[i + 2]) / 3, a = p[i + 3] ? Math.max(0, Math.min(255, (165 - clair) * 4)) : 0;
-          p[i] = 15; p[i + 1] = 20; p[i + 2] = 60; p[i + 3] = a;
-        }
-        x.putImageData(d, 0, 0);
-      }
-      ok();
-    };
-    im.src = src;
-  });
-}
-function brancherSignature(c) {
-  const x = c.getContext('2d');
-  let avant = null;
-  const ici = (ev) => { const r = c.getBoundingClientRect(); return [(ev.clientX - r.left) * c.width / r.width, (ev.clientY - r.top) * c.height / r.height]; };
-  c.addEventListener('pointerdown', (ev) => { ev.preventDefault(); c.setPointerCapture(ev.pointerId); avant = ici(ev); });
-  c.addEventListener('pointermove', (ev) => {
-    if (!avant) return;
-    const p = ici(ev);
-    Object.assign(x, { lineWidth: 6, lineCap: 'round', lineJoin: 'round', strokeStyle: 'rgb(15,20,60)' });
-    x.beginPath(); x.moveTo(...avant); x.lineTo(...p); x.stroke();
-    avant = p;
-    signature.change = true;
-  });
-  for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, () => { avant = null; });
-}
-/** Signature recadrée au plus près, en PNG base64 ; chaîne vide si le cadre est vide. */
-function lireSignature(c) {
-  const { width: w, height: h } = c, p = c.getContext('2d').getImageData(0, 0, w, h).data;
-  let g = w, d = -1, t = h, b = -1;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (p[(y * w + x) * 4 + 3] > 40) { g = Math.min(g, x); d = Math.max(d, x); t = Math.min(t, y); b = Math.max(b, y); }
-  if (d < 0) return '';
-  const o = document.createElement('canvas');
-  o.width = d - g + 13; o.height = b - t + 13;
-  o.getContext('2d').drawImage(c, 6 - g, 6 - t);
-  return o.toDataURL('image/png').split(',')[1];
-}
 export async function enregistrerReglages(f) {
   const b = f.querySelector('[type=submit]');
   const corps = { action: 'enregistrer-reglages', valeurs: Object.fromEntries(REGLAGES.flatMap(([, c]) => c).map(([k]) => [k, f[k].value])) };
@@ -385,7 +351,7 @@ async function envoyer(mode) {
   dessiner();
   try {
     await gestion({ action: moi.type, mode, reference: e.reference, id: moi.id });
-    ctx.message(mode === 'test' ? 'Test envoyé sur ton adresse e-mail.' : moi.type === 'contrat' ? 'Contrat signé et RIB envoyés.' : 'Accès envoyé.');
+    ctx.message(mode === 'test' ? moi.type === 'contrat' ? 'Test envoyé sur ton adresse. Tu peux signer pour voir : rien ne change dans le dossier.' : 'Test envoyé sur ton adresse e-mail.' : moi.type === 'contrat' ? 'Contrat à signer et RIB envoyés.' : 'Accès envoyé.');
     if (mode === 'envoi') {
       if (panneau === moi) fermer();
       await charger().catch(() => ctx.message('E-mail envoyé. Recharge la page pour voir le dossier à jour.'));
@@ -427,7 +393,7 @@ export async function vueEleves(c) {
   }
   dessiner(true);
 }
-export function oublier() { clearTimeout(noteEnAttente?.t); noteEnAttente = null; fermer(); eleves = null; attendus = []; envois = []; filtre = 'tous'; cherche = ''; }
+export function oublier() { clearTimeout(noteEnAttente?.t); noteEnAttente = null; fermer(); eleves = null; attendus = []; envois = []; contrats = []; filtre = 'tous'; cherche = ''; }
 
 export const actions = {
   'el-filtre': (b) => { filtre = b.dataset.f; dessiner(); document.querySelector(`[data-f="${filtre}"]`)?.focus(); },
@@ -436,7 +402,16 @@ export const actions = {
   'el-preparer': (b) => preparer(b.dataset.type),
   'el-envoyer': (b) => envoyer(b.dataset.mode),
   'el-fermer': () => { const t = panneau?.type; fermer(); dessiner(); document.getElementById(`el-preparer-${t}`)?.focus({ preventScroll: true }); },
-  'el-effacer': () => { const c = document.getElementById('el-signature'); c.getContext('2d').clearRect(0, 0, c.width, c.height); signature.change = true; },
+  'el-signe': async (b) => {
+    b.disabled = true;
+    try {
+      const { pdf } = await gestion({ action: 'contrat-signe', reference: courant().reference });
+      const url = URL.createObjectURL(new Blob([Uint8Array.from(atob(pdf), (c) => c.charCodeAt(0))], { type: 'application/pdf' }));
+      // Lien plutôt qu'une fenêtre : Safari bloque les fenêtres ouvertes après une attente
+      b.outerHTML = `<a href="${url}" target="_blank" rel="noopener">Lire le contrat signé (PDF)</a>`;
+    } catch (err) { b.disabled = false; ctx.message(err.message, 'erreur'); }
+  },
+  'el-effacer': () => { effacer(document.getElementById('el-signature')); signature.change = true; },
   'el-lien': async () => {
     try { await navigator.clipboard.writeText(LIEN); ctx.message('Lien copié.'); } catch { ctx.message(`Copie le lien à la main : ${LIEN}`, 'erreur'); }
   },

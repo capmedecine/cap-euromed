@@ -10,14 +10,16 @@ const ENCRE = hex('030302'), GRIS = hex('595957'), ACCENT = hex('C93600'), CREME
 const PAGE = [595.28, 841.89], MARGE = 62, HAUT = 762, BAS = 62, LARGE = PAGE[0] - 2 * MARGE;
 const octets = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 
-/** blocs : voir remplir() ; signature : image PNG en base64, ou rien. Renvoie les octets du PDF. */
-export async function pdf(blocs, reference, signature) {
+/** blocs : voir remplir() ; images : { colonne du tableau de signatures: PNG en base64 } ; essai : mention « test » sur chaque page.
+    Renvoie les octets du PDF. */
+export async function pdf(blocs, reference, images = {}, essai = false) {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const police = (b64) => doc.embedFont(octets(b64), { features: { liga: false } });
   const [texte, gras, titre] = await Promise.all([polices.TEXTE, polices.GRAS, polices.TITRE].map(police));
   const logo = await doc.embedPng(octets(LOGO));
-  const image = signature ? await doc.embedPng(octets(signature)) : null;
+  const signees = {};
+  for (const [j, png] of Object.entries(images)) signees[j] = await doc.embedPng(octets(png));
   doc.setTitle(`Contrat ${reference}`);
   doc.setAuthor('Cap EuroMed');
   doc.setLanguage('fr-FR');
@@ -115,7 +117,7 @@ export async function pdf(blocs, reference, signature) {
     const blocs = ls.map((l) => {
       const champ = l.match(/^(Titulaire du compte|IBAN|BIC|Libellé) : (.*)$/);
       if (champ) return { nom: `${champ[1]} :`, x: 115, l: lignes(champ[2], LARGE - 24 - 115, { f: gras }) };
-      if (l.startsWith('☐')) return { coche: true, x: 20, l: lignes(l.slice(2), LARGE - 24 - 20) };
+      if (/^[☐☒]/.test(l)) return { coche: true, choisie: l.startsWith('☒'), x: 20, l: lignes(l.slice(2), LARGE - 24 - 20) };
       return { x: 0, color: l.startsWith('ci-après') ? GRIS : ENCRE, l: lignes(l, LARGE - 24) };
     });
     const h = blocs.reduce((s, b) => s + b.l.length * 14.2 + 4, 0) + 16;
@@ -125,6 +127,7 @@ export async function pdf(blocs, reference, signature) {
     for (const b of blocs) {
       if (b.nom) page.drawText(b.nom, { x: MARGE + 12, y: yy - 10, size: 10, font: texte, color: GRIS });
       if (b.coche) page.drawRectangle({ x: MARGE + 12, y: yy - 11.5, width: 10, height: 10, borderColor: ENCRE, borderWidth: 0.9 });
+      if (b.choisie) for (const [y1, y2] of [[yy - 9.5, yy - 3.5], [yy - 3.5, yy - 9.5]]) page.drawLine({ start: { x: MARGE + 14, y: y1 }, end: { x: MARGE + 20, y: y2 }, thickness: 1.6, color: ENCRE });
       for (const l of b.l) { ecrire(l, MARGE + 12 + b.x, yy - 10, 10, b.color ?? ENCRE); yy -= 14.2; }
       yy -= 4;
     }
@@ -158,7 +161,8 @@ export async function pdf(blocs, reference, signature) {
       c.forEach((cell, j) => {
         page.drawRectangle({ x, y: y - h, width: w[j], height: h, borderColor: FILET, borderWidth: 0.6, ...(i ? {} : { color: CREME }) });
         cell.forEach((l, k) => ecrire(l, x + 7, y - 16 - k * 13, i === 0 ? 11 : j === 0 ? 9 : 10, i && !j ? GRIS : ENCRE));
-        if (image && i === rangs.length - 1 && j === 1) {
+        const image = signees[j];
+        if (image && i === rangs.length - 1) {
           const e = Math.min((w[j] - 16) / image.width, (h - 12) / image.height);
           page.drawImage(image, { x: x + (w[j] - image.width * e) / 2, y: y - h + (h - image.height * e) / 2, width: image.width * e, height: image.height * e });
         }
@@ -175,6 +179,7 @@ export async function pdf(blocs, reference, signature) {
 
   const pages = doc.getPages();
   pages.forEach((p, i) => {
+    if (essai) p.drawText('TEST, sans valeur', { x: MARGE + LARGE - gras.widthOfTextAtSize('TEST, sans valeur', 11), y: 795, size: 11, font: gras, color: ACCENT });
     const n = `Page ${i + 1} sur ${pages.length}`;
     p.drawText(`Contrat n° ${reference}`, { x: MARGE, y: 34, size: 8.5, font: texte, color: GRIS });
     p.drawText(n, { x: MARGE + LARGE - texte.widthOfTextAtSize(n, 8.5), y: 34, size: 8.5, font: texte, color: GRIS });
