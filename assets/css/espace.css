@@ -129,3 +129,87 @@
 .es-toast{position:fixed;left:50%;bottom:22px;z-index:50;transform:translateX(-50%);max-width:min(92vw,520px);padding:13px 18px;border-radius:14px;background:var(--ink);color:#fff;font:500 15px/1.4 var(--sans);box-shadow:var(--sh-md)}
 .es-toast.erreur{background:#7f1d1d}
 @media (prefers-reduced-motion:reduce){.es-spin{animation-duration:2s}.es-barre > span{transition:none}}
+
+/* Tableau « Élèves » (admin, eleves.js) */
+.el-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 26px}
+.el-stat{border-radius:18px;padding:16px 18px;background:#fff}
+.el-stat b{display:block;font:400 32px/1.1 var(--serif);letter-spacing:-.03em}
+.el-stat span{display:block;margin-top:4px;font-size:14.5px;line-height:1.35}
+.el-stat.toi,.el-qui.toi,.el-faire.toi{background:var(--blush)}
+.el-stat.eleve,.el-qui.eleve,.el-faire.eleve{background:var(--peri)}
+.el-qui.fini,.el-faire.fini{background:var(--mint)}
+.el-qui.pause,.el-qui.annule,.el-faire.pause,.el-faire.annule{background:#ebe5df}
+.el-outils{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.el-filtres{display:flex;flex-wrap:wrap;gap:6px}
+.el-filtres button{min-height:44px;padding:0 14px;border:1px solid #d8ccc0;border-radius:99px;background:none;font:500 15px/1 var(--sans);cursor:pointer}
+.el-filtres button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.espace #el-q{margin-left:auto;width:200px;height:44px;border-radius:99px;padding:0 18px}
+.el-liste{background:#fff;border-radius:22px;box-shadow:var(--sh-xl);overflow:hidden}
+.el-tete,.el-ligne{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2.1fr) minmax(0,1.8fr) 104px;gap:18px;align-items:center;padding:16px 22px}
+.el-tete{padding-block:11px;border-bottom:1px solid var(--cloud);font-size:14px;color:var(--graphite)}
+.el-ligne{border-top:1px solid var(--cloud);color:inherit;text-decoration:none}
+.el-tete + .el-ligne{border-top:0}
+a.el-ligne:hover{background:#fffaf5}
+.el-ligne:focus-visible{outline-offset:-3px}
+.el-ligne.annule{opacity:.65}
+.el-nom b{display:block;font-size:17px;overflow-wrap:anywhere}
+.el-nom span,.el-lim span{display:block;font-size:14px;color:var(--graphite)}
+.el-pas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.el-tete .el-pas{text-align:center;font-size:12.5px;letter-spacing:-.02em}
+.el-p{position:relative;display:grid;justify-items:center;gap:4px;font-size:13px;color:var(--graphite)}
+.el-p + .el-p::before{content:"";position:absolute;top:13px;right:calc(50% + 14px);width:calc(100% - 28px);height:2px;background:var(--ash)}
+.el-p.ok + .el-p.ok::before{background:var(--mint)}
+.el-p em{display:none;font-style:normal}
+.el-rond{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid #d8ccc0;background:#fff;font-size:12px;font-weight:700;color:var(--ink)}
+.ok > .el-rond{background:var(--mint);border-color:var(--mint)}
+.mi > .el-rond{background:var(--marigold);border-color:#e9cc58}
+.el-rond svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.el-qui{display:inline-block;margin-bottom:5px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:500}
+.el-suite{font-size:15px;line-height:1.35}
+.el-suite strong{display:block;font-weight:500}
+.el-lim b{font-weight:500}
+.el-lim.urgent,.el-lim.urgent span{color:#b02a00}
+.el-vide{padding:40px 22px;text-align:center;color:var(--graphite)}
+.el-ajout{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
+.el-ajout input{flex:1 1 200px}
+.el-retour{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.el-faire{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:20px 0 0;padding:18px 22px;border-radius:20px}
+.el-faire p{font-size:14.5px}
+.el-faire strong{display:block;font:400 22px/1.25 var(--serif);letter-spacing:-.02em}
+.el-deux{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
+.el-etape{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 16px;padding:18px 0;border-top:1px solid var(--cloud)}
+.el-etape:first-child{border-top:0;padding-top:0}
+.el-etape:last-child{padding-bottom:0}
+.el-etape h3{font:700 17px/28px var(--sans)}
+.el-corps{grid-column:2;min-width:0}
+.el-alerte{margin:4px 0;padding:10px 14px;border-radius:12px;background:var(--marigold);font-size:14.5px}
+.el-tache{display:flex;align-items:center;gap:12px;min-height:48px}
+.el-tache label{display:flex;align-items:center;gap:12px;flex:1;min-height:44px;line-height:1.35;cursor:pointer}
+.el-tache small{display:block;font-size:14px;color:var(--graphite)}
+.espace .el-tache input[type="checkbox"]{flex:none;width:22px;height:22px;margin:0;accent-color:#1f7a3a}
+.espace .el-tache input[type="date"]{flex:none;width:160px;height:44px;padding:0 10px}
+.el-session{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px 34px;font-size:14.5px;color:var(--graphite)}
+.espace .el-session select{height:44px;padding:0 10px}
+.el-cote textarea{display:block;width:100%;min-height:130px;padding:12px 14px;border:1px solid rgba(3,3,2,.18);border-radius:14px;background:#fff;color:var(--ink);font:400 16px/1.5 var(--sans);resize:vertical}
+.el-cote #el-note-info{min-height:1.6em;margin-top:6px}
+.el-cote > div{margin-top:18px}
+.el-infos{display:grid;gap:12px;margin:0}
+.el-infos dt{font-size:14px;color:var(--graphite)}
+.el-infos dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:900px){
+  .el-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .el-tete{display:none}
+  .el-ligne{grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:18px}
+  .el-ligne .el-pas,.el-ligne .el-suite{grid-column:1/-1}
+  .el-ligne .el-lim{grid-area:1/2;text-align:right}
+  .el-p em{display:block}
+  .el-outils{flex-direction:column;align-items:stretch}
+  .espace #el-q{width:100%;margin:0}
+  .el-deux{grid-template-columns:minmax(0,1fr);gap:0}
+}
+@media (max-width:520px){
+  .el-tache{flex-wrap:wrap;gap:0;padding-bottom:6px}
+  .el-tache label{flex-basis:100%}
+  .espace .el-tache input[type="date"]{margin-left:34px}
+  .el-stat{padding:14px}
+}

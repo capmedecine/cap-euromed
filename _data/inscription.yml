@@ -2,6 +2,8 @@
 # Frais facturés par les facultés, à revérifier chaque année sur leurs sites :
 #   Košice    : https://www.upjs.sk/lekarska-fakulta/en/applicants/entrance-examination/ (30 €, vérifié le 23/12/2026)
 #   Bratislava : https://www.fmed.uniba.sk/en/study/for-applicants/admission-process (85 € par candidature, vérifié le 23/12/2026)
+# cout_fac et sessions servent au tableau « Élèves » de l'espace admin (assets/js/eleves.js), à revérifier chaque année sur les mêmes pages.
+# cout_fac : ce que la fac facture. sessions : ouverture (si elle est à venir) et limite des candidatures, puis date d'examen (vérifiées le 24/12/2026).
 agence: 250
 filieres:
   - id: dentaire
@@ -16,8 +18,16 @@ facs:
     nom: Université Pavol Jozef Šafárik (UPJŠ)
     examen: Examen sur place, à Košice
     frais: 30
+    cout_fac: 30
+    sessions:
+      - { limite: "2027-06-02", examen: { medecine: "2027-06-16", dentaire: "2027-06-16" } }
+      - { limite: "2027-08-10", examen: { medecine: "2027-08-24", dentaire: "2027-08-24" } }
   - id: bratislava
     ville: Bratislava
     nom: Université Comenius
     examen: Examen en ligne en mars, en ligne ou sur place en août
     frais: 30  # décision d'Antoine (23/12/2026) : tarif demandé à l'étudiant ; la fac facture 85 €, l'agence paie la différence
+    cout_fac: 85
+    sessions:
+      - { ouvre: "2027-01-01", limite: "2027-02-21", examen: { medecine: "2027-03-15", dentaire: "2027-03-16" } }
+      - { ouvre: "2027-03-17", limite: "2027-07-25", examen: { medecine: "2027-08-16", dentaire: "2027-08-17" } }
