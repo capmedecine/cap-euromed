@@ -9,8 +9,9 @@ import { pdf } from './pdf.js';
 
 const JOURS_ACCES = 7, JOURS_CONTRAT = 30; // validité des liens
 const CHAMPS = ['titulaire_compte', 'iban', 'bic', 'forme_juridique', 'adresse_agence', 'numero_entreprise', 'numero_tva', 'mediateur', 'nombre_visios', 'traductions'];
-// Sans ces informations, le contrat n'identifie pas le vendeur ou le compte à créditer : pas d'envoi à un élève (le test reste possible).
-const OBLIGATOIRES = ['titulaire_compte', 'iban', 'forme_juridique', 'adresse_agence', 'numero_entreprise'];
+// Sans ces informations, l'élève ne sait pas quel compte créditer : pas d'envoi (le test reste possible).
+// Statut juridique, adresse et numéro d'entreprise ne bloquent pas : demande d'Antoine (24/12/2026), il les ajoutera plus tard. Ne pas les remettre ici sans son accord.
+const OBLIGATOIRES = ['titulaire_compte', 'iban'];
 
 const actions: Record<string, (d: Tout) => Promise<unknown>> = {
   reglages: async () => {
