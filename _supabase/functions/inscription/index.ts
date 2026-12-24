@@ -5,6 +5,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { zipSync } from 'npm:fflate@0.8.2';
 import { encodeBase64 } from 'jsr:@std/encoding@1/base64';
 import { docx, remplir } from './contrat.js';
+import { courriel } from './courriel.js';
 
 const ORIGINE = 'https://cap-euromed.fr';
 const entetes = {
@@ -50,20 +51,14 @@ async function envoyerContrat(base: any, reference: string) {
   const reglages = Object.fromEntries(reg.data.map((l: { cle: string; valeur: string }) => [l.cle, l.valeur]));
   const i = ins.data;
   const { corps, manquants, total } = remplir(i, reglages);
-  const lignes = [
-    `Nouvelle inscription : ${i.prenom} ${i.nom}`, `Référence : ${reference}`, `Total : ${total} €`,
-    `E-mail : ${i.email}`, `Téléphone : ${i.telephone}`,
-    ...(i.parent_nom ? [`Étudiant mineur. Parent : ${i.parent_nom}, ${i.parent_email}, ${i.parent_telephone}`] : []),
-    '', 'Le contrat rempli est en pièce jointe (Word). Relis-le avant de l’envoyer à l’étudiant.',
-    ...(manquants.length ? ['', `Infos non renseignées, donc absentes du contrat : ${manquants.join(', ')}.`] : []),
-  ];
+  const { text, html } = courriel(i, total, manquants);
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST', signal: AbortSignal.timeout(8000),
     headers: { Authorization: `Bearer ${Deno.env.get('RESEND_API_KEY')}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: 'Inscriptions Cap EuroMed <onboarding@resend.dev>', to: [reglages.email_agence],
-      subject: `Contrat à relire : ${i.prenom} ${i.nom} (${reference})`, text: lignes.join('\n'),
-      attachments: [{ filename: `Contrat ${reference}.docx`, content: encodeBase64(docx(corps, zipSync)) }],
+      subject: `Contrat à relire : ${i.prenom} ${i.nom} (${reference})`, text, html,
+      attachments: [{ filename: `Contrat ${reference}.docx`, content: encodeBase64(docx(corps, zipSync, reference)) }],
     }),
   });
   if (!r.ok) throw new Error(`Resend ${r.status} : ${(await r.text()).slice(0, 300)}`);
