@@ -34,6 +34,8 @@ et la bibliothèque `assets/js/vendor/supabase-2.119.0.js`. Les comptes et les d
 - Texte du contrat : `functions/inscription/contrat.js`, à redéployer après modification.
 - Envoyer le contrat signé, le RIB et l'accès : depuis le dossier de l'élève. Fonctions `gestion` et `bienvenue` (sans vérification JWT :
   elles contrôlent elles-mêmes l'admin ou le jeton), `6-envois.sql`, domaine `cap-euromed.fr` validé dans Resend. Le bouton « M'envoyer un test » marche sans le domaine.
+- Contrat signé en ligne : l'e-mail mène à `/signer/`. Fonction publique `signer` (le lien fait foi), table `contrats` (`7-contrats.sql`) qui garde
+  le PDF présenté, le PDF signé et les preuves. « M'envoyer un test » crée un contrat d'essai complet, signable, marqué « sans valeur ».
 - Déployer une fonction : la déployée importe `index.ts` depuis GitHub avec un numéro de commit ; changer ce numéro et redéployer.
 - Suivre chaque élève : onglet « Élèves » de l'espace étudiant, visible par un admin (`5-suivi.sql`, `assets/js/eleves.js`).
 - Voir les inscriptions : Table Editor > `inscriptions`. `contrat_recu` à faux = l'e-mail n'est pas parti.

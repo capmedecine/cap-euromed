@@ -1,0 +1,18 @@
+---
+# Page cachée : ouverte avec le lien personnel reçu par e-mail (/signer/#<jeton>). Absente du menu, du sitemap et de Google (noindex).
+# Contenu : fonction Supabase « signer ». Styles et script : assets/css/signer.css, assets/js/signer.js.
+layout: base
+lang: fr
+title: "Signer mon contrat | Cap EuroMed"
+description: "Lis et signe ton contrat d'accompagnement Cap EuroMed en ligne."
+robots: "noindex, nofollow"
+no_float: true
+extra_css: /assets/css/signer.css
+---
+<section class="sg" aria-live="polite">
+  <div class="sg-in" id="signer" data-url="{{ site.supabase_url }}" data-key="{{ site.supabase_anon_key }}">
+    <p role="status">Chargement de ton contrat…</p>
+    <noscript><p>Active JavaScript pour lire et signer ton contrat.</p></noscript>
+  </div>
+</section>
+<script type="module" src="/assets/js/signer.js?v={{ site.asset_version }}"></script>
