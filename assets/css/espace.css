@@ -213,3 +213,17 @@ a.el-ligne:hover{background:#fffaf5}
   .espace .el-tache input[type="date"]{margin-left:34px}
   .el-stat{padding:14px}
 }
+.el-titre{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between}
+.el-titre a{padding:10px 0;text-underline-offset:3px}
+.el-envoi{margin:8px 0 4px}
+.el-panneau{display:grid;gap:10px;margin:12px 0 4px;padding:16px 18px;border-radius:16px;background:var(--canvas)}
+.el-panneau p{margin:0;overflow-wrap:anywhere}
+.el-boutons{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.el-boutons .btn{white-space:normal}
+.btn:disabled{opacity:.5;cursor:default}
+.el-reglages > .el-boutons{margin-top:20px}
+.el-reglages label.btn:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+#el-signature{display:block;width:100%;max-width:560px;aspect-ratio:5/2;margin:14px 0 10px;border:1.5px dashed #bfb2a5;border-radius:14px;background:#fff;touch-action:none;cursor:crosshair}
+.el-corriger{margin-top:14px}
+.el-corriger summary{padding:8px 0;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.el-corriger form{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}

@@ -140,6 +140,7 @@ async function charger() {
 
 function route() {
   if (!sb) return;
+  if (location.hash.startsWith('#/bienvenue/')) return vueBienvenue();
   if (st.lien && st.user) return vueNouveauMdp();
   if (!st.user) return vueConnexion();
   if (!st.charge) return charger();
@@ -208,6 +209,34 @@ function vueNouveauMdp() {
       <label>Confirme le mot de passe<input type="password" name="mdp2" autocomplete="new-password" minlength="8" required></label>
       <button class="btn btn-ink" type="submit">Enregistrer</button>
     </form>`));
+}
+/* Lien d'accès envoyé par e-mail depuis le tableau « Élèves » : #/bienvenue/<jeton> */
+function vueBienvenue() {
+  afficher(seul(`<h1>Bienvenue&#8239;! Choisis ton mot de passe</h1>
+    <p>Au moins 8 caractères. Tu t'en serviras avec ton adresse e-mail pour te reconnecter.</p>
+    <form data-form="bienvenue" class="es-form">
+      <label>Mot de passe<input type="password" name="mdp" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+      <label>Confirme le mot de passe<input type="password" name="mdp2" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+      <button class="btn btn-ink" type="submit">Ouvrir mon espace</button>
+    </form>`));
+}
+async function bienvenue(f) {
+  if (f.mdp.value !== f.mdp2.value) return message('Les deux mots de passe ne sont pas identiques.', 'erreur');
+  const jeton = location.hash.replace('#/bienvenue/', '');
+  if (jeton === 'test') return message('C’est un test : avec un vrai lien, l’espace de l’élève s’ouvrirait ici.');
+  const b = f.querySelector('button'), mdp = f.mdp.value;
+  b.disabled = true;
+  const { data, error } = await sb.functions.invoke('bienvenue', { body: { jeton, mdp } });
+  if (error) {
+    let texte = '';
+    try { texte = (await error.context.json()).erreur; } catch { /* pas de réponse lisible */ }
+    b.disabled = false;
+    return message(texte || 'Pas de réponse du serveur. Vérifie ta connexion et réessaie.', 'erreur');
+  }
+  history.replaceState(null, '', `${location.pathname}#/accueil`);
+  const { error: refus } = await sb.auth.signInWithPassword({ email: data.email, password: mdp });
+  if (refus) message('Ton mot de passe est enregistré. Connecte-toi.');
+  route();
 }
 async function connexion(f) {
   const b = f.querySelector('button'); b.disabled = true;
@@ -629,7 +658,7 @@ async function vueSuivi() {
     <p class="es-lead">Où en est chaque étudiant, en ${MATIERE.nom.toLowerCase()}.</p>
     ${lignes ? `<div class="es-tableau es-carte"><table><thead><tr><th>Étudiant</th><th class="num">Travaillées</th><th class="num">Réussies</th><th class="num">À revoir</th><th class="num">Examens</th><th class="num">Dernier</th><th class="num">Meilleur</th><th>Dernière activité</th></tr></thead><tbody>${lignes}</tbody></table></div>`
       : '<section class="es-carte"><p>Aucun étudiant pour l’instant.</p></section>'}
-    <p class="es-note">Pour donner accès à un étudiant : Supabase, Authentication, Users, « Invite user ». Il reçoit un e-mail pour choisir son mot de passe.</p>`), false);
+    <p class="es-note">Pour donner accès à un étudiant : ouvre son dossier dans l’onglet « Élèves », puis « Envoyer l’accès par e-mail ».</p>`), false);
 }
 
 function vueCompte() {
@@ -683,7 +712,7 @@ root.addEventListener('submit', (e) => {
   const f = e.target.closest('form[data-form]');
   if (!f) return;
   e.preventDefault();
-  ({ connexion, oubli, mdp: enregistrerMdp, 'el-ajout': eleves?.ajouter })[f.dataset.form]?.(f);
+  ({ connexion, oubli, mdp: enregistrerMdp, 'el-ajout': eleves?.ajouter, 'el-reglages': eleves?.enregistrerReglages, 'el-naissance': eleves?.corrigerNaissance, bienvenue })[f.dataset.form]?.(f);
 });
 
 demarrer();

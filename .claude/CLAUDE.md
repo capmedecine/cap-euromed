@@ -38,7 +38,8 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   être commitée (dépôt public) : elle s'importe à part dans Supabase.
 - Tableau « Élèves » (admin seulement) : onglet `#/eleves` de l'espace étudiant, `assets/js/eleves.js`, styles `.el-*` dans `espace.css`,
   tables `suivi_eleves` et `eleves_attendus` (`_supabase/5-suivi.sql`). Frais et dates limites des facs dans `_data/inscription.yml`
-  (`cout_fac`, `sessions`), à revérifier chaque année. Aucun nom d'élève dans le dépôt.
+  (`cout_fac`, `sessions`), à revérifier chaque année. Envois par e-mail (contrat PDF signé + RIB, lien d'accès) : fonctions Supabase
+  `gestion` (admin) et `bienvenue` (mot de passe choisi avec le lien reçu), `6-envois.sql`. RIB et signature : `#/eleves/reglages`, jamais dans le dépôt. Aucun nom d'élève dans le dépôt.
 - `inscription/index.html` : page cachée (FR, noindex, hors menu et sitemap) envoyée par lien aux étudiants qui démarrent. Tarifs dans
   `_data/inscription.yml` (frais d'examen à revérifier chaque année), `assets/js/inscription.js`, `assets/css/inscription.css`,
   enregistrement dans Supabase et contrat Word envoyé à Antoine (`_supabase/functions/inscription`, `3-inscriptions.sql`, `4-contrat.sql`). Pas de paiement en ligne. Jamais de RIB ni de données d'étudiant dans le dépôt.
