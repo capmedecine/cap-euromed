@@ -32,6 +32,7 @@ et la bibliothèque `assets/js/vendor/supabase-2.119.0.js`. Les comptes et les d
 - À chaque inscription : enregistrement, contrat Word rempli, e-mail à l'adresse `email_agence`. L'étudiant ne reçoit rien automatiquement.
 - Infos de l'agence, RIB et prix du contrat : Table Editor > `contrat_reglages`. Prix à garder identiques à `_data/inscription.yml`.
 - Texte du contrat : `functions/inscription/contrat.js`, à redéployer après modification.
-- Voir les inscriptions : Table Editor > `inscriptions`. `contrat_recu` à faux = l'e-mail n'est pas parti. Mettre à jour `statut` à la main.
+- Suivre chaque élève : onglet « Élèves » de l'espace étudiant, visible par un admin (`5-suivi.sql`, `assets/js/eleves.js`).
+- Voir les inscriptions : Table Editor > `inscriptions`. `contrat_recu` à faux = l'e-mail n'est pas parti.
 - Un visiteur peut seulement déposer une inscription, jamais lire la table.
 - Projet Supabase en pause : l'enregistrement échoue et la page propose l'envoi par WhatsApp. Le relancer avant d'envoyer le lien.

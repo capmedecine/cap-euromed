@@ -11,6 +11,7 @@ const ROUTES = [
   ['entrainement', 'S’entraîner'],
   ['examen', 'Examen blanc'],
   ['a-revoir', 'À revoir'],
+  ['eleves', 'Élèves'],
   ['suivi', 'Suivi des étudiants'],
 ];
 
@@ -21,6 +22,8 @@ let examen = null;     // examen blanc en cours
 let resultat = null;   // dernier résultat d'examen affiché
 let minuteur = null;
 let confirmation = false;
+let eleves = null;     // module eleves.js, chargé seulement pour un admin
+const ADMIN = ['eleves', 'suivi'];
 
 /* ---------- Utilitaires ---------- */
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -106,6 +109,7 @@ function reinitialiser() {
   clearInterval(minuteur); minuteur = null;
   Object.assign(st, { user: null, profil: null, questions: [], parId: new Map(), prog: new Map(), examens: [], charge: false, enCours: null, lien: null });
   serie = null; examen = null; resultat = null;
+  eleves?.oublier();
 }
 
 async function charger() {
@@ -145,6 +149,7 @@ function route() {
   if (r === 'entrainement') return serie ? vueSerie() : vueEntrainement();
   if (r === 'examen') return examen ? vueExamen() : resultat ? vueResultat() : vueExamenIntro();
   if (r === 'a-revoir') return vueARevoir();
+  if (/^eleves(\/|$)/.test(r) && st.profil?.role === 'admin') return vueEleves();
   if (r === 'suivi' && st.profil?.role === 'admin') return vueSuivi();
   if (r === 'compte') return vueCompte();
   return vueAccueil();
@@ -156,7 +161,7 @@ function seul(contenu) {
 }
 function cadre(actif, contenu) {
   const n = stats().aRevoir;
-  const liens = ROUTES.filter(([r]) => r !== 'suivi' || st.profil?.role === 'admin')
+  const liens = ROUTES.filter(([r]) => !ADMIN.includes(r) || st.profil?.role === 'admin')
     .map(([r, label]) => `<a href="#/${r}"${r === actif ? ' aria-current="page"' : ''}>${esc(label)}${r === 'a-revoir' && n ? ` <span class="es-pastille">${n}</span>` : ''}</a>`).join('');
   const bandeau = examen && actif !== 'examen'
     ? `<a class="es-bandeau" href="#/examen">Examen blanc en cours : il te reste ${chrono((examen.fin - Date.now()) / 1000)}. Reprendre</a>` : '';
@@ -171,7 +176,7 @@ function cadre(actif, contenu) {
     </div>
     <nav class="es-nav" aria-label="Espace étudiant"><div class="es-nav-in">${liens}</div></nav>
   </header>${bandeau}
-  <main class="es-main${actif === 'suivi' ? ' large' : ''}" id="contenu">${contenu}</main>`;
+  <main class="es-main${ADMIN.includes(actif) ? ' large' : ''}" id="contenu">${contenu}</main>`;
 }
 
 /* ---------- Vues : connexion ---------- */
@@ -599,6 +604,13 @@ function vueARevoir() {
       : '<section class="es-carte"><p>Rien à revoir pour l’instant.</p></section>'}`));
 }
 
+async function vueEleves() {
+  try { eleves ??= await import(`./eleves.js${new URL(import.meta.url).search}`); }
+  catch { return message('Le tableau n’a pas pu être chargé. Recharge la page.', 'erreur'); }
+  if (!location.hash.startsWith('#/eleves')) return;
+  eleves.vueEleves({ sb, esc, message, monter: (html, haut) => afficher(cadre('eleves', html), haut) });
+}
+
 async function vueSuivi() {
   afficher(cadre('suivi', '<h1>Suivi des étudiants</h1><div class="es-chargement" role="status"><span class="es-spin" aria-hidden="true"></span>Chargement…</div>'));
   const { data, error } = await sb.rpc('suivi_etudiants');
@@ -664,14 +676,14 @@ const actions = {
 root.addEventListener('click', (e) => {
   const b = e.target.closest('[data-action]');
   if (!b || b.disabled || !root.contains(b)) return;
-  const f = actions[b.dataset.action];
+  const f = actions[b.dataset.action] || eleves?.actions[b.dataset.action];
   if (f) { e.preventDefault(); f(b); }
 });
 root.addEventListener('submit', (e) => {
   const f = e.target.closest('form[data-form]');
   if (!f) return;
   e.preventDefault();
-  ({ connexion, oubli, mdp: enregistrerMdp })[f.dataset.form]?.(f);
+  ({ connexion, oubli, mdp: enregistrerMdp, 'el-ajout': eleves?.ajouter })[f.dataset.form]?.(f);
 });
 
 demarrer();

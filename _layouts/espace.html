@@ -18,7 +18,7 @@
 <body class="espace">
 <div id="espace">{{ content }}</div>
 <script src="/assets/js/vendor/supabase-2.119.0.js"></script>
-<script>window.ESPACE_CONFIG = { url: {{ site.supabase_url | jsonify }}, key: {{ site.supabase_anon_key | jsonify }} };</script>
+<script>window.ESPACE_CONFIG = { url: {{ site.supabase_url | jsonify }}, key: {{ site.supabase_anon_key | jsonify }}, tarifs: {{ site.data.inscription | jsonify }} };</script>
 <script type="module" src="/assets/js/espace.js?v={{ site.asset_version }}"></script>
 </body>
 </html>
