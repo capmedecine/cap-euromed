@@ -1,7 +1,7 @@
 ---
 # Page cachée : envoyée par lien aux étudiants qui démarrent. Absente du menu, du sitemap et de Google (noindex).
 # Ne pas l'ajouter à robots.txt : cela la rendrait visible et empêcherait Google de lire le noindex.
-# Tarifs : _data/inscription.yml. Enregistrement : fonction Supabase « inscrire » (_supabase/3-inscriptions.sql).
+# Tarifs : _data/inscription.yml. Enregistrement : fonction Supabase « inscription » (_supabase/functions/inscription).
 layout: base
 lang: fr
 title: "Inscription | Cap EuroMed"
@@ -60,6 +60,7 @@ extra_js: /assets/js/inscription.js
             <label>Date de naissance<input name="naissance" type="date" autocomplete="bday" min="1940-01-01" required></label>
             <label>Téléphone (WhatsApp)<input name="telephone" type="tel" autocomplete="tel" maxlength="30" pattern="[0-9+(). \-]{8,30}" required></label>
             <label class="ins-large">E-mail<input name="email" type="email" autocomplete="email" maxlength="160" required></label>
+            <label class="ins-large">Adresse postale<input name="adresse" autocomplete="street-address" minlength="5" maxlength="250" placeholder="Numéro, rue, code postal, ville, pays" required></label>
           </div>
         </fieldset>
 

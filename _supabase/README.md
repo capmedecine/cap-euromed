@@ -27,8 +27,11 @@ et la bibliothèque `assets/js/vendor/supabase-2.119.0.js`. Les comptes et les d
 - Admin (`profils.role = 'admin'`) : lit aussi la progression et les examens de tous (onglet « Suivi des étudiants »).
 
 ## Inscriptions (page cachée `/inscription/`)
-- Installation : SQL Editor, coller `3-inscriptions.sql`, Run (après `1-structure.sql`).
-- Voir les inscriptions : Table Editor > `inscriptions`. Mettre à jour `statut` à la main (recue, contrat_envoye, validee, annulee).
-- Aucun e-mail n'est envoyé : l'étudiant prévient Antoine par WhatsApp depuis la page de confirmation.
-- Un visiteur peut seulement déposer une inscription (fonction `inscrire`), jamais lire la table.
+- Installation : lancer `3-inscriptions.sql` puis `4-contrat.sql`, déployer `functions/inscription` (sans vérification JWT),
+  créer le secret `RESEND_API_KEY` (compte Resend ouvert avec l'adresse qui reçoit les contrats).
+- À chaque inscription : enregistrement, contrat Word rempli, e-mail à l'adresse `email_agence`. L'étudiant ne reçoit rien automatiquement.
+- Infos de l'agence, RIB et prix du contrat : Table Editor > `contrat_reglages`. Prix à garder identiques à `_data/inscription.yml`.
+- Texte du contrat : `functions/inscription/contrat.js`, à redéployer après modification.
+- Voir les inscriptions : Table Editor > `inscriptions`. `contrat_recu` à faux = l'e-mail n'est pas parti. Mettre à jour `statut` à la main.
+- Un visiteur peut seulement déposer une inscription, jamais lire la table.
 - Projet Supabase en pause : l'enregistrement échoue et la page propose l'envoi par WhatsApp. Le relancer avant d'envoyer le lien.

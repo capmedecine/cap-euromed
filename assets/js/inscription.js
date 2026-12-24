@@ -1,4 +1,4 @@
-/* Page d'inscription : total, parent si mineur, envoi à Supabase (fonction « inscrire »).
+/* Page d'inscription : total, parent si mineur, envoi à Supabase (fonction « inscription »).
    Si l'enregistrement échoue, on le dit et on propose l'envoi par WhatsApp : aucune inscription perdue en silence. */
 (() => {
   const form = document.getElementById('inscription');
@@ -52,7 +52,7 @@
     const estMineur = mineur();
     const d = {
       filiere: filiere().value, facs: facs().map((f) => f.value), total: total(),
-      prenom: v('prenom'), nom: v('nom'), naissance: v('naissance'), email: v('email'), telephone: v('telephone'),
+      prenom: v('prenom'), nom: v('nom'), naissance: v('naissance'), email: v('email'), telephone: v('telephone'), adresse: v('adresse'),
       parent_nom: estMineur ? v('parent_nom') : null,
       parent_email: estMineur ? v('parent_email') : null,
       parent_telephone: estMineur ? v('parent_telephone') : null,
@@ -63,14 +63,14 @@
     bouton.disabled = true;
     bouton.textContent = 'Envoi en cours…';
     const stop = new AbortController();
-    const minuteur = setTimeout(() => stop.abort(), 15000);
+    const minuteur = setTimeout(() => stop.abort(), 25000);
     try {
-      const r = await fetch(`${form.dataset.url}/rest/v1/rpc/inscrire`, {
+      const r = await fetch(`${form.dataset.url}/functions/v1/inscription`, {
         method: 'POST', signal: stop.signal,
         headers: { 'Content-Type': 'application/json', apikey: form.dataset.key },
         body: JSON.stringify({ d }),
       });
-      const reference = r.ok ? await r.json() : null;
+      const reference = r.ok ? (await r.json()).reference : null;
       if (!reference) throw new Error(`HTTP ${r.status}`);
 
       const ok = $('confirmation');
@@ -90,7 +90,7 @@
       alerte.hidden = false;
       secours.href = WA + encodeURIComponent([
         'Bonjour Antoine, voici mon inscription :', `Choix : ${choix}`, `Total : ${d.total} €`,
-        `Nom : ${d.prenom} ${d.nom}`, `Né(e) le : ${d.naissance}`, `E-mail : ${d.email}`, `Téléphone : ${d.telephone}`,
+        `Nom : ${d.prenom} ${d.nom}`, `Né(e) le : ${d.naissance}`, `E-mail : ${d.email}`, `Téléphone : ${d.telephone}`, `Adresse : ${d.adresse}`,
         ...(estMineur ? [`Parent : ${d.parent_nom}, ${d.parent_email}, ${d.parent_telephone}`] : []),
       ].join('\n'));
       secours.hidden = false;

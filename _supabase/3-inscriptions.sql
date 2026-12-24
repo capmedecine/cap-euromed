@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Inscriptions reçues par la page cachée /inscription/
 -- À coller dans Supabase > SQL Editor après 1-structure.sql, puis « Run ». Peut être relancé.
--- Un visiteur ne peut que déposer une inscription, par la fonction « inscrire » :
+-- Un visiteur ne peut que déposer une inscription, par la fonction serveur « inscription » :
 -- il ne peut ni lire, ni modifier, ni supprimer la table.
 -- =====================================================================
 
@@ -17,6 +17,7 @@ create table if not exists public.inscriptions (
   naissance date not null check (naissance > '1940-01-01'),
   email text not null check (length(email) <= 160 and email ~ '^[^@\s]+@[^@\s]+$'),
   telephone text not null check (length(telephone) between 8 and 30),
+  adresse text check (length(adresse) between 5 and 250),
   parent_nom text check (length(parent_nom) between 1 and 160),
   parent_email text check (length(parent_email) <= 160 and parent_email ~ '^[^@\s]+@[^@\s]+$'),
   parent_telephone text check (length(parent_telephone) between 8 and 30)
@@ -46,21 +47,24 @@ begin
   if mineur and (d ->> 'parent_nom' is null or d ->> 'parent_email' is null or d ->> 'parent_telephone' is null) then
     raise exception 'coordonnées du parent manquantes';
   end if;
+  if coalesce(trim(d ->> 'adresse'), '') = '' then
+    raise exception 'adresse manquante';
+  end if;
   -- Frein contre les envois en masse
   if (select count(*) from public.inscriptions where created_at > now() - interval '1 hour') >= 30 then
     raise exception 'trop d''inscriptions, réessayer plus tard';
   end if;
 
   ref := 'CEM-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 6));
-  insert into public.inscriptions (reference, filiere, facs, total_affiche, prenom, nom, naissance, email, telephone,
+  insert into public.inscriptions (reference, filiere, facs, total_affiche, prenom, nom, naissance, email, telephone, adresse,
                                    parent_nom, parent_email, parent_telephone)
   values (ref, d ->> 'filiere', array(select distinct jsonb_array_elements_text(d -> 'facs')), (d ->> 'total')::integer,
-          trim(d ->> 'prenom'), trim(d ->> 'nom'), (d ->> 'naissance')::date, lower(trim(d ->> 'email')), trim(d ->> 'telephone'),
+          trim(d ->> 'prenom'), trim(d ->> 'nom'), (d ->> 'naissance')::date, lower(trim(d ->> 'email')), trim(d ->> 'telephone'), trim(d ->> 'adresse'),
           case when mineur then trim(d ->> 'parent_nom') end,
           case when mineur then lower(trim(d ->> 'parent_email')) end,
           case when mineur then trim(d ->> 'parent_telephone') end);
   return ref;
 end;
 $$;
-revoke execute on function public.inscrire(jsonb) from public;
-grant execute on function public.inscrire(jsonb) to anon, authenticated;
+revoke execute on function public.inscrire(jsonb) from public, anon, authenticated;
+grant execute on function public.inscrire(jsonb) to service_role;  -- appelée par la fonction « inscription »
