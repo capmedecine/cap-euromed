@@ -227,3 +227,9 @@ a.el-ligne:hover{background:#fffaf5}
 .el-corriger{margin-top:14px}
 .el-corriger summary{padding:8px 0;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .el-corriger form{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 10px}
+
+/* Sélecteur de matière */
+.es-matieres{display:inline-flex;gap:2px;padding:3px;margin-bottom:18px;border-radius:999px;border:1px solid rgba(3,3,2,.14);background:#fff}
+.es-matieres button{min-width:104px;padding:11px 18px;border:0;border-radius:999px;background:none;font:500 15px/1 var(--sans);color:var(--graphite);cursor:pointer}
+.es-matieres button:hover{background:var(--linen);color:var(--ink)}
+.es-matieres button[aria-pressed="true"]{background:var(--ink);color:#fff}
