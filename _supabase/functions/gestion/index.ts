@@ -12,8 +12,9 @@ const EXPEDITEUR = 'Antoine de Cap EuroMed <antoine@cap-euromed.fr>'; // domaine
 const EXPEDITEUR_TEST = 'Test Cap EuroMed <onboarding@resend.dev>';    // n'écrit qu'au titulaire du compte Resend
 const JOURS = 7; // validité du lien d'accès
 const CHAMPS = ['titulaire_compte', 'iban', 'bic', 'forme_juridique', 'adresse_agence', 'numero_entreprise', 'numero_tva', 'mediateur', 'nombre_visios', 'traductions'];
-// Sans ces informations, le contrat n'identifie pas le vendeur ou le compte à créditer : pas d'envoi à un élève.
-const OBLIGATOIRES = ['titulaire_compte', 'iban', 'forme_juridique', 'adresse_agence', 'numero_entreprise'];
+// Sans ces informations, l'élève ne sait pas quel compte créditer : pas d'envoi.
+// Statut juridique, adresse et numéro d'entreprise ne bloquent plus (choix d'Antoine, 24/12/2026) : vides, ils disparaissent du contrat.
+const OBLIGATOIRES = ['titulaire_compte', 'iban'];
 
 const entetes = {
   'Access-Control-Allow-Origin': ORIGINE, 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
