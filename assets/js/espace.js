@@ -3,7 +3,8 @@
 
 const CFG = window.ESPACE_CONFIG || {};
 const root = document.getElementById('espace');
-const MATIERE = { id: 'chimie', nom: 'Chimie' };
+const MATIERES = [{ id: 'chimie', nom: 'Chimie' }, { id: 'biologie', nom: 'Biologie' }];
+let MATIERE = MATIERES[0];   // matière affichée, choisie avec le sélecteur
 const EXAMEN = { questions: 100, propositions: 4, minutes: 75, seuil: 75 };
 const LETTRES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 const ROUTES = [
@@ -16,7 +17,7 @@ const ROUTES = [
 ];
 
 let sb = null;
-const st = { user: null, profil: null, questions: [], parId: new Map(), prog: new Map(), examens: [], charge: false, enCours: null, lien: null };
+const st = { user: null, profil: null, questions: [], toutes: [], parId: new Map(), prog: new Map(), examens: [], charge: false, enCours: null, lien: null };
 let serie = null;      // série d'entraînement en cours
 let examen = null;     // examen blanc en cours
 let resultat = null;   // dernier résultat d'examen affiché
@@ -39,6 +40,8 @@ const memo = {
   ecrire(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* stockage indisponible */ } },
   effacer(k) { try { localStorage.removeItem(k); } catch { /* idem */ } },
 };
+const cleMatiere = () => `cap-euromed-matiere-${st.user?.id}`;
+const nomMatiere = (id) => MATIERES.find((m) => m.id === id)?.nom || '';
 const cleExamen = () => `cap-euromed-examen-${st.user?.id}`;
 const prenom = () => {
   const n = (st.profil?.nom || st.user?.email?.split('@')[0] || '').trim();
@@ -65,13 +68,25 @@ function stats() {
   let vues = 0, maitrisees = 0, aRevoir = 0, semaine = 0;
   const depuis = Date.now() - 7 * 864e5;
   for (const [id, p] of st.prog) {
-    if (!st.parId.has(id)) continue;
+    if (st.parId.get(id)?.matiere !== MATIERE.id) continue;
     if (p.tentatives > 0) vues++;
     if (p.dernier_juste) maitrisees++;
     if (p.a_revoir) aRevoir++;
     if (p.tentatives > 0 && new Date(p.premiere_fois).getTime() > depuis) semaine++;
   }
   return { total: st.questions.length, vues, maitrisees, aRevoir, semaine };
+}
+const disponibles = () => MATIERES.filter((m) => st.toutes.some((q) => q.matiere === m.id));
+function choisirMatiere(id) {
+  const dispo = disponibles();
+  MATIERE = dispo.find((m) => m.id === id) || dispo[0] || MATIERES[0];
+  st.questions = st.toutes.filter((q) => q.matiere === MATIERE.id);
+}
+/* Sélecteur de matière, affiché seulement si la banque en contient plusieurs. */
+function selecteur() {
+  const dispo = disponibles();
+  if (dispo.length < 2) return '';
+  return `<div class="es-matieres" role="group" aria-label="Matière">${dispo.map((m) => `<button type="button" data-action="matiere" data-id="${m.id}" aria-pressed="${m.id === MATIERE.id}">${m.nom}</button>`).join('')}</div>`;
 }
 const idsARevoir = () => st.questions.filter((q) => st.prog.get(q.id)?.a_revoir).map((q) => q.id);
 
@@ -107,7 +122,7 @@ async function demarrer() {
 
 function reinitialiser() {
   clearInterval(minuteur); minuteur = null;
-  Object.assign(st, { user: null, profil: null, questions: [], parId: new Map(), prog: new Map(), examens: [], charge: false, enCours: null, lien: null });
+  Object.assign(st, { user: null, profil: null, questions: [], toutes: [], parId: new Map(), prog: new Map(), examens: [], charge: false, enCours: null, lien: null });
   serie = null; examen = null; resultat = null;
   eleves?.oublier();
 }
@@ -117,16 +132,18 @@ async function charger() {
   afficher('<div class="es-chargement" role="status"><span class="es-spin" aria-hidden="true"></span>Chargement de ta préparation…</div>');
   st.enCours = (async () => {
     const uid = st.user.id;
-    const [p, q, g, x] = await Promise.all([
+    const [p, g, x, ...qs] = await Promise.all([
       sb.from('profils').select('id, email, nom, role').eq('id', uid).maybeSingle(),
-      sb.from('questions').select('id, numero, enonce, a, b, c, d, e, f, g, h, reponses').eq('matiere', MATIERE.id).order('numero'),
       sb.from('progression').select('question_id, tentatives, reussites, dernier_juste, a_revoir, premiere_fois, mis_a_jour').eq('user_id', uid),
       sb.from('examens').select('id, matiere, score, score_max, duree_s, created_at').eq('user_id', uid).order('created_at', { ascending: false }),
+      // Une requête par matière : Supabase renvoie 1 000 lignes au plus par requête.
+      ...MATIERES.map((m) => sb.from('questions').select('id, matiere, numero, enonce, a, b, c, d, e, f, g, h, reponses').eq('matiere', m.id).order('numero')),
     ]);
-    for (const r of [p, q, g, x]) if (r.error) throw r.error;
+    for (const r of [p, g, x, ...qs]) if (r.error) throw r.error;
     st.profil = p.data;
-    st.questions = q.data || [];
-    st.parId = new Map(st.questions.map((r) => [r.id, r]));
+    st.toutes = qs.flatMap((q) => q.data || []);
+    st.parId = new Map(st.toutes.map((r) => [r.id, r]));
+    choisirMatiere(memo.lire(cleMatiere()));
     st.prog = new Map((g.data || []).map((r) => [r.question_id, r]));
     st.examens = x.data || [];
     st.charge = true;
@@ -269,14 +286,16 @@ async function enregistrerMdp(f) {
 /* ---------- Vues : accueil ---------- */
 function vueAccueil() {
   const s = stats();
-  const dernier = st.examens[0];
+  const examens = st.examens.filter((x) => x.matiere === MATIERE.id);
+  const dernier = examens[0];
   const pDernier = dernier ? pourcent(dernier.score, dernier.score_max) : null;
   const objectif = Math.ceil(s.total / 16) || 1;
-  const lignes = st.examens.slice(0, 8).map((x) => {
+  const lignes = examens.slice(0, 8).map((x) => {
     const p = pourcent(x.score, x.score_max);
     return `<tr><td>${jour(x.created_at)}</td><td class="num">${x.score} / ${x.score_max}</td><td class="num"><span class="es-score ${p >= EXAMEN.seuil ? 'ok' : 'ko'}">${p} %</span></td><td class="num">${duree(x.duree_s)}</td></tr>`;
   }).join('');
   afficher(cadre('accueil', `
+    ${selecteur()}
     <p class="es-sur">${MATIERE.nom} · ${s.total} questions</p>
     <h1>Bonjour ${esc(prenom())}.</h1>
     <p class="es-lead">Ta préparation au test d'entrée de l'UPJŠ. Avance un peu chaque jour : c'est la régularité qui fait la différence.</p>
@@ -297,11 +316,11 @@ function vueAccueil() {
       <span class="es-barre" aria-hidden="true"><span style="width:${Math.min(100, pourcent(s.semaine, objectif))}%"></span></span>
     </section>
     <section class="es-carte">
-      <h2>Tes examens blancs</h2>
+      <h2>Tes examens blancs de ${MATIERE.nom.toLowerCase()}</h2>
       ${lignes ? `<div class="es-tableau"><table><thead><tr><th>Date</th><th class="num">Score</th><th class="num">Résultat</th><th class="num">Durée</th></tr></thead><tbody>${lignes}</tbody></table></div>`
         : '<p>Pas encore d’examen blanc. Lance le premier quand tu auras travaillé une bonne partie de la banque.</p>'}
     </section>
-    <p class="es-note">La biologie arrive bientôt. Les questions de chimie avec des schémas seront ajoutées plus tard.</p>`));
+    ${MATIERE.id === 'chimie' ? '<p class="es-note">Les questions de chimie avec des schémas seront ajoutées plus tard.</p>' : ''}`));
 }
 
 /* ---------- Vues : entraînement ---------- */
@@ -314,6 +333,7 @@ function vueEntrainement() {
     if (nb) blocs.push(`<option value="${de}">Questions ${de} à ${de + 49} (${nb})</option>`);
   }
   afficher(cadre('entrainement', `
+    ${selecteur()}
     <h1>S’entraîner</h1>
     <p class="es-lead">Chaque question compte 8 propositions. Dis pour chacune si elle est vraie ou fausse, puis corrige. Une question est réussie quand les 8 sont bien jugées.</p>
     <label class="es-taille">Questions par série
@@ -383,7 +403,7 @@ function vueSerie(haut = true) {
     </div>
     <span class="es-barre" aria-hidden="true"><span style="width:${pourcent(serie.i, n)}%"></span></span>
     <article class="es-carte es-question">
-      <p class="es-sur">${MATIERE.nom} · n° ${q.numero}</p>
+      <p class="es-sur">${nomMatiere(q.matiere)} · n° ${q.numero}</p>
       <h2 class="es-enonce">${esc(q.enonce)}</h2>
       <ol class="es-props">${propositions(q, LETTRES, serie.rep, serie.corrigee, '')}</ol>
       <div class="es-pied">${pied}</div>
@@ -451,6 +471,7 @@ function vueBilan() {
 function vueExamenIntro() {
   const n = Math.min(EXAMEN.questions, st.questions.length);
   afficher(cadre('examen', `
+    ${selecteur()}
     <h1>Examen blanc de ${MATIERE.nom.toLowerCase()}</h1>
     <p class="es-lead">Dans les conditions du jour J, pour la partie ${MATIERE.nom.toLowerCase()}.</p>
     <section class="es-carte">
@@ -520,7 +541,7 @@ function vueExamen(haut = true) {
       <span class="es-chrono" id="es-chrono" aria-label="Temps restant">${chrono((examen.fin - Date.now()) / 1000)}</span>
     </div>
     <article class="es-carte es-question">
-      <p class="es-sur">${MATIERE.nom} · n° ${q.numero}</p>
+      <p class="es-sur">${nomMatiere(q.matiere)} · n° ${q.numero}</p>
       <h2 class="es-enonce">${esc(q.enonce)}</h2>
       <ol class="es-props">${propositions(q, it.l.split(''), rep, false, 'ex-', ['A', 'B', 'C', 'D'])}</ol>
       <div class="es-pied es-exam-nav">
@@ -561,6 +582,8 @@ async function terminerExamen(auto = false) {
   if (!examen) return;
   clearInterval(minuteur); minuteur = null;
   const ex = examen;
+  const { matiere } = st.parId.get(ex.items[0].id);
+  if (matiere !== MATIERE.id) { serie = null; choisirMatiere(matiere); }
   examen = null;
   memo.effacer(cleExamen());
   let score = 0;
@@ -580,7 +603,7 @@ async function terminerExamen(auto = false) {
   resultat = { score, max, duree_s, details, auto };
   if (location.hash !== '#/examen') location.hash = '#/examen';
   vueResultat();
-  const ins = await sb.from('examens').insert({ matiere: MATIERE.id, score, score_max: max, duree_s, details: { items: details } }).select('id, matiere, score, score_max, duree_s, created_at').single();
+  const ins = await sb.from('examens').insert({ matiere, score, score_max: max, duree_s, details: { items: details } }).select('id, matiere, score, score_max, duree_s, created_at').single();
   if (ins.error) message('Ton résultat n’a pas pu être enregistré. Vérifie ta connexion.', 'erreur');
   else st.examens.unshift(ins.data);
   if (rates.length) {
@@ -626,6 +649,7 @@ function vueARevoir() {
   const ids = idsARevoir();
   const liste = ids.map((id) => { const q = st.parId.get(id); return `<li><span class="es-num">n° ${q.numero}</span> ${esc(q.enonce)}</li>`; }).join('');
   afficher(cadre('a-revoir', `
+    ${selecteur()}
     <h1>À revoir</h1>
     <p class="es-lead">Les questions ratées en entraînement ou en examen blanc. Une question sort de la liste quand tu la réussis en entraînement.</p>
     ${ids.length ? `<div class="es-actions"><button class="btn btn-ink" type="button" data-action="serie-erreurs">S’entraîner sur ces ${pluriel(ids.length, 'question', 'questions')}</button></div>
@@ -642,20 +666,29 @@ async function vueEleves() {
 
 async function vueSuivi() {
   afficher(cadre('suivi', '<h1>Suivi des étudiants</h1><div class="es-chargement" role="status"><span class="es-spin" aria-hidden="true"></span>Chargement…</div>'));
-  const { data, error } = await sb.rpc('suivi_etudiants');
+  const [{ data, error }, ex] = await Promise.all([
+    sb.rpc('suivi_etudiants'),
+    sb.from('examens').select('user_id, matiere, score, score_max').order('created_at', { ascending: false }),
+  ]);
   if (location.hash !== '#/suivi') return;
-  if (error) return message('Le suivi n’a pas pu être chargé.', 'erreur');
-  const total = st.questions.length;
+  if (error || ex.error) return message('Le suivi n’a pas pu être chargé.', 'erreur');
+  const total = st.toutes.length;
+  const parMatiere = (e, calcul) => MATIERES.map((m) => {
+    const notes = ex.data.filter((x) => x.user_id === e.id && x.matiere === m.id).map((x) => pourcent(x.score, x.score_max));
+    if (!notes.length) return '';
+    const n = calcul(notes);
+    return `<div>${m.nom} <span class="es-score ${n >= EXAMEN.seuil ? 'ok' : 'ko'}">${n} %</span></div>`;
+  }).join('') || '–';
   const lignes = (data || []).map((e) => `<tr>
       <td><strong>${esc(e.nom || '')}</strong><br><span class="es-petit">${esc(e.email || '')}</span></td>
       <td class="num">${e.vues} / ${total}</td><td class="num">${e.maitrisees}</td><td class="num">${e.a_revoir}</td>
       <td class="num">${e.examens}</td>
-      <td class="num">${e.dernier_examen === null ? '–' : `<span class="es-score ${e.dernier_examen >= EXAMEN.seuil ? 'ok' : 'ko'}">${Math.round(e.dernier_examen)} %</span>`}</td>
-      <td class="num">${e.meilleur_examen === null ? '–' : `${Math.round(e.meilleur_examen)} %`}</td>
+      <td class="num">${parMatiere(e, (n) => n[0])}</td>
+      <td class="num">${parMatiere(e, (n) => Math.max(...n))}</td>
       <td>${e.derniere_activite ? jour(e.derniere_activite) : 'jamais'}</td></tr>`).join('');
   afficher(cadre('suivi', `
     <h1>Suivi des étudiants</h1>
-    <p class="es-lead">Où en est chaque étudiant, en ${MATIERE.nom.toLowerCase()}.</p>
+    <p class="es-lead">Où en est chaque étudiant, toutes matières réunies. Les examens blancs sont notés matière par matière.</p>
     ${lignes ? `<div class="es-tableau es-carte"><table><thead><tr><th>Étudiant</th><th class="num">Travaillées</th><th class="num">Réussies</th><th class="num">À revoir</th><th class="num">Examens</th><th class="num">Dernier</th><th class="num">Meilleur</th><th>Dernière activité</th></tr></thead><tbody>${lignes}</tbody></table></div>`
       : '<section class="es-carte"><p>Aucun étudiant pour l’instant.</p></section>'}
     <p class="es-note">Pour donner accès à un étudiant : ouvre son dossier dans l’onglet « Élèves », puis « Envoyer l’accès par e-mail ».</p>`), false);
@@ -683,6 +716,14 @@ const actions = {
   },
   oubli: () => vueOubli(),
   connexion: () => vueConnexion(),
+  matiere: (b) => {
+    if (b.dataset.id === MATIERE.id) return;
+    serie = null; resultat = null;
+    choisirMatiere(b.dataset.id);
+    memo.ecrire(cleMatiere(), MATIERE.id);
+    route();
+    root.querySelector('.es-matieres [aria-pressed="true"]')?.focus({ preventScroll: true });
+  },
   serie: (b) => nouvelleSerie(b.dataset.mode),
   vf: (b) => vfSerie(b.dataset.l, b.dataset.v),
   corriger: () => corriger(),

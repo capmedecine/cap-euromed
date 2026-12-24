@@ -6,8 +6,8 @@ et la bibliothèque `assets/js/vendor/supabase-2.119.0.js`. Les comptes et les d
 
 ## Installation (une fois)
 1. Créer un projet Supabase (région Europe, par exemple Paris).
-2. SQL Editor : coller `1-structure.sql`, Run. Puis le script des questions `2-questions-chimie.sql`
-   (fourni à part : la banque de l'UPJŠ ne doit pas être dans ce dépôt public), Run.
+2. SQL Editor : coller `1-structure.sql`, Run. Puis les scripts des questions `2-questions-chimie.sql` et `2-questions-biologie.sql`
+   (fournis à part : la banque de l'UPJŠ ne doit pas être dans ce dépôt public), Run.
 3. Authentication > Sign In / Providers : désactiver « Allow new users to sign up » (accès sur invitation seulement).
 4. Authentication > URL Configuration : Site URL = `https://cap-euromed.fr/espace-etudiant/app/`,
    et la même adresse dans Redirect URLs.
@@ -19,6 +19,7 @@ et la bibliothèque `assets/js/vendor/supabase-2.119.0.js`. Les comptes et les d
 - Ajouter un étudiant : bouton « Envoyer l'accès par e-mail » dans son dossier (onglet « Élèves »).
 - Retirer un accès : Authentication > Users > supprimer le compte (sa progression est supprimée avec).
 - Mettre à jour ou ajouter des questions : relancer un script `2-questions-<matière>.sql` (il met à jour sans doublon).
+  Une matière apparaît dans le sélecteur de l'espace dès qu'elle a des questions.
 - Plan gratuit : le projet se met en pause après 7 jours sans activité ; le relancer depuis le tableau de bord Supabase.
 
 ## Sécurité (RLS)
