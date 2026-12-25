@@ -16,6 +16,9 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
 - `_data/faq.yml` : questions/réponses de la page FAQ (FR et EN, mêmes groupes `id`). Les données structurées FAQPage en sont générées.
 - `_data/reseaux.yml` : comptes Instagram, TikTok et Facebook (icônes du pied de page + `sameAs` du JSON-LD des deux accueils).
   Adresses sans paramètres de suivi ; icônes `i-instagram`, `i-tiktok`, `i-facebook` dans `sprite.html` (Simple Icons, CC0).
+- `_includes/organisation.html` : données structurées de l'agence (`@id` `/#organisation`), partagées par les accueils, l'équipe et les guides.
+- Pas de `llms.txt` ni de balisage « spécial IA » : Google dit les ignorer. La visibilité dans les IA passe par le référencement classique.
+- IndexNow (Bing, pas Google) : `.github/workflows/indexnow.yml` + `_outils/indexnow.sh` envoient les pages modifiées à chaque push sur `main` ; ne pas supprimer le fichier `<clé>.txt` à la racine.
 - Pages : `index.html` (accueil FR), `en/index.html` (accueil EN), `universites/<slug>/index.html` (FR), `en/universities/<slug>/index.html` (EN)
   — aujourd'hui `upjs-kosice` (médecine, dentaire) et `uvlf-kosice` (vétérinaire) —,
   `accompagnement/index.html` ↔ `en/support/index.html` (parcours en 5 étapes), `equipe/index.html` ↔ `en/team/index.html` (équipe),

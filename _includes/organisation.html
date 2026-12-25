@@ -1,0 +1,21 @@
+{%- comment -%}
+  Données structurées de l'agence (accueils FR et EN). Un seul identifiant, /#organisation, repris par
+  l'équipe et les guides pour que les moteurs relient l'agence, son dirigeant et ses comptes. Rien ici qui ne soit visible sur le site.
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "@id": "{{ site.url }}/#organisation",
+  "name": "Cap EuroMed",
+  "description": {{ include.description | jsonify }},
+  "url": "{{ site.url }}/",
+  "logo": "{{ site.url }}/assets/favicon-192.png",
+  "image": "{{ site.url }}{{ site.data.i18n[page.lang].og_image }}",
+  "address": {"@type": "PostalAddress", "addressLocality": "Košice", "addressCountry": "SK"},
+  "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "telephone": "+33783119180", "availableLanguage": ["French", "English"]},
+  "areaServed": "FR",
+  "employee": {"@type": "Person", "@id": "{{ site.url }}/equipe/#antoine", "name": "Antoine Fontana", "url": "{{ site.url }}/equipe/#antoine"},
+  "sameAs": [{{ site.data.i18n[page.lang].gbp_url | jsonify }}{% for r in site.data.reseaux %}{% if r.url != "" %}, {{ r.url | jsonify }}{% endif %}{% endfor %}]
+}
+</script>

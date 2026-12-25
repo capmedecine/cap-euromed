@@ -13,8 +13,8 @@ layout: base
   "inLanguage": "fr",
   "datePublished": "{{ page.date | date_to_xmlschema }}",
   "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
-  "author": {%- if page.author %} {"@type": "Person", "name": {{ page.author | jsonify }}, "jobTitle": {{ page.author_role | jsonify }}, "url": "https://cap-euromed.fr/equipe/#antoine", "worksFor": {"@type": "Organization", "name": "Cap EuroMed", "url": "https://cap-euromed.fr/"}},{%- else %} {"@type": "Organization", "name": "Cap EuroMed", "url": "https://cap-euromed.fr/"},{%- endif %}
-  "publisher": {"@type": "Organization", "name": "Cap EuroMed", "logo": {"@type": "ImageObject", "url": "https://cap-euromed.fr/assets/favicon-192.png"}},
+  "author": {%- if page.author %} {"@type": "Person", "@id": "https://cap-euromed.fr/equipe/#antoine", "name": {{ page.author | jsonify }}, "jobTitle": {{ page.author_role | jsonify }}, "url": "https://cap-euromed.fr/equipe/#antoine", "worksFor": {"@type": "Organization", "@id": "https://cap-euromed.fr/#organisation", "name": "Cap EuroMed", "url": "https://cap-euromed.fr/"}},{%- else %} {"@type": "Organization", "@id": "https://cap-euromed.fr/#organisation", "name": "Cap EuroMed", "url": "https://cap-euromed.fr/"},{%- endif %}
+  "publisher": {"@type": "Organization", "@id": "https://cap-euromed.fr/#organisation", "name": "Cap EuroMed", "logo": {"@type": "ImageObject", "url": "https://cap-euromed.fr/assets/favicon-192.png"}},
   "image": "{{ site.url }}{{ page.og_image | default: t.og_image }}",
   "mainEntityOfPage": "{{ site.url }}{{ page.url }}"
 }

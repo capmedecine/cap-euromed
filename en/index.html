@@ -12,33 +12,7 @@ priority: 0.8
 {%- assign t = site.data.i18n[page.lang] -%}
 {%- assign wa_short = page.wa_short | default: t.wa_short -%}
 {%- assign wa_long = page.wa_long | default: t.wa_long -%}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  "name": "Cap EuroMed",
-  "description": "Support agency for French students who want to study medicine, dentistry or veterinary medicine in English at a European university.",
-  "url": "https://cap-euromed.fr/en/",
-  "logo": "https://cap-euromed.fr/assets/favicon-192.png",
-  "image": "https://cap-euromed.fr/assets/og-cap-euromed-en.jpg",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Košice",
-    "addressCountry": "SK"
-  },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "customer support",
-    "telephone": "+33783119180",
-    "availableLanguage": [
-      "French",
-      "English"
-    ]
-  },
-  "areaServed": "FR",
-  "sameAs": [{{ t.gbp_url | jsonify }}{% for r in site.data.reseaux %}{% if r.url != "" %}, {{ r.url | jsonify }}{% endif %}{% endfor %}]
-}
-</script>
+{% include organisation.html description="Support agency for French students who want to study medicine, dentistry or veterinary medicine in English at a European university." %}
 
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="top" aria-labelledby="hero-title">

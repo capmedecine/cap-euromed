@@ -1,0 +1,22 @@
+# Prévient Bing et les autres moteurs IndexNow (pas Google) des pages modifiées à chaque mise en ligne.
+# La clé est publique par conception : c'est le fichier <clé>.txt à la racine du site.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', '_data/faq.yml', '*.txt']
+permissions:
+  contents: read
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Envoyer les pages modifiées
+        env:
+          AVANT: ${{ github.event.before }}
+        run: |
+          sleep 180   # laisse à GitHub Pages le temps de publier
+          bash _outils/indexnow.sh "$AVANT"
