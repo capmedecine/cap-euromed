@@ -36,6 +36,8 @@ fr:
     items:
       - q: "Qu'est-ce que Cap EuroMed ?"
         a: "Une agence qui accompagne les étudiants français vers une fac de médecine, de dentaire ou de vétérinaire en Europe, avec des cours en anglais. L'équipe est composée d'étudiants français actuellement sur place, à Košice : <a href=\"/equipe/\">découvre l'équipe</a>."
+      - q: "Faut-il passer par une agence pour candidater ?"
+        a: "Pas forcément. À l'UPJŠ de Košice, par exemple, la candidature se fait en ligne sur le site de la fac. Une agence t'aide pour le dossier, la préparation au test et l'installation, mais elle ne peut pas garantir ton admission. Pour décider, lis <a href=\"/guides/choisir-agence-medecine-etranger/\">notre guide pour choisir une agence</a>."
       - q: "Le premier échange est-il gratuit ?"
         a: "Oui. Le premier échange sur WhatsApp est gratuit et sans engagement : on évalue ton profil et on répond à toutes tes questions, honnêtement."
 en:
@@ -73,5 +75,7 @@ en:
     items:
       - q: "What is Cap EuroMed?"
         a: "A support agency that helps French students get into a medical, dental or veterinary school in Europe, with courses in English. The team is made up of French students currently studying on site, in Košice: <a href=\"/en/team/\">meet the team</a>."
+      - q: "Do you need an agency to apply?"
+        a: "Not necessarily. At UPJŠ in Košice, for example, you apply online on the university's website. An agency helps with your application, exam preparation and settling in, but it cannot guarantee admission."
       - q: "Is the first conversation free?"
         a: "Yes. The first conversation on WhatsApp is free and with no commitment: we assess your profile and answer all your questions honestly."

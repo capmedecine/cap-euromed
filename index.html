@@ -25,33 +25,7 @@ verification: true
   "url": "https://cap-euromed.fr/"
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  "name": "Cap EuroMed",
-  "description": "Agence d'accompagnement pour les étudiants français qui veulent étudier la médecine, le dentaire ou le vétérinaire en anglais dans une université européenne.",
-  "url": "https://cap-euromed.fr/",
-  "logo": "https://cap-euromed.fr/assets/favicon-192.png",
-  "image": "https://cap-euromed.fr/assets/og-cap-euromed.jpg",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Košice",
-    "addressCountry": "SK"
-  },
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "contactType": "customer support",
-    "telephone": "+33783119180",
-    "availableLanguage": [
-      "French",
-      "English"
-    ]
-  },
-  "areaServed": "FR",
-  "sameAs": [{{ t.gbp_url | jsonify }}{% for r in site.data.reseaux %}{% if r.url != "" %}, {{ r.url | jsonify }}{% endif %}{% endfor %}]
-}
-</script>
+{% include organisation.html description="Agence d'accompagnement pour les étudiants français qui veulent étudier la médecine, le dentaire ou le vétérinaire en anglais dans une université européenne." %}
 
 <!-- ===================== HERO ===================== -->
 <section class="hero" id="top" aria-labelledby="hero-title">
