@@ -19,7 +19,7 @@ fr:
     title: "Coût et vie sur place"
     items:
       - q: "Combien coûtent les études de médecine à l'étranger ?"
-        a: "Ça dépend du pays et de l'université. À l'UPJŠ de Košice, compte 13 000 € par an en médecine et 13 500 € en dentaire, plus 630 à 890 € par mois pour vivre. À l'UVLF, 10 000 € par an en vétérinaire pour les étudiants qui commencent en 2026/2027. Tout le détail est sur <a href=\"/universites/upjs-kosice/#tarifs\">la page de l'UPJŠ</a>, sur <a href=\"/universites/uvlf-kosice/#tarifs\">celle de l'UVLF</a> et dans <a href=\"/guides/cout-etudes-medecine-kosice/\">notre guide sur le coût des études à Košice</a>."
+        a: "Ça dépend du pays et de l'université. À l'UPJŠ de Košice, compte 13 000 € par an en médecine et 15 500 € en dentaire, plus 630 à 890 € par mois pour vivre. À l'UVLF, 10 000 € par an en vétérinaire pour les étudiants qui commencent en 2026/2027. Tout le détail est sur <a href=\"/universites/upjs-kosice/#tarifs\">la page de l'UPJŠ</a>, sur <a href=\"/universites/uvlf-kosice/#tarifs\">celle de l'UVLF</a> et dans <a href=\"/guides/cout-etudes-medecine-kosice/\">notre guide sur le coût des études à Košice</a>."
       - q: "Peut-on rentrer en France pendant l'année ?"
         a: "Oui. À l'UPJŠ de Košice, les cours ont lieu de mi-septembre à mi-décembre, puis de mi-février à mi-mai. Le reste de l'année est consacré aux examens, aux révisions et aux vacances : tu peux rentrer chez toi, en revenant à Košice pour passer tes examens."
   - id: diplome
@@ -60,7 +60,7 @@ en:
     title: "Costs and life on site"
     items:
       - q: "How much does it cost to study medicine abroad?"
-        a: "It depends on the country and the university. At UPJŠ in Košice, allow €13,000 per year for medicine and €13,500 for dentistry, plus €630 to €890 per month to live. At UVLF, allow €10,000 per year for veterinary medicine for students starting in 2026/2027. All the details are on <a href=\"/en/universities/upjs-kosice/#tarifs\">the UPJŠ page</a> and <a href=\"/en/universities/uvlf-kosice/#tarifs\">the UVLF page</a>."
+        a: "It depends on the country and the university. At UPJŠ in Košice, allow €13,000 per year for medicine and €15,500 for dentistry, plus €630 to €890 per month to live. At UVLF, allow €10,000 per year for veterinary medicine for students starting in 2026/2027. All the details are on <a href=\"/en/universities/upjs-kosice/#tarifs\">the UPJŠ page</a> and <a href=\"/en/universities/uvlf-kosice/#tarifs\">the UVLF page</a>."
       - q: "Can I go home during the year?"
         a: "Yes. At UPJŠ in Košice, classes run from mid-September to mid-December, then from mid-February to mid-May. The rest of the year is taken up by exams, revision and holidays: you can go home, coming back to Košice to sit your exams."
   - id: diplome
