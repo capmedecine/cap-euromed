@@ -32,6 +32,9 @@ fr:
         - label: UVLF Košice
           note: Vétérinaire
           href: /universites/uvlf-kosice/
+        - label: Études dentaires
+          note: Košice · Bratislava
+          href: /etudes-dentaires/
     - label: Accompagnement
       href: /accompagnement/
     - label: Équipe
@@ -99,6 +102,9 @@ en:
         - label: UVLF Košice
           note: Veterinary medicine
           href: /en/universities/uvlf-kosice/
+        - label: Dentistry
+          note: Košice · Bratislava
+          href: /en/dentistry/
     - label: Our support
       href: /en/support/
     - label: Team

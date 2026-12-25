@@ -36,6 +36,8 @@ fr:
     items:
       - q: "Qu'est-ce que Cap EuroMed ?"
         a: "Une agence qui accompagne les étudiants français vers une fac de médecine, de dentaire ou de vétérinaire en Europe, avec des cours en anglais. L'équipe est composée d'étudiants français actuellement sur place, à Košice : <a href=\"/equipe/\">découvre l'équipe</a>."
+      - q: "Est-ce que vous accompagnez pour les études dentaires ?"
+        a: "Oui. On accompagne les étudiants français vers le dentaire en anglais à l'UPJŠ de Košice et à l'Université Comenius de Bratislava. Les frais, les dates 2027 et les étapes sont sur <a href=\"/etudes-dentaires/\">notre page études dentaires</a>."
       - q: "Pourquoi se faire accompagner par Cap EuroMed ?"
         a: "Parce que notre équipe a déjà vécu ce que tu vas vivre. Ce sont de vrais étudiants français, en médecine et en dentaire à Košice : ils sont passés par le choix de la fac, l'admission et l'installation, et ils t'aident à chaque étape. Pour savoir quoi vérifier avant de t'engager, lis <a href=\"/guides/choisir-agence-medecine-etranger/\">notre guide pour choisir une agence</a>."
       - q: "Le premier échange est-il gratuit ?"
@@ -75,6 +77,8 @@ en:
     items:
       - q: "What is Cap EuroMed?"
         a: "A support agency that helps French students get into a medical, dental or veterinary school in Europe, with courses in English. The team is made up of French students currently studying on site, in Košice: <a href=\"/en/team/\">meet the team</a>."
+      - q: "Do you help with dentistry?"
+        a: "Yes. We help French students study dentistry in English at UPJŠ in Košice and at Comenius University in Bratislava. Fees, 2027 dates and steps are on <a href=\"/en/dentistry/\">our dentistry page</a>."
       - q: "Why get support from Cap EuroMed?"
         a: "Because our team has already been through what you are about to experience. They are real French students, in medicine and dentistry in Košice: they have gone through choosing a university, admission and settling in, and they help you at every step."
       - q: "Is the first conversation free?"
