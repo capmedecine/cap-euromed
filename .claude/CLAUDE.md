@@ -29,6 +29,8 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   `404.html`, `sitemap.xml` (généré).
   L'accompagnement, l'équipe et la FAQ ne sont plus sur l'accueil ; les anciennes ancres `/#accompagnement`, `/#equipe` et `/#faq`
   sont redirigées par `site.js`. Les pages d'université gardent leur propre section « Accompagnement » (pages d'arrivée des pubs).
+- `etudes-dentaires/index.html` ↔ `en/dentistry/index.html` : page service dentaire (Košice et Bratislava), pour les recherches « agence études dentaires ». Dates et frais à revérifier chaque année, en même temps que `_data/inscription.yml`.
+- Contenu (Antoine, 25/12/2026) : ne jamais écrire qu'une agence est inutile ou qu'on peut candidater seul, ni parler de commissions ; mettre en avant les étudiants déjà sur place.
 - Menu : `nav` dans `_data/i18n.yml`. Une entrée avec `children` (label, note, href) devient un menu déroulant (« Universités »).
 - Vocabulaire : parler de « concours français » (PASS, LAS, concours véto), jamais de « numerus clausus ». Ne pas écrire
   « sans concours » tout court : les facs ont leur propre test d'entrée.
