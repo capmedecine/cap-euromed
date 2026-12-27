@@ -1,0 +1,33 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+@font-face{font-family:"Lora";src:url(../../assets/fonts/lora-400.woff2) format("woff2")}
+@font-face{font-family:"Lora";src:url(../../assets/fonts/lora-400i.woff2) format("woff2");font-style:italic}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-500.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#030302;font-family:Figtree;color:#030302}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.sc>.m{position:absolute;inset:0}.m img,.m svg{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:60px;top:285px;background:#fff;border-radius:30px;padding:14px 28px;font-size:32px}
+.st{position:absolute;left:70px;right:70px;top:1090px;text-align:center;font-size:62px;line-height:1.42}
+.st span{background:#fff;border-radius:14px;padding:6px 22px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fin{background:linear-gradient(#a3d4ee,#daf0fa);text-align:center;padding-top:560px}
+.fin svg{width:170px}.fin h1{font:400 100px/1.1 Lora;letter-spacing:-.04em;margin:34px 0 60px}
+.fin b{display:inline-block;background:#25d366;border-radius:80px;padding:34px 56px;font-size:54px;font-weight:400}.fin p{font-size:44px;margin-top:46px}
+</style></head><body><script>
+// Montage de la pub vidéo « étudiants ». Plans IA : croquis en attendant (maquette). Calé sur pubs/a-etudiants-voix-off.mp3.
+const I='../../assets/img/';
+const P=(x,y,s,c,h,extra='')=>`<g transform='translate(${x} ${y}) scale(${s})'><path d='M-130 330Q-130 110 0 110T130 330V520H-130Z' fill='${c}'/><rect x='-28' y='60' width='56' height='70' fill='#e3b591'/><circle r='82' fill='#eec3a0'/><path d='${h}' fill='#3b2a20'/>${extra}</g>`;
+const court='M-86 0Q-92-100 0-100T86 0Q60-52 0-50T-86 0Z',long='M-90 130Q-120-104 0-104T90 130L58 120Q74-20 20-54Q-60-40-58 120Z';
+const col="<path d='M-34 112L0 190L34 112' fill='#b8d9ea'/>";
+const S=(b,x)=>`<svg viewBox='0 0 1080 1920' preserveAspectRatio='xMidYMid slice'><rect width='1080' height='1920' fill='${b}'/>${x}</svg>`;
+const ordi=S('#27324f',`<rect x='610' y='430' width='330' height='420' fill='#101a35'/><circle cx='830' cy='540' r='44' fill='#fde99b'/><path d='M775 430V850M610 640H940' stroke='#46557f' stroke-width='14'/>${P(420,760,1.35,'#ff8a5c',long)}<rect y='1240' width='1080' height='680' fill='#7a5238'/><path d='M560 1010H900L940 1250H520Z' fill='#cfd8e6'/><circle cx='230' cy='1010' r='170' fill='#fde99b' opacity='.25'/>`);
+const amphi=S('#e9dcc6',`<rect x='190' y='420' width='700' height='300' fill='#24493c'/><path d='M260 520H620M260 580H760M260 640H540' stroke='#d8efe2' stroke-width='12'/>${P(800,640,.62,'#41413f',court)}<rect y='900' width='1080' height='1020' fill='#b98a5b'/>${[[200,900],[540,900],[880,900]].map((a,i)=>`<g transform='translate(${a})'><path d='M-110 260Q-110 80 0 80T110 260Z' fill='${['#9ed4ef','#ff8a5c','#9bd8a9'][i]}'/><circle r='78' fill='#3b2a20'/></g>`).join('')}<rect y='1130' width='1080' height='46' fill='#8f6640'/><rect y='1500' width='1080' height='46' fill='#8f6640'/>`);
+const revise=S('#fff3e7',`<rect y='1130' width='1080' height='790' fill='#d8a876'/>${P(540,640,1.3,'#9bd8a9',court)}<path d='M250 1240Q400 1180 540 1240Q680 1180 830 1240V1450Q680 1390 540 1450Q400 1390 250 1450Z' fill='#fff' stroke='#bebbba' stroke-width='8'/><path d='M300 1290Q400 1255 490 1290M300 1340Q400 1305 490 1340' stroke='#b8caf5' stroke-width='12' fill='none'/><g fill='none' stroke='#ff4500' stroke-width='10'><path d='M680 1270L724 1295V1345L680 1370L636 1345V1295Z'/></g><g fill='none' stroke='#41413f' stroke-width='10'><path d='M130 1010V1080L70 1200H230L170 1080V1010Z' fill='#9ed4ef'/></g>`);
+const blouses=S('#d1eef9',`<path d='M0 420L330 640V1250L0 1500ZM1080 420L750 640V1250L1080 1500Z' fill='#b4dcec'/><rect x='330' y='640' width='420' height='610' fill='#f3fbff'/><path d='M0 1500L330 1250H750L1080 1500V1920H0Z' fill='#c3cdd4'/>${P(270,830,1.15,'#fff',long,col)}${P(810,830,1.15,'#fff',court,col)}${P(540,760,1.3,'#fff',long,col)}`);
+const img=(f,p)=>`<img src='${I+f}' style='object-position:${p}'>`;
+const plans=[[0,4.58,ordi,'Plan IA 1 · étudiante, le soir'],[4.58,6.28,img('kosice-theatre-national-fontaine-960.webp','68% 50%'),'Vraie photo · Košice'],[6.28,9.62,amphi,'Plan IA 2 · cours en amphi'],[9.62,13.32,revise,'Plan IA 3 · révisions'],[13.32,19.05,blouses,'Plan IA 4 · étudiants en blouse'],[19.05,24.28,img('antoine-fontana-cap-euromed-720.webp','50% 20%'),'Vraie photo · Antoine']];
+const sous=[[0,2.75,'Tu veux faire médecine, et tu penses que tout se joue en France ?'],[2.95,4.58,'Il existe une autre voie.'],[4.58,7.72,'À Košice, en Slovaquie, les cours sont en anglais.'],[7.72,9.62,'Pas de PASS, pas de LAS :'],[9.62,13.32,"un test d'entrée en biologie et en chimie."],[13.32,16.74,"6 ans d'études, un diplôme reconnu dans l'UE."],[16.74,19.05,'13 000 € par an de scolarité.'],[19.05,24.28,"Des étudiants français sur place t'aident : dossier, test, installation."]];
+const fin="<div class='sc fin'><svg viewBox='0 0 64 64'><rect width='64' height='64' rx='14'/><path d='M25 15.4H39V48.6H25ZM15.4 25H48.6V39H15.4Z' fill='#ff4500'/></svg><h1>Cap EuroMed</h1><b>Écris-nous sur WhatsApp</b><p>Premier échange gratuit</p></div>";
+document.body.innerHTML=plans.map(p=>`<div class='sc'><div class='m'>${p[2]}</div><div class='tag'>${p[3]}</div></div>`).join('')+fin+"<div class='st'></div>";
+const sc=[...document.querySelectorAll('.sc')],st=document.querySelector('.st');
+window.__t=t=>{sc.forEach((e,i)=>{const p=plans[i]||[24.28,99];const on=t>=p[0]&&t<p[1];e.style.visibility=on?'visible':'hidden';if(on&&plans[i])e.firstChild.style.transform=`scale(${1+.07*(t-p[0])/(p[1]-p[0])})`});
+const s=sous.find(s=>t>=s[0]&&t<s[1]);st.innerHTML=s?`<span>${s[2].replace(/ ([?:€])/g,'&nbsp;$1')}</span>`:''};
+</script></body></html>
