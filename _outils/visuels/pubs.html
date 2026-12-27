@@ -37,7 +37,7 @@ h1 em{font-style:italic}
 .row strong{font:400 60px/1 Lora,serif;letter-spacing:-.03em;white-space:nowrap;text-align:right}
 .row strong small{font:400 28px/1 Figtree,sans-serif;letter-spacing:0}
 @font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-700.woff2) format("woff2");font-weight:700}
-/* Pub « une photo » : portrait plein cadre */
+/* Pub « une photo » : étudiant fictif (image IA), donc jamais de nom ni de témoignage à côté */
 body.d #z{top:0;height:100%}
 .s .fond{object-position:0 0!important}.s .voile{background:linear-gradient(rgba(3,3,2,.12),transparent 25%,transparent 38%,rgba(3,3,2,.72) 58%)!important}
 .fond{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
@@ -57,9 +57,9 @@ const pola=(b,src,cap,pos)=>`<figure class='pola' style='${b}'><img src='${I+src
 const h1=(...l)=>`<h1>${l.map(x=>`<span>${x}</span>`).join('')}</h1>`;
 const foot=(y,t)=>`<p class='foot' style='top:${y}px'>${t}</p>`;
 const V={
-d:()=>`<img class='fond' src='${I}antoine-fontana-cap-euromed-720.webp' alt=''><div class='voile'></div>`+logo.replace("class='logo'",`class='logo puce' style='left:50px;top:${s?275:50}px'`)
+d:()=>`<img class='fond' src='pubs/etudiant-ia.jpg' alt=''><div class='voile'></div>`+logo.replace("class='logo'",`class='logo puce' style='left:50px;top:${s?275:50}px'`)
  +`<div class='bande' style='top:${s?815:800}px'><span>Médecine</span><span class='r'>sans PASS ni LAS</span></div>`
- +`<p class='qui' style='top:${s?1132:1130}px'><b>Antoine, français, en 5e année à Košice</b><br>Cours en anglais · Diplôme reconnu dans l'UE</p>`,
+ +`<p class='qui' style='top:${s?1132:1130}px'><b>Cours en anglais à Košice, en Slovaquie</b><br>6 ans d'études · Diplôme reconnu dans l'UE</p>`,
 a:()=>h1("Médecine en anglais,","<span class='hl'>en Slovaquie.</span>")
  +pola(s?box(72,430,430,500,-3):box(72,450,560,700,-3),'antoine-fontana-cap-euromed-720.webp',s?'Antoine, 5e année':'Antoine, en 5e année à Košice','50% 20%')
  +`<div class='note' style='${s?box(540,450,460,0,2):box(610,560,410,0,3)}'><strong>Pas de PASS,<br>pas de LAS.</strong>Un test d'entrée en biologie et en chimie.</div>`

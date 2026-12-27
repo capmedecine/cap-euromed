@@ -9,7 +9,7 @@ const sortie = path.join(__dirname, 'pubs');
 fs.mkdirSync(sortie, { recursive: true });
 (async () => {
   const b = await chromium.launch();
-  for (const [pub, nom] of [['a', 'a-etudiants'], ['b', 'b-parents'], ['c', 'c-dentaire'], ['d', 'd-photo']]) {
+  for (const [pub, nom] of [['a', 'a-etudiants'], ['b', 'b-parents'], ['c', 'c-dentaire'], ['d', 'd-etudiant-blouse']]) {
     for (const [fmt, h, suffixe] of [['p', 1350, 'fil-4x5'], ['s', 1920, 'story-9x16']]) {
       const p = await b.newPage({ viewport: { width: 1080, height: h } });
       await p.goto('file://' + path.join(__dirname, 'pubs.html') + `?pub=${pub}&fmt=${fmt}`);

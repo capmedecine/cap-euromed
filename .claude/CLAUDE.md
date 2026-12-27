@@ -67,7 +67,7 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   personnages SVG articulés (bras par cinématique inverse, mouvements calculés image par image dans `__tick`).
   Pour la voix, laisser 1 à 2,5 s de silence entre les paragraphes (scènes de 5 à 7 s, retour de l'utilisateur :
   les écrans trop rapides ne retiennent pas) puis caler les scènes avec `--ancres`.
-  `pubs.html` + `rendu-pubs.js` : visuels des pubs Facebook/Instagram (étudiants, parents, dentaire Bratislava, portrait d'Antoine plein cadre) en 4:5 et 9:16, écrits dans `pubs/`.
+  `pubs.html` + `rendu-pubs.js` : visuels des pubs Facebook/Instagram (étudiants, parents, dentaire Bratislava, étudiant en blouse plein cadre, image IA) en 4:5 et 9:16, écrits dans `pubs/`.
   Prix et dates à revérifier avant réutilisation. Seulement des photos sans crédit obligatoire (pas les CC BY-SA).
   `pub-video.html` + `rendu-pub-video.js` : pub vidéo « étudiants » 9:16 (20,5 s). Recadre une vidéo 16:9 (Higgsfield, non commitée) plan par plan,
   ajoute textes, voix `pubs/a-etudiants-voix-off.mp3` et musique. Voix ElevenLabs « Brick » : écrire « Kochitsé », « passe », « lasse », « Euromède » pour la prononciation. Étiqueter « contenu IA ».
