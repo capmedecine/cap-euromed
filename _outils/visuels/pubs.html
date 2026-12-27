@@ -36,6 +36,17 @@ h1 em{font-style:italic}
 .row small{display:block;font-size:28px;color:var(--graphite);margin-top:6px}
 .row strong{font:400 60px/1 Lora,serif;letter-spacing:-.03em;white-space:nowrap;text-align:right}
 .row strong small{font:400 28px/1 Figtree,sans-serif;letter-spacing:0}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-700.woff2) format("woff2");font-weight:700}
+/* Pub « une photo » : portrait plein cadre */
+body.d #z{top:0;height:100%}
+.s .fond{object-position:0 0!important}.s .voile{background:linear-gradient(rgba(3,3,2,.12),transparent 25%,transparent 38%,rgba(3,3,2,.72) 58%)!important}
+.fond{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.voile{inset:0;background:linear-gradient(rgba(3,3,2,.12),transparent 25%,transparent 45%,rgba(3,3,2,.72) 85%)}
+.puce{background:#fff;border-radius:60px;padding:14px 30px 14px 16px;font-size:40px}.puce svg{width:50px;height:50px}
+.bande{left:-40px;width:1160px;background:var(--marigold);rotate:-1.5deg;text-align:center;padding:24px 0 34px;font:700 122px/1.06 Figtree,sans-serif;letter-spacing:-.045em;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.bande span{display:block}.bande .r{color:#d63a00}
+.qui{left:60px;right:60px;text-align:center;color:#fff;font:500 43px/1.3 Figtree,sans-serif;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.qui b{font-weight:700;font-size:50px}
 </style></head><body><script>
 const P=new URLSearchParams(location.search),pub=P.get('pub'),s=P.get('fmt')==='s';
 document.body.className=pub+' '+(s?'s':'p');document.body.style.height=(s?1920:1350)+'px';
@@ -46,6 +57,9 @@ const pola=(b,src,cap,pos)=>`<figure class='pola' style='${b}'><img src='${I+src
 const h1=(...l)=>`<h1>${l.map(x=>`<span>${x}</span>`).join('')}</h1>`;
 const foot=(y,t)=>`<p class='foot' style='top:${y}px'>${t}</p>`;
 const V={
+d:()=>`<img class='fond' src='${I}antoine-fontana-cap-euromed-720.webp' alt=''><div class='voile'></div>`+logo.replace("class='logo'",`class='logo puce' style='left:50px;top:${s?275:50}px'`)
+ +`<div class='bande' style='top:${s?815:800}px'><span>Médecine</span><span class='r'>sans PASS ni LAS</span></div>`
+ +`<p class='qui' style='top:${s?1132:1130}px'><b>Antoine, français, en 5e année à Košice</b><br>Cours en anglais · Diplôme reconnu dans l'UE</p>`,
 a:()=>h1("Médecine en anglais,","<span class='hl'>en Slovaquie.</span>")
  +pola(s?box(72,430,430,500,-3):box(72,450,560,700,-3),'antoine-fontana-cap-euromed-720.webp',s?'Antoine, 5e année':'Antoine, en 5e année à Košice','50% 20%')
  +`<div class='note' style='${s?box(540,450,460,0,2):box(610,560,410,0,3)}'><strong>Pas de PASS,<br>pas de LAS.</strong>Un test d'entrée en biologie et en chimie.</div>`
@@ -61,5 +75,5 @@ c:()=>h1("Dentaire en anglais","<span class='hl'>à Bratislava.</span>")
  +pola(s?box(650,520,360,390,4):box(590,650,420,500,4),'radiographie-dentaire-480.webp','Toi, dans 5 ans ?','50% 50%')
  +(s?`<p class='foot' style='top:850px;right:460px'><b>5 ans d'études</b><br>15 900 € par an</p>`:foot(1000,"<b>5 ans d'études</b><br>15 900 € par an<br>Diplôme reconnu<br>dans l'UE"))
 };
-document.body.innerHTML="<div id='z'>"+logo+V[pub]()+"</div>";
+document.body.innerHTML="<div id='z'>"+(pub==='d'?'':logo)+V[pub]()+"</div>";
 </script></body></html>
