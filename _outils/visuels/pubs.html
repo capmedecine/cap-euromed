@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Lora";src:url(../../assets/fonts/lora-400.woff2) format("woff2");font-style:normal}
+@font-face{font-family:"Lora";src:url(../../assets/fonts/lora-400i.woff2) format("woff2");font-style:italic}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-500.woff2) format("woff2");font-weight:500}
+:root{--ink:#030302;--graphite:#41413f;--papaya:#ff4500;--marigold:#fde99b;--mint:#9bd8a9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{position:relative;width:1080px;overflow:hidden;font-family:Figtree,sans-serif;color:var(--ink);
+  background:radial-gradient(55% 45% at 88% 4%,rgba(255,255,255,.6),transparent 70%),linear-gradient(180deg,#a3d4ee,#c6e7f6 55%,#daf0fa)}
+body.b{background:#fff3e7}
+body.c{background:linear-gradient(180deg,#9bd8a9,#d3efd9 70%)}
+/* Zone utile : 1080 x 1350 (4:5). En 9:16, elle est décalée pour rester hors des boutons de Reels et Stories. */
+#z{position:absolute;left:0;width:1080px;height:1350px}
+body.s #z{top:270px;height:980px}
+body.p #z{top:0}
+#z>*{position:absolute}
+.logo{left:72px;top:64px;display:flex;align-items:center;gap:16px;font:400 42px/1 Lora,serif;letter-spacing:-.035em}
+.logo svg{width:56px;height:56px}
+h1{left:72px;top:164px;font:400 92px/1.1 Lora,serif;letter-spacing:-.04em}
+h1 span{display:block;white-space:nowrap}
+h1 em{font-style:italic}
+.hl{width:max-content;background:linear-gradient(var(--marigold),var(--marigold)) 0 88%/100% 36% no-repeat;padding:0 .06em;margin:0 -.06em}
+.pola{background:#fff;padding:20px 20px 74px;box-shadow:0 18px 40px rgba(20,50,80,.2),0 2px 6px rgba(0,0,0,.1)}
+.pola img{display:block;width:100%;height:100%;object-fit:cover}
+.pola figcaption{position:absolute;left:22px;bottom:22px;font:italic 400 32px/1 Lora,serif;color:var(--graphite);white-space:nowrap}
+.pola i{position:absolute;left:50%;top:-24px;width:170px;height:46px;translate:-50% 0;rotate:-3deg;background:var(--marigold);opacity:.9}
+.note{background:var(--marigold);border-radius:3px 3px 26px 3px;box-shadow:0 14px 30px rgba(20,50,80,.18);padding:32px 34px;font:400 34px/1.35 Figtree,sans-serif}
+.note strong{display:block;font:400 50px/1.1 Lora,serif;letter-spacing:-.025em;margin-bottom:14px}
+.foot{left:72px;right:72px;font:400 32px/1.35 Figtree,sans-serif;color:var(--graphite)}
+.foot b{font-weight:500;color:var(--ink)}
+.card{left:72px;width:936px;background:#fff;border-radius:28px;padding:14px 48px;box-shadow:0 20px 40px -16px rgba(60,40,10,.25)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:30px 0;font-size:38px;line-height:1.2}
+.row+.row{border-top:2px dashed #e1e1e1}
+.row small{display:block;font-size:28px;color:var(--graphite);margin-top:6px}
+.row strong{font:400 60px/1 Lora,serif;letter-spacing:-.03em;white-space:nowrap;text-align:right}
+.row strong small{font:400 28px/1 Figtree,sans-serif;letter-spacing:0}
+</style></head><body><script>
+const P=new URLSearchParams(location.search),pub=P.get('pub'),s=P.get('fmt')==='s';
+document.body.className=pub+' '+(s?'s':'p');document.body.style.height=(s?1920:1350)+'px';
+const I='../../assets/img/';
+const logo="<div class='logo'><svg viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='#030302'/><rect x='25' y='15.4' width='14' height='33.2' rx='2.4' fill='#ff4500'/><rect x='15.4' y='25' width='33.2' height='14' rx='2.4' fill='#ff4500'/></svg>Cap EuroMed</div>";
+const box=(x,y,w,h,r)=>`left:${x}px;top:${y}px;width:${w}px;${h?`height:${h}px;`:''}rotate:${r}deg`;
+const pola=(b,src,cap,pos)=>`<figure class='pola' style='${b}'><img src='${I+src}' style='object-position:${pos}' alt=''><i></i><figcaption>${cap}</figcaption></figure>`;
+const h1=(...l)=>`<h1>${l.map(x=>`<span>${x}</span>`).join('')}</h1>`;
+const foot=(y,t)=>`<p class='foot' style='top:${y}px'>${t}</p>`;
+const V={
+a:()=>h1("Médecine en anglais,","<span class='hl'>en Slovaquie.</span>")
+ +pola(s?box(72,430,430,500,-3):box(72,450,560,700,-3),'antoine-fontana-cap-euromed-720.webp',s?'Antoine, 5e année':'Antoine, en 5e année à Košice','50% 20%')
+ +`<div class='note' style='${s?box(540,450,460,0,2):box(610,560,410,0,3)}'><strong>Pas de PASS,<br>pas de LAS.</strong>Un test d'entrée en biologie et en chimie.</div>`
+ +(s?`<p class='foot' style='left:560px;top:800px'><b>Diplôme reconnu dans l'UE</b><br>Premier échange gratuit</p>`:foot(1226,"<b>Diplôme reconnu dans l'UE</b> · Premier échange gratuit")),
+b:()=>h1("Études de santé","en Europe :","<span class='hl'>le vrai budget.</span>")
+ +`<div class='card' style='top:${s?500:530}px'>
+ <div class='row'><span>Médecine<small>UPJŠ Košice · 6 ans, en anglais</small></span><strong>13 000 €<small>par an</small></strong></div>
+ <div class='row'><span>Dentaire<small>UPJŠ Košice · 5 ans, en anglais</small></span><strong>15 500 €<small>par an</small></strong></div>
+ <div class='row'><span>Vie sur place<small>Logement, repas, transports, loisirs</small></span><strong>630 à 890 €<small>par mois</small></strong></div></div>`
+ +(s?'':foot(1110,"<b>Université publique UPJŠ, à Košice (Slovaquie).</b><br>Admission sur test d'entrée. Frais fixés chaque année par l'université. Budget de vie estimé.")),
+c:()=>h1("Dentaire en anglais","<span class='hl'>à Bratislava.</span>")
+ +`<div class='note' style='${s?box(72,440,560,0,-2):box(72,480,570,0,-2)}'><strong style='font-size:${s?76:84}px'>Dossier avant le 21 février</strong>Test d'entrée en ligne<br>le 16 mars 2027</div>`
+ +pola(s?box(650,520,360,390,4):box(590,650,420,500,4),'radiographie-dentaire-480.webp','Toi, dans 5 ans ?','50% 50%')
+ +(s?`<p class='foot' style='top:850px;right:460px'><b>5 ans d'études</b><br>15 900 € par an</p>`:foot(1000,"<b>5 ans d'études</b><br>15 900 € par an<br>Diplôme reconnu<br>dans l'UE"))
+};
+document.body.innerHTML="<div id='z'>"+logo+V[pub]()+"</div>";
+</script></body></html>

@@ -67,6 +67,8 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   personnages SVG articulés (bras par cinématique inverse, mouvements calculés image par image dans `__tick`).
   Pour la voix, laisser 1 à 2,5 s de silence entre les paragraphes (scènes de 5 à 7 s, retour de l'utilisateur :
   les écrans trop rapides ne retiennent pas) puis caler les scènes avec `--ancres`.
+  `pubs.html` + `rendu-pubs.js` : visuels des pubs Facebook/Instagram (étudiants, parents, dentaire Bratislava) en 4:5 et 9:16, écrits dans `pubs/`.
+  Prix et dates à revérifier avant réutilisation. Seulement des photos sans crédit obligatoire (pas les CC BY-SA).
 
 ## Notes de travail (non publiées)
 - `.claude/notes/plan-reseaux-sociaux.md` : plan réseaux sociaux mis de côté. Le ressortir dès que l'utilisateur parle de
