@@ -69,7 +69,8 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   les écrans trop rapides ne retiennent pas) puis caler les scènes avec `--ancres`.
   `pubs.html` + `rendu-pubs.js` : visuels des pubs Facebook/Instagram (étudiants, parents, dentaire Bratislava) en 4:5 et 9:16, écrits dans `pubs/`.
   Prix et dates à revérifier avant réutilisation. Seulement des photos sans crédit obligatoire (pas les CC BY-SA).
-  `pub-video.html` + `rendu-pub-video.js` : maquette de la pub vidéo « étudiants » (28 s, voix off `pubs/a-etudiants-voix-off.mp3`), images IA fixes de `pubs/plans/` à remplacer par 4 clips.
+  `pub-video.html` + `rendu-pub-video.js` : pub vidéo « étudiants » 9:16 (20,5 s). Recadre une vidéo 16:9 (Higgsfield, non commitée) plan par plan,
+  ajoute textes, voix `pubs/a-etudiants-voix-off.mp3` et musique. Voix ElevenLabs « Brick » : écrire « Kochitsé », « passe », « lasse », « Euromède » pour la prononciation. Étiqueter « contenu IA ».
 
 ## Notes de travail (non publiées)
 - `.claude/notes/plan-reseaux-sociaux.md` : plan réseaux sociaux mis de côté. Le ressortir dès que l'utilisateur parle de

@@ -1,27 +1,44 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
 @font-face{font-family:"Lora";src:url(../../assets/fonts/lora-400.woff2) format("woff2")}
 @font-face{font-family:"Lora";src:url(../../assets/fonts/lora-400i.woff2) format("woff2");font-style:italic}
-@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-500.woff2) format("woff2")}
-*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#030302;font-family:Figtree;color:#030302}
-.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
-.sc>.m{position:absolute;inset:0}.m img,.m svg{width:100%;height:100%;object-fit:cover;display:block}
+@font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-500.woff2) format("woff2");font-weight:500}
 @font-face{font-family:"Figtree";src:url(../../assets/fonts/figtree-700.woff2) format("woff2");font-weight:700}
-.voile{position:absolute;inset:0;background:linear-gradient(transparent 42%,rgba(3,3,2,.62) 62%,rgba(3,3,2,.72))}
-.st{position:absolute;left:80px;right:80px;bottom:660px;text-align:center;font-size:74px;font-weight:700;line-height:1.14;letter-spacing:-.025em;color:#fff;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.45)}
-.st i{font-style:normal;color:#fde99b}
-.fin{background:linear-gradient(#a3d4ee,#daf0fa);text-align:center;padding-top:560px}
-.fin svg{width:170px}.fin h1{font:400 100px/1.1 Lora;letter-spacing:-.04em;margin:34px 0 60px}
-.fin b{display:inline-block;background:#25d366;border-radius:80px;padding:34px 56px;font-size:54px;font-weight:400}.fin p{font-size:44px;margin-top:46px}
-</style></head><body><script>
-// Montage de la pub vidéo « étudiants ». Plans IA : images fixes (pubs/plans/), à remplacer par les clips. Calé sur pubs/a-etudiants-voix-off.mp3.
-const I='../../assets/img/';
-const ia=f=>`<img src='pubs/plans/${f}.jpg'>`;
-const img=(f,p)=>`<img src='${I+f}' style='object-position:${p}'>`;
-const plans=[[0,4.58,ia('1-soir'),'Plan IA 1 · étudiante, le soir'],[4.58,6.28,img('kosice-theatre-national-fontaine-960.webp','68% 50%'),'Vraie photo · Košice'],[6.28,9.62,ia('2-amphi'),'Plan IA 2 · cours en amphi'],[9.62,13.32,ia('3-revisions'),'Plan IA 3 · révisions'],[13.32,19.05,ia('4-blouses'),'Plan IA 4 · étudiants en blouse'],[19.05,24.28,img('antoine-fontana-cap-euromed-720.webp','50% 20%'),'Vraie photo · Antoine']];
-const sous=[[0,2.95,'Tout se joue <i>en France</i> ?'],[2.95,4.58,'Il existe <i>une autre voie.</i>'],[4.58,6.28,'À Košice, en Slovaquie'],[6.28,7.72,'Cours <i>en anglais</i>'],[7.72,9.62,'Pas de PASS,<br>pas de LAS'],[9.62,13.32,"Un test d'entrée en <i>biologie</i> et en <i>chimie</i>"],[13.32,16.74,"6 ans d'études, diplôme <i>reconnu dans l'UE</i>"],[16.74,19.05,'<i>13 000 €</i> par an de scolarité'],[19.05,21.8,"Des étudiants français <i>sur place</i>"],[21.8,24.28,'Dossier, test, installation']];
-const fin="<div class='sc fin'><svg viewBox='0 0 64 64'><rect width='64' height='64' rx='14'/><path d='M25 15.4H39V48.6H25ZM15.4 25H48.6V39H15.4Z' fill='#ff4500'/></svg><h1>Cap EuroMed</h1><b>Écris-nous sur WhatsApp</b><p>Premier échange gratuit</p></div>";
-document.body.innerHTML=plans.map(p=>`<div class='sc'><div class='m'>${p[2]}</div><div class='voile'></div></div>`).join('')+fin+"<div class='st'></div>";
-const sc=[...document.querySelectorAll('.sc')],st=document.querySelector('.st');
-window.__t=t=>{sc.forEach((e,i)=>{const p=plans[i]||[24.28,99];const on=t>=p[0]&&t<p[1];e.style.visibility=on?'visible':'hidden';if(on&&plans[i])e.firstChild.style.transform=`scale(${1+.07*(t-p[0])/(p[1]-p[0])})`});
-const s=sous.find(s=>t>=s[0]&&t<s[1]);st.innerHTML=s?s[2].replace(/ ([?:€])/g,'&nbsp;$1'):''};
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative;background:transparent;font-family:Figtree;color:#030302}
+body>*{position:absolute;visibility:hidden}
+.plein{inset:0;overflow:hidden}
+#ombre{inset:0;background:linear-gradient(rgba(3,3,2,.35),transparent 22%,transparent 42%,rgba(3,3,2,.6) 60%,rgba(3,3,2,.35))}
+/* Le bandeau couvre le texte incrusté dans la vidéo source (y 880 à 1045) : ne pas le réduire. */
+#hook{left:-40px;width:1160px;top:812px;height:300px;background:#fde99b;rotate:-1.2deg;text-align:center;padding-top:20px;font-size:116px;font-weight:700;line-height:1.1;letter-spacing:-.045em;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+#hook span{display:block}#hook .r{color:#d63a00}
+#cap{left:70px;right:70px;bottom:700px;text-align:center;font-size:84px;font-weight:700;line-height:1.1;letter-spacing:-.03em;color:#fff;text-wrap:balance;text-shadow:0 3px 22px rgba(0,0,0,.55)}
+#cap i{font-style:normal;color:#fde99b}
+.logo{display:flex;align-items:center;gap:16px;font:400 44px/1 Lora;letter-spacing:-.035em}.logo svg{width:58px}
+#logo{left:60px;top:270px;background:#fff;border-radius:60px;padding:14px 30px 14px 16px;font-size:40px}#logo svg{width:50px}
+#ant img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#fin{background:linear-gradient(#a3d4ee,#daf0fa);text-align:center}
+#fin>*{position:absolute;left:0;right:0}
+#fin svg{width:170px;top:400px;left:455px}#fin h1{font:400 104px/1.1 Lora;letter-spacing:-.04em;top:600px}
+#fin h2{font:500 48px/1.3 Figtree;top:750px;color:#41413f}
+#fin b{left:110px;right:110px;top:920px;background:#25d366;border-radius:90px;padding:40px 0;font-size:62px;letter-spacing:-.02em}#fin p{top:1110px;font-size:48px;font-weight:500}
+</style></head><body>
+<div id="ant" class="plein"><img src="../../assets/img/antoine-fontana-cap-euromed-720.webp"></div>
+<div id="ombre"></div>
+<div id="logo" class="logo"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14"/><path d="M25 15.4H39V48.6H25ZM15.4 25H48.6V39H15.4Z" fill="#ff4500"/></svg>Cap EuroMed</div>
+<div id="hook"><span>Médecine</span><span class="r">sans PASS ni LAS</span></div>
+<div id="cap"></div>
+<div id="fin" class="plein"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14"/><path d="M25 15.4H39V48.6H25ZM15.4 25H48.6V39H15.4Z" fill="#ff4500"/></svg><h1>Cap EuroMed</h1><h2>Des étudiants français sur place</h2><b>Écris-nous sur WhatsApp</b><p>Premier échange gratuit</p></div>
+<script>
+// Habillage (fond transparent) de la pub vidéo « étudiants », calé sur pubs/a-etudiants-voix-off.mp3.
+const $=i=>document.getElementById(i);
+const T={ant:13,fin:16};
+const C=[[2.95,4.65,'À <i>Košice</i>,<br>en Slovaquie'],[4.65,6,'Cours <i>en anglais</i>'],[6,7.8,"Un test d'entrée"],[7.8,9.55,'<i>Biologie</i> et <i>chimie</i>'],[9.55,10.4,"6 ans d'études"],[10.4,13,"Diplôme reconnu <i>dans toute l'UE</i>"],[13,14.4,"On t'accompagne"],[14.4,16,"Du dossier à <i>l'installation</i>"]];
+const pop=x=>{x=Math.min(1,Math.max(0,x/.22));const u=1-x;return 1-u*u*u};
+window.__t=t=>{const on=(e,v)=>e.style.visibility=v?'visible':'hidden';
+ const c=C.find(c=>t>=c[0]&&t<c[1]);
+ on($('hook'),t<2.95);on($('ombre'),t>=2.95&&t<T.fin);on($('logo'),t>=2.95&&t<T.fin);on($('ant'),t>=T.ant&&t<T.fin);on($('fin'),t>=T.fin);on($('cap'),!!c);
+ $('ant').firstElementChild.style.transform=`scale(${1.02+.02*(t-T.ant)})`;
+ if(c){if($('cap').dataset.k!=c[0]){$('cap').dataset.k=c[0];$('cap').innerHTML=c[2]}const p=pop(t-c[0]);$('cap').style.opacity=.2+.8*p;$('cap').style.transform=`translateY(${24*(1-p)}px)`}
+ window.__k=t>=T.ant||(c&&t-c[0]<.24)?'':String(c?c[0]:-1);
+ const f=t-T.fin;$('fin').querySelector('b').style.transform=`scale(${.85+.15*pop(f-.1)+(f>.5?.018*Math.sin((f-.5)*5):0)})`;
+};
 </script></body></html>
