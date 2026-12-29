@@ -70,7 +70,7 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   `pubs.html` + `rendu-pubs.js` : visuels des pubs Facebook/Instagram (étudiants, parents, dentaire Bratislava, étudiant en blouse plein cadre, image IA) en 4:5 et 9:16, écrits dans `pubs/`.
   `affiches.html` (pub `e`, même script) : affiche sobre (Antoine trouve les compositions chargées « too much »), étudiants IA détourés dans `pubs/etudiants/` (détourage : `@imgly/background-removal-node`), jamais de nom ni de témoignage à côté.
   Prix et dates à revérifier avant réutilisation. Seulement des photos sans crédit obligatoire (pas les CC BY-SA).
-  `pub-video.html` + `rendu-pub-video.js` : pub vidéo « étudiants » 9:16 (20,5 s). Recadre une vidéo 16:9 (Higgsfield, non commitée) plan par plan,
+  `pub-video.html` + `rendu-pub-video.js` : pub vidéo « étudiants » 9:16 (21,2 s ; `--son` ne refait que le son). Recadre une vidéo 16:9 (Higgsfield, non commitée) plan par plan,
   ajoute textes, voix `pubs/a-etudiants-voix-off.mp3` et musique. Voix ElevenLabs « Brick » : écrire « Kochitsé », « passe », « lasse », « Euromède » pour la prononciation. Étiqueter « contenu IA ».
 
 ## Notes de travail (non publiées)
