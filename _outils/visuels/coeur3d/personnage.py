@@ -31,7 +31,7 @@ if mode=='debut':
       haut=[(799,1184),(804,1168),(812,1148),(825,1139),(838,1136),(852,1140),(865,1148),(873,1162)],bas=[(799,1184),(820,1185),(840,1184),(860,1176),(873,1162)])
     a=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',voix,'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout,'<f4')
     env=np.array([np.sqrt((a[max(0,int((i/FPS-.02)*16000)):int((i/FPS+.045)*16000)]**2).mean()+1e-12) if i/FPS<len(a)/16000 else 0 for i in range(170)])
-    env=np.clip(env/np.percentile(env[env>.01],88),0,1.1)**.75; env=gaussian_filter(env,.7); W,H,N=1080,1920,150
+    env=np.clip(env/np.percentile(env[env>.01],88),0,1.1)**.75; env=gaussian_filter(env,.7); W,H,N=1080,1920,156
 else:
     G=dict(x=(824,975),y=(640,792),sourcil=[(824,648),(880,651),(940,667),(975,680)],cils=[(824,713),(850,700),(890,693),(930,705),(955,725),(975,768)],
       haut=[(824,739),(840,722),(870,709),(900,706),(930,712),(955,735),(975,775)],bas=[(824,740),(840,765),(880,785),(910,788),(940,784),(975,776)])
@@ -46,8 +46,8 @@ else:
 yo,xo=np.mgrid[0:H,0:W].astype('f4'); LIP=[(721,1300),(735,1303),(760,1303.5),(780,1300),(800,1296),(823,1289)]
 def ech(A,X,Y,o=1): return np.dstack([map_coordinates(A[...,c],[Y,X],order=o,mode='nearest') for c in range(A.shape[2])])
 def debut(i):
-    t=i/FPS; z=seg(t,3.85,5.0); s=1080/1520*(1.10+.012*t)*np.exp(1.9*z*z)
-    fx,fy=815,1690; ox=(fx*1080/1520)*(1-z)+540*z; oy=(fy*1080/1520+10)*(1-z)+930*z
+    t=i/FPS; z=seg(t,3.75,4.65); s=1080/1520*(1.10+.012*t)*np.exp(.875*z)   # à la fin : échelle et place de la cage thoracique (image z0000)
+    fx,fy=815,1690; ox=(fx*1080/1520)*(1-z)+601*z; oy=(fy*1080/1520+10)*(1-z)+1058*z
     X=(xo-ox)/s+fx; Y=(yo-oy)/s+fy
     th=np.radians(-1.6+3.0*seg(t,.95,1.7)-2.4*seg(t,2.5,3.0)+.5*np.sin(t*2.1)); w=1-sm((Y-1330)/150)
     dx,dy=X-780,Y-1400; X,Y=X+w*th*dy, Y-w*th*dx+w*(1.5*np.sin(t*2.6)-5*np.exp(-((t-2.75)/.16)**2))
