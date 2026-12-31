@@ -30,6 +30,7 @@ let DUREE = ancres ? ancres[ancres.length - 1][1] : 27; // secondes (sinon windo
   const info = await p.evaluate(async (ancres) => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+    if (window.__pret) await window.__pret; // images 3D de video-coeur.html
     window.__fit();
     if (ancres) window.__caler(ancres);
     return { duree: window.__duree, polices: [...document.fonts].filter((f) => f.status === 'loaded').length,
