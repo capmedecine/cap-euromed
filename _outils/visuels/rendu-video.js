@@ -18,6 +18,7 @@ const argv = process.argv.slice(2);
 for (let i = 0; i < argv.length; i++) {
   if (argv[i].startsWith('--')) { opt[argv[i].slice(2)] = argv[i + 1]; i++; } else opt.sortie = argv[i];
 }
+const VIT = parseFloat(opt.vitesse || '1'); // --vitesse 1.18 : accélère toute la vidéo, voix comprise (sans changer sa hauteur)
 const ancres = opt.ancres ? opt.ancres.split(',').map((a) => a.split(':').map(Number)) : null;
 let DUREE = ancres ? ancres[ancres.length - 1][1] : 27; // secondes (sinon window.__duree de la page)
 
@@ -39,6 +40,7 @@ let DUREE = ancres ? ancres[ancres.length - 1][1] : 27; // secondes (sinon windo
   }, ancres);
   if (!info.images) throw new Error('Image non chargée');
   if (!ancres && info.duree) DUREE = info.duree;
+  DUREE /= VIT;
   console.log('polices chargées :', info.polices, '· animations :', info.animations, '· durée :', DUREE, 's');
   const regler = (ms) => p.evaluate((ms) => {
     for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; }
@@ -58,7 +60,7 @@ let DUREE = ancres ? ancres[ancres.length - 1][1] : 27; // secondes (sinon windo
     const sortie = opt.sortie || path.join(__dirname, 'presentation-etudes-etranger.mp4');
     const audio = opt.voix
       ? ['-i', opt.voix, '-filter_complex',
-         `[1:a]adelay=${Math.round(parseFloat(opt.retard || '0') * 1000)}:all=1,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,apad[a]`,
+         `[1:a]adelay=${Math.round(parseFloat(opt.retard || '0') * 1000)}:all=1,atempo=${VIT},loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100,apad[a]`,
          '-map', '0:v', '-map', '[a]', '-ac', '2']
       : ['-f', 'lavfi', '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100'];
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error',
@@ -68,7 +70,7 @@ let DUREE = ancres ? ancres[ancres.length - 1][1] : 27; // secondes (sinon windo
       '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', sortie], { stdio: ['pipe', 'inherit', 'inherit'] });
     const total = Math.round(FPS * DUREE);
     for (let i = 0; i < total; i++) {
-      await regler((i * 1000) / FPS);
+      await regler((i * 1000 * VIT) / FPS);
       const img = await p.screenshot({ type: 'jpeg', quality: 93 });
       if (!ff.stdin.write(img)) await new Promise((r) => ff.stdin.once('drain', r));
       if (i % 150 === 0) console.log(`image ${i}/${total}`);
