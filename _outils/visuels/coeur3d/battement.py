@@ -65,9 +65,10 @@ class Coeur:
                 else: y+=-.36*0
             Y[i]=min(y,1.0); P[i]=sp(Y[i])
         P=P+s.off*np.interp(Y,[-.3,0,.33,.6,.85,1],[.4,1.2,.9,1.1,.45,.4])[:,None]
+        gauche=np.arange(s.nb)>=s.nb//2; seuil=-1.   # toujours derrière la coupe : sinon le sang déborde de la paroi des oreillettes en entrant
         for _ in range(14):
             c=s.fc(P)+2.6; pl=s.f('plane',P)+1.0
             e=1.; g=np.stack([(s.fc(P+np.eye(3)[j]*e)-s.fc(P-np.eye(3)[j]*e))/(2*e) for j in range(3)],1); g/=np.linalg.norm(g,axis=1)[:,None]+1e-6
-            P=P-g*np.clip(c,0,2)[:,None]-s.n*(np.clip(pl,0,None)*((Y<.78)&(Y>-.12)))[:,None]
+            P=P-g*np.clip(c,0,2)[:,None]-s.n*(np.clip(pl,0,None)*((Y<.78)&(Y>seuil)))[:,None]
         d=P-s.mi; ax=d@s.a; rad=d-ax[:,None]*s.a; P=P-rad*(.22*sV(t)*ss(0,14,ax))[:,None]
-        return P,s.rot+s.sp*6.283*t,ss(-.30,-.14,Y)*(1-ss(.93,1.0,Y))
+        return P,s.rot+s.sp*6.283*t,np.where(gauche,ss(-.24,-.12,Y),ss(-.30,-.14,Y))*(1-ss(.93,1.0,Y))

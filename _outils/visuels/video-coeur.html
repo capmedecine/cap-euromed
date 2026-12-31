@@ -86,6 +86,7 @@ svg text{font-family:Figtree,sans-serif}
 
 #c{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .cap{top:300px;--fs:62px}
+.cap small{font:500 .5em Figtree,sans-serif;color:var(--graphite);letter-spacing:0}
 .lab{position:absolute;display:flex;flex-direction:column;gap:4px;padding:14px 22px;border-radius:18px;background:#fff;box-shadow:0 10px 26px rgba(20,50,80,.18);
   font:700 29px/1.1 Figtree,sans-serif;white-space:nowrap;opacity:0}
 .lab small{font:500 23px/1.15 Figtree,sans-serif;color:var(--graphite)}
@@ -231,7 +232,7 @@ const Z = lot('z', 72), B = lot('b', 96);
 window.__pret = Promise.all([...Z, ...B].map((im) => new Promise((r) => { if (im.complete) r(); im.onload = im.onerror = r; })));
 const Z0 = 4.5, Z1 = 8.3; // plongée
 // phase cumulée du battement : 0,18-0,42 contraction, 0,5-1 remplissage
-const P = [[Z1, 0], [15.9, 4.5], [18.2, 4.52], [19.9, 4.66], [22.2, 5], [22.9, 5.15], [24.7, 5.18], [25.3, 5.24], [26.1, 5.3], [28.8, 5.5], [30.2, 6], [31.05, 6.15], [31.17, 6.19], [31.55, 6.5], [32.2, 7], [38.2, 13], [46, 20]];
+const P = [[Z1, 0], [Z1 + 0.3, 0], [15.9, 4.5], [18.2, 4.52], [19.9, 4.66], [22.2, 5], [22.9, 5.15], [24.7, 5.18], [25.3, 5.24], [26.1, 5.3], [28.8, 5.5], [30.2, 6], [31.05, 6.15], [31.17, 6.19], [31.55, 6.5], [32.2, 7], [38.2, 13], [46, 20]];
 const phase = (t) => { for (let i = 1; i < P.length; i++) if (t <= P[i][0]) { const [a, x] = P[i - 1], [b, y] = P[i]; return x + (t - a) / (b - a) * (y - x); } return P[P.length - 1][1]; };
 const cx = document.getElementById('c').getContext('2d');
 function mix(L, x, boucle, r) {
@@ -241,10 +242,14 @@ function mix(L, x, boucle, r) {
 }
 motion((t) => {
   cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; cx.clearRect(0, 0, 1080, 1920);
-  if (t < Z0 || t > 38.3) return;
-  const op0 = 1 - seg(t, 37.8, 38.2);
+  if (t < Z0 || t > 38.4) return;
+  const op0 = 1 - seg(t, 37.9, 38.35);
   if (t < Z1) mix(Z, (t - Z0) / (Z1 - Z0) * 71, false, [0, 0, 1080, 1920, op0]);
-  else mix(B, (phase(t) % 1) * 96, true, [86.4, 370, 907.2, 1134, op0]);
+  else {
+    const f = seg(t, Z1, Z1 + 0.3); // la dernière image de la plongée a encore la fine tranche avant du muscle : fondu
+    if (f < 1) mix(Z, 71, false, [0, 0, 1080, 1920, op0 * (1 - f)]);
+    mix(B, (phase(t) % 1) * 96, true, [86.4, 370, 907.2, 1134, op0 * f]);
+  }
 });
 // ---------- le personnage pose la question (images p0000-p0155, faites par coeur3d/personnage.py) ----------
 const PD = lot('p', 156), PF = lot('m', 210);
@@ -263,8 +268,8 @@ motion((t) => {
 const CAP = [
   [0.4, 3.95, 'Mais en fait, comment ça', 'marche <span class="hl" style="--hd:2.6s">vraiment</span>, un cœur&#8239;?'],
   [V + 0.3, V + 2.6, 'Deux pompes,', 'collées l\'une à l\'autre'],
-  [V + 2.65, V + 5.85, 'Côté droit', 'le sang part vers les <span class="hl" style="--hd:' + (V + 4.9) + 's">poumons</span>'],
-  [V + 5.95, V + 9.6, 'Côté gauche', 'le sang part vers <span class="hl" style="--hd:' + (V + 8.3) + 's">tout le corps</span>'],
+  [V + 2.65, V + 5.85, 'Côté droit <small>(à gauche de l’image)</small>', 'le sang part vers les <span class="hl" style="--hd:' + (V + 4.9) + 's">poumons</span>'],
+  [V + 5.95, V + 9.6, 'Côté gauche <small>(à droite de l’image)</small>', 'le sang part vers <span class="hl" style="--hd:' + (V + 8.3) + 's">tout le corps</span>'],
   [V + 10.2, V + 16.1, '<b style="font-weight:400">1.</b> Il se relâche', 'le sang remplit les ventricules'],
   [V + 16.35, V + 23.9, '<b style="font-weight:400">2.</b> Il se contracte', '<span class="hl" style="--hd:' + (V + 21.9) + 's">≈ 70 ml</span> éjectés de chaque côté'],
   [V + 24.4, V + 28.1, 'Le « boum-boum »&#8239;?', 'des valves qui se ferment'],
@@ -272,36 +277,33 @@ const CAP = [
 ];
 document.getElementById('scenes').innerHTML = CAP.map(([a, b, x, y]) =>
   `<section class="scene" style="--in:${f2(a - 0.2)}s;--out:${f2(b - 0.15)}s"><div class="cap"><span class="up" style="--d:${f2(a)}s">${x}</span><span class="l2 up" style="--d:${f2(a + 0.25)}s">${y}</span></div></section>`).join('') +
-  `<section class="scene" style="--in:38s;--out:99s"><div class="cap" style="top:320px;--fs:76px"><span class="up" style="--d:38.2s">Et si la médecine</span><span class="up" style="--d:38.5s">était <span class="hl" style="--hd:40s">faite pour toi&#8239;?</span></span></div>` +
-  `<div class="pop rond" style="--d:38.3s"><canvas id="mc" width="620" height="620"></canvas></div>` +
+  `<section class="scene" style="--in:37.9s;--out:99s"><div class="cap" style="top:320px;--fs:76px"><span class="up" style="--d:38s">Et si la médecine</span><span class="up" style="--d:38.25s">était <span class="hl" style="--hd:40s">faite pour toi&#8239;?</span></span></div>` +
+  `<div class="pop rond" style="--d:38.15s"><canvas id="mc" width="620" height="620"></canvas></div>` +
   `<div class="end-name" style="--d:40.9s;top:1110px"><svg aria-hidden="true"><use href="#mk"/></svg>Cap EuroMed</div><p class="end-url" style="--d:41.2s;top:1220px">Étudier la médecine en Europe</p>` +
   `<span class="end-btn" style="--d:41.9s;top:1310px">cap-euromed.fr</span></section>`;
 const mc = $('mc').getContext('2d');
-motion((t) => { const im = PF[Math.max(0, Math.min(209, Math.round((t - 38.2) * 30)))]; if (t > 37.9 && im.naturalWidth) mc.drawImage(im, 0, 0); const e = $('cpt'); if (e) e.textContent = Math.round(100000 * seg(t, V + 28.5, V + 30.7)).toLocaleString('fr-FR'); });
+motion((t) => { const im = PF[Math.max(0, Math.min(209, Math.round((t - 38.1) * 30)))]; if (t > 37.9 && im.naturalWidth) mc.drawImage(im, 0, 0); const e = $('cpt'); if (e) e.textContent = Math.round(100000 * seg(t, V + 28.5, V + 30.7)).toLocaleString('fr-FR'); });
 // ---------- étiquettes : classe, x, y (coin), point visé, texte, sous-texte, plages ----------
 const LAB = [
   ['b', 40, 640, 335, 880, 'Oreillette droite', '', [[8.7, 15.9], [16.4, 18.1]]],
   ['b', 40, 1370, 480, 1240, 'Ventricule droit', '', [[9.1, 15.9], [16.4, 18.1]]],
-  ['r', 700, 560, 785, 850, 'Oreillette gauche', '', [[12.0, 15.9], [16.4, 18.1]]],
-  ['r', 690, 1400, 735, 1215, 'Ventricule gauche', '', [[12.4, 15.9], [16.4, 18.1]]],
+  ['r', 640, 560, 772, 868, 'Oreillette gauche', '', [[12.0, 15.9], [16.4, 18.1]]],
+  ['r', 630, 1400, 735, 1215, 'Ventricule gauche', '', [[12.4, 15.9], [16.4, 18.1]]],
   ['v', 40, 1370, 385, 1110, 'Valves d\'entrée', 'ouvertes', [[18.5, 22.1]]],
   ['v', 40, 1370, 385, 1090, 'Valves d\'entrée', 'fermées', [[24.7, 29.2]]],
-  ['v', 700, 560, 610, 935, 'Valve de sortie', 'ouverte', [[26.3, 29.0]]],
+  ['v', 660, 560, 610, 935, 'Valve de sortie', 'ouverte', [[26.3, 29.0]]],
   ['v', 40, 1370, 385, 1090, '1er bruit', 'valves d\'entrée', [[31.1, 34.1]]],
-  ['v', 700, 560, 590, 950, '2e bruit', 'valves de sortie', [[31.5, 34.1]]],
-  ['x', 96, 1440, 0, 0, '', '', []],
+  ['v', 660, 560, 590, 950, '2e bruit', 'valves de sortie', [[31.5, 34.1]]],
 ];
-document.getElementById('labs').innerHTML = LAB.map((l, i) => `<div class="lab ${l[0]}" id="lb${i}" style="left:${l[1]}px;top:${l[2]}px"><span>${l[5]}</span>${l[6] ? `<small>${l[6]}</small>` : ''}</div>`).join('') +
-  `<p class="credit" id="face" style="top:1462px;font-size:25px">Cœur vu de face : sa droite est à ta gauche.</p>`;
+document.getElementById('labs').innerHTML = LAB.map((l, i) => `<div class="lab ${l[0]}" id="lb${i}" style="left:${l[1]}px;top:${l[2]}px"><span>${l[5]}</span>${l[6] ? `<small>${l[6]}</small>` : ''}</div>`).join('');
 document.getElementById('li').innerHTML = LAB.map((l, i) => `<g id="ln${i}" opacity="0"><path id="lp${i}" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="${l[3]}" cy="${l[4]}" r="10" fill="#fff" stroke="#30333a" stroke-width="4"/></g>`).join('');
 motion((t) => {
   LAB.forEach((l, i) => {
-    if (l[0] === 'x') return;
     let o = 0; for (const [a, b] of l[7]) o = Math.max(o, seg(t, a, a + 0.3) * (1 - seg(t, b - 0.3, b)));
     const e = $('lb' + i); e.style.opacity = o; e.style.transform = `translateY(${f2(18 * (1 - o))}px)`; op('ln' + i, o);
     if (o > 0 && !l.p) { l.p = 1; const w = e.offsetWidth, hh = e.offsetHeight, haut = l[2] < l[4]; $('lp' + i).setAttribute('d', `M${Math.min(Math.max(l[3], l[1] + 30), l[1] + w - 30)} ${haut ? l[2] + hh : l[2]}L${l[3]} ${l[4]}`); }
   });
-  $('credit').style.opacity = seg(t, 6.7, 7.1) * (1 - seg(t, 37.7, 38)); $('face').style.opacity = seg(t, 8.8, 9.2) * (1 - seg(t, 15.5, 15.9)) * 0;
+  $('credit').style.opacity = seg(t, 7.7, 8.1) * (1 - seg(t, 37.8, 38.1));
 });
 motion((t) => { document.querySelector('.mini').style.visibility = t > 3.85 && t < 5.1 ? 'hidden' : 'visible'; });
 window.__tick = (ms) => { for (const f of MOT) f(ms / 1000); };

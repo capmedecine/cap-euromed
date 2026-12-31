@@ -65,6 +65,9 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   dentistes, médecins, diplôme UE) ; chaque chiffre a sa source à l'écran, à revérifier avant de réutiliser la vidéo.
   `video-histoire.html` (`--page video-histoire.html`, 48 s) : histoire animée « Léa, de la PASS à Košice », 8 scènes avec
   personnages SVG articulés (bras par cinématique inverse, mouvements calculés image par image dans `__tick`).
+  `video-coeur.html` (37 s) : « Comment fonctionne vraiment un cœur ? », cœur 3D animé et personnage 3D fourni par Antoine (image fixe
+  animée par déformation, sans IA). Scripts et mode d'emploi : `coeur3d/LISEZMOI.md`. Modèle BodyParts3D sous CC BY 4.0 : crédit obligatoire
+  à l'écran et en légende. `rendu-video.js` accepte aussi `--vitesse 1.18` (accélère image et voix) et `--parties 3` (rendu en parallèle).
   Pour la voix, laisser 1 à 2,5 s de silence entre les paragraphes (scènes de 5 à 7 s, retour de l'utilisateur :
   les écrans trop rapides ne retiennent pas) puis caler les scènes avec `--ancres`.
 

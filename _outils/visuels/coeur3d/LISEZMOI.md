@@ -14,8 +14,9 @@ Les données, les images et les MP4 ne sont pas commités (refaisables). Travail
 6. `python son.py` : mixe `lea.mp3` et `voix.mp3` (voix ElevenLabs) avec les battements, dans `son.wav`.
 7. Personnage : `python personnage.py debut a.png lea.mp3 pers/d` et `python personnage.py fin fin.png - pers/f`, copiés dans `hdn/`
    sous les noms `p0000…` et `m0000…`. Image fixe animée par déformation (repères du visage en dur : à relever de nouveau si l'image change).
-8. `node rendu-video.js --page "video-coeur.html?images=/chemin/hdn" --voix son.wav --vitesse 1.18 --sortie coeur.mp4`
+8. `node rendu-video.js --page "video-coeur.html?images=/chemin/hdn" --voix son.wav --vitesse 1.18 --parties 3 --sortie coeur.mp4`
 
 Reconstruit par nous, absent de la base : muscle des ventricules (10 mm à gauche, 4 mm à droite), valves d'entrée et valve pulmonaire
 animées, cordages. Position des anneaux, cavités, piliers, coronaires et côtes : données d'origine.
 Le minutage `P` de `son.py` et celui de `video-coeur.html` doivent rester identiques.
+Images du personnage (référence, pose de départ, blouse) : compte Magnific d'Antoine, projet Personal. Voix : historique ElevenLabs.
