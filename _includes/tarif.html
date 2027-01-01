@@ -1,0 +1,31 @@
+{%- comment -%} Bloc « Tarif et conditions » (FR). Prix : _data/inscription.yml. Doit rester conforme aux articles 2, 3, 6, 7 et 8 du contrat (_supabase/functions/inscription/contrat.js). {%- endcomment -%}
+<!-- ===================== TARIF ===================== -->
+<section class="section tarif" id="tarif" aria-labelledby="tarif-title">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="tag" style="--dot:var(--marigold)">Tarif et conditions</span>
+      <h2 class="h2" id="tarif-title">{{ site.data.inscription.agence }}&nbsp;€ pour être accompagné, <em>jusqu'à la fin de ta 1re année.</em></h2>
+    </header>
+    <div class="tarif-grille">
+      <div class="tarif-prix" data-reveal>
+        <p class="price"><span>{{ site.data.inscription.agence }}</span><small>€</small></p>
+        <p class="per">en une seule fois, à la signature du contrat</p>
+        <ul class="checks">
+          <li>Ton dossier de candidature, relu et déposé avec toi</li>
+          <li>Ta préparation au test d'entrée</li>
+          <li>L'accès à l'espace étudiant pour réviser</li>
+          <li>Des visios de suivi, et WhatsApp entre les deux</li>
+          <li>L'aide pour trouver un logement</li>
+          <li>L'accueil à ton arrivée et l'aide aux démarches</li>
+        </ul>
+        <p class="tarif-plus"><strong>En plus&nbsp;:</strong> les frais d'examen, selon la fac visée, puis les voyages, la scolarité, le logement et la vie sur place.</p>
+      </div>
+      <dl class="tarif-cas" data-reveal>
+        <div><dt>Si tu rates le test</dt><dd>On t'aide à préparer une nouvelle session ou à candidater dans une autre fac, sans repayer les {{ site.data.inscription.agence }}&nbsp;€, jusqu'à la rentrée suivante. Seuls les nouveaux frais d'examen sont à ta charge.</dd></div>
+        <div><dt>Si tu changes d'avis</dt><dd>Tu as 14 jours après la signature pour te rétracter. On te rembourse tout si l'accompagnement n'a pas commencé. Si tu nous as demandé de commencer tout de suite, on garde seulement la part du travail déjà fait.</dd></div>
+        <div><dt>Après 14 jours</dt><dd>Les {{ site.data.inscription.agence }}&nbsp;€ ne sont plus remboursés, même si tu n'es pas admis. En cas de motif grave, comme un problème de santé, tu paies seulement ce qui a déjà été fait, sur justificatif.</dd></div>
+        <div><dt>Ce qu'on ne promet pas</dt><dd>Ton admission. C'est la fac qui décide, et aucune agence ne peut la garantir.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
