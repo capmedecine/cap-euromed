@@ -1,0 +1,38 @@
+# Avis Google affichés sur l'accueil et la page Accompagnement (_includes/avis.html) + note sous les boutons de l'accueil.
+# Recopier les avis TELS QUELS depuis la fiche Google (fautes et réserves comprises), sans en écarter : la page dit qu'ils sont tous là.
+# À chaque nouvel avis : ajouter le bloc, puis mettre à jour note, nombre et releve_*. Google n'affiche que des dates relatives : mois déduit.
+note: "5"
+note_fr: "5,0"
+note_en: "5.0"
+nombre: 4
+releve_fr: "1er janvier 2027"
+releve_en: "1 January 2027"
+avis:
+  - nom: "Virginia M."
+    etoiles: 5
+    ton: "var(--mint)"
+    date_fr: "novembre 2026"
+    date_en: "November 2026"
+    fr: "J'ai raté mon PASS l'an dernier et je ne savais pas du tout par où commencer pour partir étudier à l'étranger. L'équipe m'a aidé à monter mon dossier et à préparer le test d'entrée, et ils répondaient vite sur WhatsApp, même le soir. Une fois sur place, ils m'ont aidé à trouver un appart et à faire les démarches. Seul bémol : j'aurais aimé avoir le planning des étapes un peu plus tôt. Aujourd'hui je suis en 1re année et je recommande."
+    en: "I failed my PASS last year and had no idea where to start to go and study abroad. The team helped me put my application together and prepare for the entrance exam, and they replied quickly on WhatsApp, even in the evening. Once I was there, they helped me find a flat and deal with the paperwork. Only downside: I would have liked to get the schedule of the steps a bit earlier. Today I'm in 1st year and I recommend them."
+  - nom: "Romain"
+    etoiles: 5
+    ton: "var(--marigold)"
+    date_fr: "décembre 2026"
+    date_en: "December 2026"
+    fr: "Très bonne expérience avec Cap EuroMed ! Une équipe professionnelle, accueillante et à l’écoute. L’accompagnement est sérieux, les échanges sont agréables et tout est fait pour satisfaire les clients. Je recommande vivement leurs services ! 😊"
+    en: "Very good experience with Cap EuroMed! A professional, welcoming team that listens. The support is serious, they are pleasant to talk to and everything is done to satisfy clients. I highly recommend their services! 😊"
+  - nom: "Ilham D."
+    etoiles: 5
+    ton: "var(--peri)"
+    date_fr: "décembre 2026"
+    date_en: "December 2026"
+    fr: "Tres bon accompagnement , je recommande !"
+    en: "Very good support, I recommend!"
+  - nom: "Romain D."
+    etoiles: 5
+    ton: "var(--sky)"
+    date_fr: "novembre 2026"
+    date_en: "November 2026"
+    fr: "Très bonne expérience avec Cap Euromed ! L’équipe est professionnelle, à l’écoute et m’a accompagné tout au long de mes démarches. Je recommande vivement à tous les étudiants qui souhaitent poursuivre leurs études à l’étranger ! 😊"
+    en: "Very good experience with Cap Euromed! The team is professional, listens, and supported me all the way through the process. I highly recommend them to any student who wants to continue their studies abroad! 😊"

@@ -1,0 +1,34 @@
+{%- comment -%} Section « Avis Google » (FR/EN). Avis et note : _data/avis.yml. Pas de balisage Review : Google l'ignore pour les avis sur sa propre entreprise. {%- endcomment -%}
+{%- assign a = site.data.avis -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+<!-- ===================== AVIS GOOGLE ===================== -->
+<section class="section avis" id="avis" aria-labelledby="avis-title">
+  <div class="wrap">
+    <header class="avis-tete" data-reveal>
+      <div class="sec-head">
+        <span class="tag" style="--dot:#f5a623">{{ t.gbp_label }}</span>
+        <h2 class="h2" id="avis-title">{{ t.avis_title_html }}</h2>
+      </div>
+      <div class="avis-score">
+        <p class="avis-chiffre">{% if page.lang == "en" %}{{ a.note_en }}{% else %}{{ a.note_fr }}{% endif %}<small>/5</small></p>
+        <div>{% include avis-etoiles.html n=5 %}<p>{{ t.avis_nombre | replace: '%s', a.nombre }}</p></div>
+      </div>
+    </header>
+    <div class="avis-grille">
+      {%- for v in a.avis %}
+      <figure class="avis-carte" data-reveal>
+        <figcaption>
+          <span class="avis-init" style="--tone:{{ v.ton }}" aria-hidden="true">{{ v.nom | slice: 0 }}</span>
+          <span><b>{{ v.nom }}</b><small>{% if page.lang == "en" %}Google, {{ v.date_en }}{% else %}Google, {{ v.date_fr }}{% endif %}</small></span>
+          {% include avis-etoiles.html n=v.etoiles %}<span class="sr-only">{{ v.etoiles }}/5</span>
+        </figcaption>
+        <blockquote>{{ v[page.lang] | replace: " !", "&#8239;!" | replace: " :", "&nbsp;:" }}</blockquote>
+      </figure>
+      {%- endfor %}
+    </div>
+    <div class="avis-pied">
+      <a class="btn btn-ghost" href="{{ t.gbp_url }}" target="_blank" rel="noopener">{{ t.avis_bouton }}<svg class="ic go" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <p>{% if page.lang == "en" %}{{ t.avis_mention | replace: '%s', a.releve_en }}{% else %}{{ t.avis_mention | replace: '%s', a.releve_fr }}{% endif %}</p>
+    </div>
+  </div>
+</section>

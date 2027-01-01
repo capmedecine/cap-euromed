@@ -1,0 +1,3 @@
+{%- comment -%} Note Google sous les boutons de l'accueil, renvoie à la section #avis. Données : _data/avis.yml {%- endcomment -%}
+{%- assign a = site.data.avis -%}
+<a class="avis-note hero-fade" style="--d:.7s" href="#avis">{% include avis-etoiles.html n=5 %}{% if page.lang == "en" %}<span><b>{{ a.note_en }} out of 5</b> on Google, {{ a.nombre }} reviews</span>{% else %}<span><b>{{ a.note_fr }} sur 5</b> sur Google, {{ a.nombre }} avis</span>{% endif %}</a>
