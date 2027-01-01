@@ -10,8 +10,8 @@
 
   /* Anciennes ancres de l'accueil (/#equipe, /#faq, /#accompagnement) : redirection vers leurs pages */
   const moved = {
-    '/': { equipe: '/equipe/', faq: '/faq/', accompagnement: '/accompagnement/' },
-    '/en/': { equipe: '/en/team/', faq: '/en/faq/', accompagnement: '/en/support/' },
+    '/': { equipe: '/accompagnement/#equipe', faq: '/faq/', accompagnement: '/accompagnement/#accompagnement' },
+    '/en/': { equipe: '/en/support/#equipe', faq: '/en/faq/', accompagnement: '/en/support/#accompagnement' },
   }[location.pathname];
   if (moved && moved[location.hash.slice(1)]) { location.replace(moved[location.hash.slice(1)]); return; }
 

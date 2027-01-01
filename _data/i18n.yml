@@ -40,8 +40,6 @@ fr:
           href: /dates-importantes/
     - label: Accompagnement
       href: /accompagnement/
-    - label: Équipe
-      href: /equipe/
     - label: Guides
       href: /guides/
     - label: FAQ
@@ -113,8 +111,6 @@ en:
           href: /en/key-dates/
     - label: Our support
       href: /en/support/
-    - label: Team
-      href: /en/team/
     - label: FAQ
       href: /en/faq/
   footer_about: "Support agency for studying medicine, dentistry and veterinary medicine in Europe, in English."
