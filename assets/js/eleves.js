@@ -277,7 +277,7 @@ function vueDossier(e, haut) {
 const REGLAGES = [
   ['Ton RIB', [['titulaire_compte', 'Titulaire du compte'], ['iban', 'IBAN'], ['bic', 'BIC (facultatif)']]],
   ['Ton agence', [['forme_juridique', 'Statut juridique'], ['adresse_agence', 'Adresse'], ['numero_entreprise', 'Numéro d’entreprise (SIRET, IČO…)'], ['numero_tva', 'Numéro de TVA (si tu en as un)']]],
-  ['Dans le contrat', [['nombre_visios', 'Nombre de visios'], ['mediateur', 'Médiateur de la consommation']]],
+  ['Dans le contrat', [['mediateur', 'Médiateur de la consommation']]],
 ];
 async function vueReglages() {
   const tete = '<a class="el-retour" href="#/eleves">Retour à tous les élèves</a><h1>Réglages</h1>';
