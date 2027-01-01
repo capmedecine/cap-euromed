@@ -27,6 +27,9 @@
       <a href="{{ item.href }}">{{ item.label }}</a>
       {%- endif %}
       {%- endfor %}
+      {%- for item in t.footer_links %}
+      <a href="{{ item.href }}">{{ item.label }}</a>
+      {%- endfor %}
       {%- if page.lang == "en" %}
       <a href="{{ page.alt_url | default: '/' }}" lang="fr" hreflang="fr" data-lang-switch>{{ t.other_lang }}</a>
       {%- else %}
