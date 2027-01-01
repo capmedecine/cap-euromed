@@ -25,20 +25,23 @@ Il a été convenu ce qui suit.
 1.3 Cap EuroMed est une agence privée, indépendante des universités. Chaque faculté décide seule des admissions, fixe ses frais de scolarité et organise ses examens.
 ## Article 2. Prestations comprises
 L’accompagnement comprend les prestations suivantes :
-2.1 **Dossier de candidature** : liste des pièces, relecture, aide à la constitution et au dépôt du dossier dans chaque faculté choisie.
-2.2 **Préparation au test** : conseils de méthode, programme de révision et entraînement adapté au test visé.
-2.3 **Espace étudiant** : accès personnel aux ressources de révision et au suivi de la progression, dans leur version disponible.
-2.4 **Visios de suivi** : [[{nombre_visios} ]]visios pour faire le point, avec des échanges par WhatsApp entre les visios.
-2.5 **Aide au logement** : conseils, orientation dans les recherches et aide aux démarches de réservation.
-2.6 **Accueil à l’arrivée** : accueil dans la ville d’études, à une date convenue ensemble.
-2.7 **Démarches sur place** : aide pour l’inscription, l’enregistrement du séjour, la banque et l’assurance santé.
+2.1 **Dossier de candidature** : conseils pour le choix de la faculté, liste des pièces, relecture, aide à la constitution et au dépôt du dossier dans chaque faculté choisie.
+2.2 **Traductions officielles** : Cap EuroMed fait réaliser et paie les traductions officielles exigées par les facultés choisies pour le dossier de candidature.
+2.3 **Préparation au test** : conseils de méthode, programme de révision et entraînement adapté au test visé.
+2.4 **Espace étudiant** : accès personnel aux ressources de révision, dont des banques de questions à jour, et au suivi de la progression.
+2.5 **Visios de suivi** : [[{nombre_visios} ]]visios pour faire le point, avec des échanges par WhatsApp entre les visios.
+2.6 **Aide au logement** : conseils, orientation dans les recherches et aide aux démarches de réservation.
+2.7 **Accueil à l’arrivée** : accueil dans la ville d’études, à une date convenue ensemble.
+2.8 **Intégration** : pour des études à Košice, mise en relation avec un groupe de Français sur place, en plus de l’équipe de Cap EuroMed.
+2.9 **Démarches sur place** : aide pour l’inscription à la faculté, l’enregistrement du séjour, la banque et l’assurance santé.
 ## Article 3. Frais non compris
-Restent à la charge de l’Étudiant : les voyages, les frais de scolarité, le logement et la vie sur place.[[ Traductions officielles : {traductions}.]]
+3.1 Restent à la charge de l’Étudiant : la participation aux examens indiquée à l’article 5, les voyages, les frais de scolarité, le logement et la vie sur place.
+3.2 Cap EuroMed ne facture aucun autre frais sans l’accord écrit de l’Étudiant.
 ## Article 4. Durée
 L’accompagnement commence dès que Cap EuroMed a reçu le contrat signé et le paiement, sous réserve du choix fait à l’article 8. Il se poursuit jusqu’à la fin de la première année universitaire de l’Étudiant dans la faculté qui l’a admis.
 ## Article 5. Prix et paiement
 @prix
-5.1 Ces montants sont toutes taxes comprises. La participation aux examens couvre une candidature par faculté choisie. Cap EuroMed l’encaisse, puis règle les frais d’examen à la faculté pour l’Étudiant.
+5.1 Ces montants sont toutes taxes comprises. La participation aux examens couvre une candidature par faculté choisie. Cap EuroMed l’encaisse, puis règle les frais d’examen à la faculté pour l’Étudiant. Si la faculté facture un montant plus élevé, Cap EuroMed paie la différence.
 5.2 Le total est payable en une fois, par virement, à la signature du contrat :
 |[[Titulaire du compte : {titulaire_compte}]]
 |[[IBAN : {iban}]]
@@ -49,7 +52,7 @@ L’accompagnement commence dès que Cap EuroMed a reçu le contrat signé et le
 6.2 Si l’Étudiant n’est pas admis, Cap EuroMed reste à ses côtés, sans nouveaux frais d’accompagnement. L’Étudiant peut choisir l’une de ces solutions, ou les deux :
 a) préparer une nouvelle session du test ;
 b) présenter sa candidature dans une autre faculté.
-6.3 Cette aide est disponible jusqu’à la rentrée universitaire qui suit celle indiquée à l’article 1. Les frais d’examen d’une nouvelle candidature sont à la charge de l’Étudiant.
+6.3 Cette aide est disponible jusqu’à la rentrée universitaire qui suit celle indiquée à l’article 1. Seuls les frais d’examen d’une nouvelle candidature sont à la charge de l’Étudiant.
 ## Article 7. Fin anticipée du contrat et remboursements
 7.1 **Changement d’avis.** L’Étudiant peut arrêter l’accompagnement à tout moment, par simple e-mail. Pendant les 14 premiers jours, l’article 8 s’applique. Après ce délai, les 250 € restent acquis à Cap EuroMed, car ils correspondent à un accompagnement engagé et réservé pour l’Étudiant.
 7.2 **Frais d’examen.** La participation aux examens est remboursée en totalité tant que Cap EuroMed n’a pas réglé la faculté concernée. Une fois les frais réglés à la faculté, elle n’est plus remboursable, sauf si la faculté rembourse elle-même.
