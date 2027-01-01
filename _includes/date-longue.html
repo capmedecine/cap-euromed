@@ -1,0 +1,8 @@
+{%- comment -%} Date lisible : date="2027-06-16", lang="fr|en". FR « 16 juin 2027 », « 1er janvier 2027 » ; EN « 16 June 2027 ». {%- endcomment -%}
+{%- assign dl_j = include.date | date: "%-d" -%}
+{%- if include.lang == "en" -%}<time datetime="{{ include.date }}">{{ include.date | date: "%-d %B %Y" }}</time>
+{%- else -%}
+{%- assign dl_m = include.date | date: "%-m" | minus: 1 -%}
+{%- assign dl_mois = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}
+<time datetime="{{ include.date }}">{{ dl_j }}{% if dl_j == "1" %}er{% endif %} {{ dl_mois[dl_m] }} {{ include.date | date: "%Y" }}</time>
+{%- endif -%}

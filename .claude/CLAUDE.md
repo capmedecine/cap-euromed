@@ -30,6 +30,7 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   L'accompagnement, l'équipe et la FAQ ne sont plus sur l'accueil ; les anciennes ancres `/#accompagnement`, `/#equipe` et `/#faq`
   sont redirigées par `site.js`. Les pages d'université gardent leur propre section « Accompagnement » (pages d'arrivée des pubs).
 - `etudes-dentaires/index.html` ↔ `en/dentistry/index.html` : page service dentaire (Košice et Bratislava), pour les recherches « agence études dentaires ». Dates et frais à revérifier chaque année, en même temps que `_data/inscription.yml`.
+- `dates-importantes/index.html` ↔ `en/key-dates/index.html` (menu Universités) : dates d'inscription et d'examen médecine/dentaire par fac. Les dates viennent de `_data/inscription.yml` (`sessions`, `verifie_le`), rendu par `_includes/dates-fac.html`, compte à rebours `assets/js/dates.js`. Celles de `etudes-dentaires` et du guide calendrier sont encore écrites en dur : les changer en même temps.
 - Contenu (Antoine, 25/12/2026) : ne jamais écrire qu'une agence est inutile ou qu'on peut candidater seul, ni parler de commissions ; mettre en avant les étudiants déjà sur place.
 - Menu : `nav` dans `_data/i18n.yml`. Une entrée avec `children` (label, note, href) devient un menu déroulant (« Universités »).
 - Vocabulaire : parler de « concours français » (PASS, LAS, concours véto), jamais de « numerus clausus ». Ne pas écrire

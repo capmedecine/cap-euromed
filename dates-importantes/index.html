@@ -1,0 +1,61 @@
+---
+# Dates : _data/inscription.yml (sessions, verifie_le), affichées par _includes/dates-fac.html. Ne pas les écrire en dur ici.
+layout: base
+lang: fr
+alt_url: /en/key-dates/
+title: "Dates 2027 médecine et dentaire : Košice, Bratislava"
+description: "Dates d'inscription et d'examen d'entrée 2027 en médecine et en dentaire, en anglais, à Košice (UPJŠ) et à Bratislava (Université Comenius)."
+sitemap: true
+priority: 0.9
+extra_css: /assets/css/dates.css
+extra_js: /assets/js/dates.js
+---
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://cap-euromed.fr/"},
+  {"@type": "ListItem", "position": 2, "name": "Dates importantes", "item": "https://cap-euromed.fr{{ page.url }}"}]}
+</script>
+
+<section class="g-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Dates importantes</span></nav>
+    <span class="tag" style="--dot:var(--marigold)">Rentrée de septembre 2027</span>
+    <h1 id="page-title">Dates importantes&nbsp;: inscriptions et examens</h1>
+    <p class="lead">Les dates 2027 pour entrer en médecine ou en dentaire, en anglais, à Košice et à Bratislava. Chaque fac organise deux sessions par an.</p>
+  </div>
+  <svg class="hero-torn" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><use href="#torn"/></svg>
+</section>
+
+<div class="wrap g-layout">
+  <nav class="toc" aria-label="Sommaire">
+    <p class="toc-title">Sommaire</p>
+    <ol>
+      <li><a href="#bratislava">Comenius, Bratislava</a></li>
+      <li><a href="#kosice">UPJŠ, Košice</a></li>
+      <li><a href="#conseils">Bien t'organiser</a></li>
+    </ol>
+  </nav>
+  <article class="prose">
+<h2 id="bratislava" style="margin-top:0">Université Comenius, Bratislava</h2>
+{% include dates-fac.html fac="bratislava" %}
+<p>Le dossier et les frais de candidature doivent être envoyés au plus tard le jour de la date limite. Les résultats sont publiés dans les 30 jours après l'examen.</p>
+
+<h2 id="kosice">UPJŠ, Košice</h2>
+{% include dates-fac.html fac="kosice" %}
+<p>Médecine et dentaire passent l'examen le même jour. Le dossier part par la poste, et c'est le cachet qui compte. <strong>Un seul essai par an et par filière&nbsp;:</strong> si tu passes l'examen de juin, tu ne peux pas le repasser en août dans la même filière.</p>
+<p>La fac ne publie pas de date d'ouverture des inscriptions. Pour en savoir plus, vois <a href="/universites/upjs-kosice/">la page de l'UPJŠ</a> et <a href="/guides/test-entree-upjs-kosice/">notre guide du test d'entrée</a>.</p>
+
+<h2 id="conseils">Bien t'organiser</h2>
+<ul>
+  <li><strong>Tu peux viser les deux facs la même année&nbsp;:</strong> leurs examens ne tombent pas le même jour.</li>
+  <li><strong>N'attends pas la date limite.</strong> Réunir les documents du dossier prend du temps, et un dossier en retard n'est pas accepté à Košice.</li>
+  <li><strong>Commence à réviser plusieurs mois avant.</strong> L'examen porte sur la biologie et la chimie, en anglais.</li>
+</ul>
+<p>Pour placer ces dates à côté de celles de Parcoursup, lis <a href="/guides/calendrier-medecine-etranger-2027/">notre calendrier 2027 complet</a>.</p>
+<p>Dates vérifiées le {% include date-longue.html date=site.data.inscription.verifie_le lang="fr" %} sur les sites des facultés&nbsp;: <a href="https://www.fmed.uniba.sk/en/study/for-applicants/admission-process" rel="noopener" target="_blank">Université Comenius</a>, <a href="https://www.upjs.sk/lekarska-fakulta/en/for-applicants/entrance-examination/" rel="noopener" target="_blank">UPJŠ</a>. Elles peuvent encore être modifiées par les facs.</p>
+  </article>
+</div>
+
+{% include guides-lies.html slugs="test-entree-upjs-kosice,calendrier-medecine-etranger-2027,etudes-dentaires-etranger,etudier-medecine-slovaquie" %}
+
+{% include cta-contact.html %}

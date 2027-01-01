@@ -1,0 +1,26 @@
+{%- comment -%}
+  Dates d'une fac (pages /dates-importantes/ et /en/key-dates/) : fac="kosice|bratislava".
+  Tout vient de _data/inscription.yml (sessions). L'état « encore X jours / closes » est calculé par assets/js/dates.js.
+{%- endcomment -%}
+{%- assign en = false -%}{%- if page.lang == "en" -%}{%- assign en = true -%}{%- endif -%}
+{%- assign f = site.data.inscription.facs | where: "id", include.fac | first -%}
+<div class="dates-grid">
+  {%- for s in f.sessions %}
+  <section class="dates-card" data-limite="{{ s.limite }}"{% if s.ouvre %} data-ouvre="{{ s.ouvre }}"{% endif %}>
+    <h3>{% if en %}Session {{ forloop.index }}{% else %}{% if forloop.first %}1re{% else %}{{ forloop.index }}e{% endif %} session{% endif %}</h3>
+    <p class="dates-etat" hidden></p>
+    <dl>
+      <div><dt>{% if en %}Applications{% else %}Inscriptions{% endif %}</dt>
+        <dd>{% if s.ouvre %}{% if en %}From{% else %}Du{% endif %} {% include date-longue.html date=s.ouvre lang=page.lang %}<br>{% if en %}to{% else %}au{% endif %} {% else %}{% if en %}Until{% else %}Jusqu'au{% endif %} {% endif %}{% include date-longue.html date=s.limite lang=page.lang %}</dd></div>
+      <div><dt><svg class="ic" aria-hidden="true"><use href="#i-stethoscope"/></svg>{% if en %}Medicine exam{% else %}Examen médecine{% endif %}</dt><dd>{% include date-longue.html date=s.examen.medecine lang=page.lang %}</dd></div>
+      <div><dt><svg class="ic" aria-hidden="true"><use href="#i-tooth"/></svg>{% if en %}Dentistry exam{% else %}Examen dentaire{% endif %}</dt><dd>{% include date-longue.html date=s.examen.dentaire lang=page.lang %}</dd></div>
+      <div><dt>{% if en %}Where{% else %}Où{% endif %}</dt><dd>
+        {%- case s.mode -%}
+        {%- when "en_ligne" -%}{% if en %}Online{% else %}En ligne{% endif %}
+        {%- when "au_choix" -%}{% if en %}Online or on site in {{ f.ville }}{% else %}En ligne ou sur place, à {{ f.ville }}{% endif %}
+        {%- else -%}{% if en %}On site in {{ f.ville }}{% else %}Sur place, à {{ f.ville }}{% endif %}
+        {%- endcase -%}</dd></div>
+    </dl>
+  </section>
+  {%- endfor %}
+</div>

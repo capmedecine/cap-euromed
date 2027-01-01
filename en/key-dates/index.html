@@ -1,0 +1,60 @@
+---
+# Dates: _data/inscription.yml (sessions, verifie_le), rendered by _includes/dates-fac.html. Do not hard-code them here.
+layout: base
+lang: en
+alt_url: /dates-importantes/
+title: "2027 Medicine and Dentistry Dates: Košice, Bratislava"
+description: "2027 application and entrance exam dates for medicine and dentistry in English in Košice (UPJŠ) and Bratislava (Comenius University)."
+sitemap: true
+priority: 0.9
+extra_css: /assets/css/dates.css
+extra_js: /assets/js/dates.js
+---
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://cap-euromed.fr/en/"},
+  {"@type": "ListItem", "position": 2, "name": "Key dates", "item": "https://cap-euromed.fr{{ page.url }}"}]}
+</script>
+
+<section class="g-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span class="sep" aria-hidden="true">›</span><span aria-current="page">Key dates</span></nav>
+    <span class="tag" style="--dot:var(--marigold)">September 2027 intake</span>
+    <h1 id="page-title">Key dates: applications and exams</h1>
+    <p class="lead">The 2027 dates to study medicine or dentistry in English in Košice and Bratislava. Each university runs two sessions a year.</p>
+  </div>
+  <svg class="hero-torn" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><use href="#torn"/></svg>
+</section>
+
+<div class="wrap g-layout">
+  <nav class="toc" aria-label="Contents">
+    <p class="toc-title">Contents</p>
+    <ol>
+      <li><a href="#bratislava">Comenius, Bratislava</a></li>
+      <li><a href="#kosice">UPJŠ, Košice</a></li>
+      <li><a href="#conseils">Getting organised</a></li>
+    </ol>
+  </nav>
+  <article class="prose">
+<h2 id="bratislava" style="margin-top:0">Comenius University, Bratislava</h2>
+{% include dates-fac.html fac="bratislava" %}
+<p>Your documents and application fee must be submitted by the deadline. Results are published within 30 days of the exam.</p>
+
+<h2 id="kosice">UPJŠ, Košice</h2>
+{% include dates-fac.html fac="kosice" %}
+<p>Medicine and dentistry sit the exam on the same day. The application is sent by post, and the postmark date counts. <strong>One attempt per year and per programme:</strong> if you sit the exam in June, you cannot resit it in August for the same programme.</p>
+<p>The faculty does not publish an opening date for applications. Find out more on <a href="/en/universities/upjs-kosice/">the UPJŠ page</a>.</p>
+
+<h2 id="conseils">Getting organised</h2>
+<ul>
+  <li><strong>You can apply to both universities in the same year:</strong> their exams are on different days.</li>
+  <li><strong>Don't wait for the deadline.</strong> Gathering the documents takes time, and Košice does not accept late applications.</li>
+  <li><strong>Start revising several months ahead.</strong> The exam covers biology and chemistry, in English.</li>
+</ul>
+<p>Dates checked on {% include date-longue.html date=site.data.inscription.verifie_le lang="en" %} on the faculties' websites: <a href="https://www.fmed.uniba.sk/en/study/for-applicants/admission-process" rel="noopener" target="_blank">Comenius University</a>, <a href="https://www.upjs.sk/lekarska-fakulta/en/for-applicants/entrance-examination/" rel="noopener" target="_blank">UPJŠ</a>. The faculties may still change them.</p>
+  </article>
+</div>
+
+{% include guides-lies.html %}
+
+{% include cta-contact.html %}
