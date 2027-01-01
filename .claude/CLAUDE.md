@@ -20,7 +20,7 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
 - Pas de `llms.txt` ni de balisage « spécial IA » : Google dit les ignorer. La visibilité dans les IA passe par le référencement classique.
 - IndexNow (Bing, pas Google) : `.github/workflows/indexnow.yml` + `_outils/indexnow.sh` envoient les pages modifiées à chaque push sur `main` ; ne pas supprimer le fichier `<clé>.txt` à la racine.
 - Pages : `index.html` (accueil FR), `en/index.html` (accueil EN), `universites/<slug>/index.html` (FR), `en/universities/<slug>/index.html` (EN)
-  — aujourd'hui `upjs-kosice` (médecine, dentaire), `comenius-bratislava` (médecine, dentaire ; page courte, sans photo, dates via `dates-fac.html`) et `uvlf-kosice` (vétérinaire) —,
+  — aujourd'hui `upjs-kosice` (médecine, dentaire), `comenius-bratislava` (médecine, dentaire ; page courte, sans photo, dates via `dates-fac.html` ; carte de l'accueil illustrée par `_outils/visuels/bratislava.html` en attendant une photo) et `uvlf-kosice` (vétérinaire) —,
   `accompagnement/index.html` ↔ `en/support/index.html` (équipe d'abord, `id="equipe"`, puis parcours en 5 étapes, `id="accompagnement"`),
   `equipe/` et `en/team/` (simples redirections vers ces pages, layout `_layouts/redirection.html`, ancre conservée : ne pas supprimer, des liens externes existent),
   `faq/index.html` ↔ `en/faq/index.html` (FAQ), `espace-etudiant/index.html` ↔ `en/student-area/index.html`
