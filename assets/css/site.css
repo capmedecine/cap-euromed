@@ -818,7 +818,7 @@ html[lang="en"] .price{gap:1px}
 
 /* Bloc « Tarif et conditions » */
 .tarif-grille{display:grid;gap:36px;margin-top:clamp(32px,4vw,52px)}
-.tarif-prix{padding:30px 26px;background:#fff;border-radius:26px;box-shadow:var(--sh-xl)}
+.tarif-prix{--tone:var(--mint);padding:30px 26px;background:#fff;border-radius:26px;box-shadow:var(--sh-xl)}
 .tarif-prix .price{margin-top:0}
 .tarif-plus{margin-top:24px;padding-top:20px;border-top:1px solid var(--ash);font-size:16px;color:var(--graphite)}
 .tarif-plus strong{color:var(--ink)}
