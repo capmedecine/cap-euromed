@@ -538,7 +538,7 @@ details[open] .pm{rotate:45deg;background:var(--mint)}
 .lang.in-menu{display:none}
 @media (max-width:599px){
   .lang.in-bar{display:none}
-  .nav.open .nav-links .lang.in-menu{display:inline-flex;align-self:flex-start;margin:10px 8px 6px}
+  .nav.open .nav-links .lang.in-menu{display:inline-flex;align-self:flex-end;margin:10px 8px 6px}
   .nav.open .nav-links .lang.in-menu a{padding:0 14px;height:34px;font-size:14px}
 }
 

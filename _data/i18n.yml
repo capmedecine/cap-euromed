@@ -35,6 +35,9 @@ fr:
         - label: Études dentaires
           note: Košice · Bratislava
           href: /etudes-dentaires/
+        - label: Dates importantes
+          note: Inscriptions · Examens 2027
+          href: /dates-importantes/
     - label: Accompagnement
       href: /accompagnement/
     - label: Équipe
@@ -105,6 +108,9 @@ en:
         - label: Dentistry
           note: Košice · Bratislava
           href: /en/dentistry/
+        - label: Key dates
+          note: Applications · Exams 2027
+          href: /en/key-dates/
     - label: Our support
       href: /en/support/
     - label: Team
