@@ -20,7 +20,7 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
 - Pas de `llms.txt` ni de balisage « spécial IA » : Google dit les ignorer. La visibilité dans les IA passe par le référencement classique.
 - IndexNow (Bing, pas Google) : `.github/workflows/indexnow.yml` + `_outils/indexnow.sh` envoient les pages modifiées à chaque push sur `main` ; ne pas supprimer le fichier `<clé>.txt` à la racine.
 - Pages : `index.html` (accueil FR), `en/index.html` (accueil EN), `universites/<slug>/index.html` (FR), `en/universities/<slug>/index.html` (EN)
-  — aujourd'hui `upjs-kosice` (médecine, dentaire) et `uvlf-kosice` (vétérinaire) —,
+  — aujourd'hui `upjs-kosice` (médecine, dentaire), `comenius-bratislava` (médecine, dentaire ; page courte, sans photo, dates via `dates-fac.html`) et `uvlf-kosice` (vétérinaire) —,
   `accompagnement/index.html` ↔ `en/support/index.html` (équipe d'abord, `id="equipe"`, puis parcours en 5 étapes, `id="accompagnement"`),
   `equipe/` et `en/team/` (simples redirections vers ces pages, layout `_layouts/redirection.html`, ancre conservée : ne pas supprimer, des liens externes existent),
   `faq/index.html` ↔ `en/faq/index.html` (FAQ), `espace-etudiant/index.html` ↔ `en/student-area/index.html`
@@ -30,7 +30,7 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   `404.html`, `sitemap.xml` (généré).
   L'accompagnement, l'équipe et la FAQ ne sont plus sur l'accueil ; les anciennes ancres `/#accompagnement`, `/#equipe` et `/#faq`
   sont redirigées par `site.js`. Les pages d'université gardent leur propre section « Accompagnement » (pages d'arrivée des pubs).
-- `etudes-dentaires/index.html` ↔ `en/dentistry/index.html` : page service dentaire (Košice et Bratislava), pour les recherches « agence études dentaires ». Dates et frais à revérifier chaque année, en même temps que `_data/inscription.yml`.
+- `etudes-dentaires/index.html` ↔ `en/dentistry/index.html` : page service dentaire (Košice et Bratislava), pour les recherches « agence études dentaires ». En dernier dans le menu Universités, sous « Dates importantes », avec la note « Comparer les facs » (Antoine, 01/01/2027 : ne pas mélanger Košice et Bratislava dans le menu). Dates et frais à revérifier chaque année, en même temps que `_data/inscription.yml`.
 - `dates-importantes/index.html` ↔ `en/key-dates/index.html` (menu Universités) : dates d'inscription et d'examen médecine/dentaire par fac. Les dates viennent de `_data/inscription.yml` (`sessions`, `verifie_le`), rendu par `_includes/dates-fac.html`, compte à rebours `assets/js/dates.js`. Celles de `etudes-dentaires` et du guide calendrier sont encore écrites en dur : les changer en même temps.
 - Contenu (Antoine, 25/12/2026) : ne jamais écrire qu'une agence est inutile ou qu'on peut candidater seul, ni parler de commissions ; mettre en avant les étudiants déjà sur place.
 - Menu : `nav` dans `_data/i18n.yml`. Une entrée avec `children` (label, note, href) devient un menu déroulant (« Universités »).

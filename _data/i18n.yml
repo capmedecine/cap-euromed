@@ -29,15 +29,18 @@ fr:
         - label: UPJŠ Košice
           note: Médecine · Dentaire
           href: /universites/upjs-kosice/
+        - label: Comenius Bratislava
+          note: Médecine · Dentaire
+          href: /universites/comenius-bratislava/
         - label: UVLF Košice
           note: Vétérinaire
           href: /universites/uvlf-kosice/
-        - label: Études dentaires
-          note: Košice · Bratislava
-          href: /etudes-dentaires/
         - label: Dates importantes
           note: Inscriptions · Examens 2027
           href: /dates-importantes/
+        - label: Études dentaires
+          note: Comparer les facs
+          href: /etudes-dentaires/
     - label: Accompagnement
       href: /accompagnement/
     - label: Guides
@@ -100,15 +103,18 @@ en:
         - label: UPJŠ Košice
           note: Medicine · Dentistry
           href: /en/universities/upjs-kosice/
+        - label: Comenius Bratislava
+          note: Medicine · Dentistry
+          href: /en/universities/comenius-bratislava/
         - label: UVLF Košice
           note: Veterinary medicine
           href: /en/universities/uvlf-kosice/
-        - label: Dentistry
-          note: Košice · Bratislava
-          href: /en/dentistry/
         - label: Key dates
           note: Applications · Exams 2027
           href: /en/key-dates/
+        - label: Dentistry
+          note: Compare universities
+          href: /en/dentistry/
     - label: Our support
       href: /en/support/
     - label: FAQ
