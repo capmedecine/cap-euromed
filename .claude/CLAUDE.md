@@ -8,7 +8,7 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
 - `_includes/` : `nav.html`, `footer.html`, `lang-switch.html` (bouton FR/EN), `sprite.html` (icônes SVG),
   `cta-contact.html` (carte postale « Contact » en bas de page), `faq-page.html` (gabarit des pages FAQ),
   `guides-lies.html` (bloc « Pour aller plus loin », `id="guides"` : en FR, cartes vers les guides passés dans
-  `slugs="slug1,slug2"` ; en EN, cartes fixes vers Our support / Team / FAQ). Utilisé sur l'accueil FR (avec `titre="…"`), les pages des facs et Accompagnement :
+  `slugs="slug1,slug2"` ; en EN, cartes fixes vers Our support / Team / FAQ ; sur Our support : Key dates / FAQ). Utilisé sur l'accueil FR (avec `titre="…"`), les pages des facs et Accompagnement :
   penser à y ajouter les nouveaux guides pertinents (maillage interne vers et depuis les pages qui convertissent).
 - `_data/i18n.yml` : textes d'interface FR/EN (menu, pied de page, liens WhatsApp, bloc contact `cta_*`, crédits photos).
 - `_data/universites.yml` : cartes « Nos destinations » de la page d'accueil.
@@ -21,7 +21,8 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
 - IndexNow (Bing, pas Google) : `.github/workflows/indexnow.yml` + `_outils/indexnow.sh` envoient les pages modifiées à chaque push sur `main` ; ne pas supprimer le fichier `<clé>.txt` à la racine.
 - Pages : `index.html` (accueil FR), `en/index.html` (accueil EN), `universites/<slug>/index.html` (FR), `en/universities/<slug>/index.html` (EN)
   — aujourd'hui `upjs-kosice` (médecine, dentaire) et `uvlf-kosice` (vétérinaire) —,
-  `accompagnement/index.html` ↔ `en/support/index.html` (parcours en 5 étapes), `equipe/index.html` ↔ `en/team/index.html` (équipe),
+  `accompagnement/index.html` ↔ `en/support/index.html` (équipe d'abord, `id="equipe"`, puis parcours en 5 étapes, `id="accompagnement"`),
+  `equipe/` et `en/team/` (simples redirections vers ces pages, layout `_layouts/redirection.html`, ancre conservée : ne pas supprimer, des liens externes existent),
   `faq/index.html` ↔ `en/faq/index.html` (FAQ), `espace-etudiant/index.html` ↔ `en/student-area/index.html`
   (vitrine avant connexion : captures `assets/img/espace/` faites avec des données fictives, mini-démo `assets/js/apercu.js`
   avec 3 questions écrites par nous ; badge « Ouverture prochaine », remplacé par « Se connecter » dès que `supabase_url`
@@ -53,7 +54,7 @@ Pas d'étape de build à lancer avant de publier : on modifie les sources, on po
   enregistrement dans Supabase et contrat Word envoyé à Antoine (`_supabase/functions/inscription`, `3-inscriptions.sql`, `4-contrat.sql`). Pas de paiement en ligne. Jamais de RIB ni de données d'étudiant dans le dépôt.
 - `mentions-legales/index.html` : FR uniquement, noindex, liée dans le pied de page. Forme juridique, adresse et immatriculation « En cours » : à compléter.
   À mettre à jour si l'espace étudiant collecte d'autres données.
-- Portrait d'Antoine (dirigeant) : section `id="antoine"` de `equipe/` et `en/team/`, cible du lien auteur des guides.
+- Portrait d'Antoine (dirigeant) : section `id="antoine"` de `accompagnement/` et `en/support/`, cible du lien auteur des guides.
 - `_outils/visuels/` : non publié. Gabarit `visuel.html` + `rendu.js` (`NODE_PATH=$(npm root -g) node rendu.js`) qui génère les images
   d'aperçu du site (`assets/og-cap-euromed.jpg` et `-en.jpg`, référencées dans `_data/i18n.yml` et le JSON-LD des accueils),
   la photo de profil et la couverture Facebook. À relancer si le titre de l'accueil change, en renommant les images d'aperçu
