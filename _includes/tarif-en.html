@@ -1,0 +1,38 @@
+{%- comment -%} Version anglaise de tarif.html : garder les deux alignées, et conformes au contrat. {%- endcomment -%}
+{%- assign i = site.data.inscription -%}
+<!-- ===================== TARIF ===================== -->
+<section class="section tarif" id="tarif" aria-labelledby="tarif-title">
+  <div class="wrap">
+    <header class="sec-head" data-reveal>
+      <span class="tag" style="--dot:var(--marigold)">Fees and conditions</span>
+      <h2 class="h2" id="tarif-title">One single fee for our support, <em>until the end of your 1st year.</em></h2>
+    </header>
+    <div class="tarif-grille">
+      <div class="tarif-prix" data-reveal>
+        <p class="price"><small>€</small><span>{{ i.agence }}</span></p>
+        <p class="per">paid once, when you sign the contract</p>
+        <ul class="checks">
+          <li>Choosing the right university for your profile</li>
+          <li>Your application, reviewed and submitted with you</li>
+          <li>The official translations for your application, paid by us</li>
+          <li>Your entrance exam preparation, with the student area</li>
+          <li>Up-to-date question banks to practise with</li>
+          <li>A reduced fee for some entrance exams: €{{ i.facs[1].frais }} instead of €{{ i.facs[1].cout_fac }} in Bratislava</li>
+          <li>Follow-up video calls, and WhatsApp in between</li>
+          <li>Help finding a place to live, and a welcome when you arrive</li>
+          <li>A group of French students in Košice, on top of our team, to help you settle in</li>
+          <li>Registration paperwork: university enrolment and residence registration</li>
+          <li>Help with your bank account and health insurance</li>
+        </ul>
+        <p class="tarif-plus"><strong>Not included:</strong> exam fees (€{{ i.facs[0].frais }} per university), travel, tuition, housing and living costs.</p>
+      </div>
+      <dl class="tarif-cas" data-reveal>
+        <div><dt>No hidden fees</dt><dd>We prefer to be transparent: everything you pay is written here and in your contract, before you sign. Nothing is added along the way without your agreement.</dd></div>
+        <div><dt>If you fail the exam</dt><dd>We help you prepare for another session or apply to another university, without paying the €{{ i.agence }} again, until the start of the following academic year. Only the new exam fees are at your expense.</dd></div>
+        <div><dt>If you change your mind</dt><dd>You have 14 days after signing to withdraw. We refund everything if our support has not started. If you asked us to start right away, we only keep the share of the work already done.</dd></div>
+        <div><dt>After 14 days</dt><dd>The €{{ i.agence }} is no longer refunded, even if you are not admitted. If you have a serious reason, such as a health problem, you only pay for what has already been done, with supporting documents.</dd></div>
+        <div><dt>What we don't promise</dt><dd>Your admission. The university decides, and no agency can guarantee it.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
