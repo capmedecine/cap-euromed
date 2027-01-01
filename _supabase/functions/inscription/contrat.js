@@ -29,7 +29,7 @@ L’accompagnement comprend les prestations suivantes :
 2.2 **Traductions officielles** : Cap EuroMed fait réaliser et paie les traductions officielles exigées par les facultés choisies pour le dossier de candidature.
 2.3 **Préparation au test** : conseils de méthode, programme de révision et entraînement adapté au test visé.
 2.4 **Espace étudiant** : accès personnel aux ressources de révision, dont des banques de questions à jour, et au suivi de la progression.
-2.5 **Visios de suivi** : visios pour faire le point, sans nombre fixé à l’avance. Elles ont lieu aussi souvent que possible, sur rendez-vous, selon les besoins de l’Étudiant et les disponibilités de Cap EuroMed, avec des échanges par WhatsApp entre les visios.
+2.5 **Visios de suivi** : visios pour faire le point, sans nombre fixé à l’avance. Elles ont lieu autant que nécessaire, sur rendez-vous, selon les besoins de l’Étudiant et les disponibilités de Cap EuroMed, avec des échanges par WhatsApp entre les visios.
 2.6 **Aide au logement** : conseils, orientation dans les recherches et aide aux démarches de réservation.
 2.7 **Accueil à l’arrivée** : accueil dans la ville d’études, à une date convenue ensemble.
 2.8 **Intégration** : pour des études à Košice, mise en relation avec un groupe de Français sur place, en plus de l’équipe de Cap EuroMed.
