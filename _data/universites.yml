@@ -23,17 +23,17 @@
     facts: ["Medicine · 6 years", "Dentistry · 5 years", "100% in English", "Entrance exam"]
     cta: "Discover UPJŠ"
 - id: comenius-bratislava
-  # Illustration faite par nous (_outils/visuels/bratislava.html), à remplacer par une photo libre de droits de la fac
-  image: /assets/img/bratislava-chateau-illustration
+  # Photo de Michal Vrba, Unsplash (licence gratuite) : https://unsplash.com/photos/zM9iO5wFnp0
+  image: /assets/img/bratislava-vue-chateau-danube
   image_w: 960
-  image_h: 720
-  image_avg: "#a9cfd6"
+  image_h: 600
+  image_avg: "#808185"
   fr:
     url: /universites/comenius-bratislava/
     place: "Slovaquie · Bratislava"
     name: "Université Comenius de Bratislava"
     summary: "Médecine et dentaire enseignés en anglais, dans la capitale de la Slovaquie. La session de mars se passe en ligne."
-    alt: "Illustration du château de Bratislava au-dessus du Danube"
+    alt: "Vue sur Bratislava, son château et le Danube"
     facts: ["Médecine · 6 ans", "Dentaire · 5 ans", "100 % en anglais", "Test d'entrée"]
     cta: "Découvrir Comenius"
   en:
@@ -41,7 +41,7 @@
     place: "Slovakia · Bratislava"
     name: "Comenius University Bratislava"
     summary: "Medicine and dentistry taught in English, in Slovakia's capital. The March entrance exam is online."
-    alt: "Illustration of Bratislava Castle above the Danube"
+    alt: "View of Bratislava, its castle and the Danube"
     facts: ["Medicine · 6 years", "Dentistry · 5 years", "100% in English", "Entrance exam"]
     cta: "Discover Comenius"
 - id: uvlf-kosice
