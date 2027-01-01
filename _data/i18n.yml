@@ -38,16 +38,15 @@ fr:
         - label: Dates importantes
           note: Inscriptions · Examens 2027
           href: /dates-importantes/
+        - label: Études dentaires
+          note: Comparer les facs
+          href: /etudes-dentaires/
     - label: Accompagnement
       href: /accompagnement/
     - label: Guides
       href: /guides/
     - label: FAQ
       href: /faq/
-  # Liens du pied de page en plus de ceux du menu
-  footer_links:
-    - label: Études dentaires
-      href: /etudes-dentaires/
   footer_about: "Agence d'accompagnement pour les études de médecine, de dentaire et de vétérinaire en Europe, en anglais."
   footer_wa: "WhatsApp : +33 7 83 11 91 80"
   gbp_url: "https://share.google/aa0cQj19h6jhqdwqx"
@@ -113,13 +112,13 @@ en:
         - label: Key dates
           note: Applications · Exams 2027
           href: /en/key-dates/
+        - label: Dentistry
+          note: Compare universities
+          href: /en/dentistry/
     - label: Our support
       href: /en/support/
     - label: FAQ
       href: /en/faq/
-  footer_links:
-    - label: Dentistry
-      href: /en/dentistry/
   footer_about: "Support agency for studying medicine, dentistry and veterinary medicine in Europe, in English."
   footer_wa: "WhatsApp: +33 7 83 11 91 80"
   gbp_url: "https://share.google/aa0cQj19h6jhqdwqx"
