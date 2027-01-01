@@ -784,3 +784,34 @@ html[lang="en"] .price{gap:1px}
 @media (max-width:519px){.foot-wa+.foot-wa{margin-left:0;display:flex;margin-top:10px}}
 /* Bloc « Pour aller plus loin » : 4 cartes = grille 2 × 2 */
 .guides-lies .guide-grid:has(> :nth-child(4):last-child){grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+
+/* Avis Google : note sous les boutons de l'accueil, puis section #avis */
+.etoiles{display:inline-flex;gap:2px;flex:none}
+.etoiles .ic{width:18px;height:18px;color:#f5a623;fill:#f5a623}
+.etoiles .ic.vide{color:var(--stone);fill:none}
+.avis-note{display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:6px 0;font-size:16px;text-decoration:none}
+.avis-note b{font-weight:700}
+.avis-note>span:last-child{text-decoration:underline;text-decoration-color:rgba(3,3,2,.25);text-underline-offset:4px}
+@media (hover:hover){.avis-note:hover>span:last-child{text-decoration-color:currentColor}}
+.avis-tete{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 48px}
+.avis-score{display:flex;align-items:center;gap:18px}
+.avis-chiffre{font:400 clamp(60px,6vw,84px)/.9 var(--serif);letter-spacing:-.05em;font-variant-numeric:lining-nums}
+.avis-chiffre small{font-size:.36em;letter-spacing:-.02em;color:var(--graphite)}
+.avis-score .etoiles .ic{width:24px;height:24px}
+.avis-score div p{margin-top:6px;color:var(--graphite)}
+.avis-grille{display:grid;gap:20px;margin-top:clamp(32px,4vw,52px)}
+.avis-carte{padding:26px;background:#fff;border-radius:24px;box-shadow:var(--sh-xl)}
+.avis-carte figcaption{display:flex;align-items:center;gap:12px}
+.avis-carte figcaption small{display:block;font-size:14.5px;line-height:1.35;color:var(--graphite)}
+.avis-carte figcaption b{font-weight:700}
+.avis-carte figcaption .etoiles{margin-left:auto}
+.avis-init{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--tone);font:400 21px/1 var(--serif)}
+.avis-carte blockquote{margin:18px 0 0;font-size:17px;line-height:1.55;text-wrap:pretty}
+.avis-pied{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:32px}
+.avis-pied p{flex:1 1 320px;max-width:62ch;font-size:14.5px;line-height:1.5;color:var(--graphite)}
+@media (max-width:419px){.avis-carte{padding:22px 20px}.avis-carte .etoiles .ic{width:15px;height:15px}}
+@media (min-width:900px){
+  .avis-grille{grid-template-columns:1.1fr 1fr;grid-template-rows:repeat(3,auto)}
+  .avis-carte:first-child{grid-row:1/-1;padding:38px 40px}
+  .avis-carte:first-child blockquote{margin-top:26px;font:400 clamp(21px,1.9vw,25px)/1.48 var(--serif);letter-spacing:-.02em}
+}
