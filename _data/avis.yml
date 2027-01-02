@@ -1,6 +1,8 @@
 # Avis Google affichés sur l'accueil et la page Accompagnement (_includes/avis.html) + note sous les boutons de l'accueil.
 # Recopier les avis TELS QUELS depuis la fiche Google (fautes et réserves comprises), sans en écarter : la page dit qu'ils sont tous là.
 # À chaque nouvel avis : ajouter le bloc, puis mettre à jour note, nombre et releve_*. Google n'affiche que des dates relatives : mois déduit.
+# Ouvre directement la fenêtre « étoiles + texte » de notre fiche (identifiant Google de la fiche)
+ecrire: "https://search.google.com/local/writereview?placeid=ChIJCQZEANRbqUARN43Y7v8EQdk"
 note: "5"
 note_fr: "5,0"
 note_en: "5.0"
