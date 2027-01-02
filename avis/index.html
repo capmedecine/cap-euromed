@@ -1,0 +1,42 @@
+---
+# Page envoyée par lien aux élèves accompagnés (et bouton « Laisser un avis » de _includes/avis.html). FR seulement, hors menu et sitemap.
+# Le texte écrit ici reste dans le navigateur : il est copié, puis l'élève le colle lui-même sur Google. Lien Google : _data/avis.yml (ecrire).
+# Ne jamais trier selon la note, ni offrir quelque chose contre un avis : Google l'interdit.
+layout: base
+lang: fr
+title: "Laisser un avis | Cap EuroMed"
+description: "Tu as été accompagné par Cap EuroMed ? Laisse ton avis sur Google en une minute."
+robots: "noindex, follow"
+no_float: true
+extra_js: /assets/js/avis.js
+---
+<section class="g-hero donner-hero" aria-labelledby="page-title">
+  <div class="wrap">
+    <span class="tag" style="--dot:#f5a623">Ton avis</span>
+    <h1 id="page-title">Raconte ton expérience.</h1>
+    <p class="lead">Écris quelques mots ici, puis publie-les sur Google. Ça prend une minute et ça aide ceux qui hésitent à partir.</p>
+  </div>
+  <svg class="hero-torn" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><use href="#torn"/></svg>
+</section>
+
+<section class="section donner" aria-label="Laisser un avis">
+  <div class="wrap">
+    <div class="donner-carte">
+      <label for="avis-texte">Ton avis, avec tes mots</label>
+      <p class="donner-aide" id="avis-aide">Quelques idées&nbsp;: où tu en étais avant, ce qui t'a aidé, ce qu'on pourrait améliorer.</p>
+      <textarea id="avis-texte" rows="6" maxlength="4000" aria-describedby="avis-aide"></textarea>
+      <a class="btn btn-ink btn-lg" id="avis-ouvrir" href="{{ site.data.avis.ecrire }}" target="_blank" rel="noopener"><span>Ouvrir Google</span><svg class="ic go" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      <p class="donner-etat" id="avis-etat" role="status"></p>
+    </div>
+    <div class="donner-suite">
+      <h2>Ensuite, sur Google</h2>
+      <ol>
+        <li><b>Connecte-toi</b> à ton compte Google, si on te le demande.</li>
+        <li><b>Choisis tes étoiles</b>, selon ce que tu penses vraiment.</li>
+        <li><b>Colle ton texte</b> dans le cadre. Sur téléphone, appuie longtemps puis «&nbsp;Coller&nbsp;».</li>
+        <li><b>Appuie sur «&nbsp;Publier&nbsp;».</b> C'est fini, merci&nbsp;!</li>
+      </ol>
+      <p>Ton avis sera public, avec le nom et la photo de ton compte Google. Ce que tu écris ici n'est pas enregistré par notre site.</p>
+    </div>
+  </div>
+</section>

@@ -816,6 +816,25 @@ html[lang="en"] .price{gap:1px}
   .avis-carte:first-child blockquote{margin-top:26px;font:400 clamp(21px,1.9vw,25px)/1.48 var(--serif);letter-spacing:-.02em}
 }
 
+/* Page « Laisser un avis » (/avis/) */
+.g-hero.donner-hero .wrap{max-width:1200px}
+.section.donner{padding-top:clamp(36px,5vw,64px)}
+.donner .wrap{display:grid;gap:36px 64px;align-items:start}
+.donner-carte{padding:28px 24px;background:#fff;border-radius:26px;box-shadow:var(--sh-xl)}
+.donner-carte label{font:400 26px/1.2 var(--serif);letter-spacing:-.03em}
+.donner-aide{margin-top:8px;color:var(--graphite)}
+.donner-carte textarea{display:block;width:100%;margin:18px 0;padding:16px;border:1px solid var(--stone);border-radius:16px;background:#fff;color:inherit;font:inherit;resize:vertical}
+.donner-carte .btn{width:100%;white-space:normal;line-height:1.25;text-align:center}
+.donner-etat{font-weight:500}
+.donner-etat:not(:empty){margin-top:16px}
+.donner-suite h2{font:400 30px/1.15 var(--serif);letter-spacing:-.035em}
+.donner-suite ol{display:grid;gap:16px;margin:22px 0;counter-reset:n}
+.donner-suite li{position:relative;min-height:36px;padding:4px 0 0 52px;counter-increment:n}
+.donner-suite li::before{content:counter(n);position:absolute;left:0;top:0;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--marigold);font:400 18px/1 var(--serif);font-variant-numeric:lining-nums}
+.donner-suite b{font-weight:700}
+.donner-suite>p{font-size:15px;color:var(--graphite)}
+@media (min-width:900px){.donner .wrap{grid-template-columns:1.15fr 1fr}.donner-carte{padding:38px 40px}}
+
 /* Bloc « Tarif et conditions » */
 .tarif-grille{display:grid;gap:36px;margin-top:clamp(32px,4vw,52px)}
 .tarif-prix{--tone:var(--mint);padding:30px 26px;background:#fff;border-radius:26px;box-shadow:var(--sh-xl)}

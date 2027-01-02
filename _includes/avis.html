@@ -27,6 +27,7 @@
       {%- endfor %}
     </div>
     <div class="avis-pied">
+      <a class="btn btn-ink" href="{% if page.lang == "en" %}{{ a.ecrire }}" target="_blank" rel="noopener{% else %}/avis/{% endif %}">{{ t.avis_ecrire }}<svg class="ic go" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <a class="btn btn-ghost" href="{{ t.gbp_url }}" target="_blank" rel="noopener">{{ t.avis_bouton }}<svg class="ic go" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       <p>{% if page.lang == "en" %}{{ t.avis_mention | replace: '%s', a.releve_en }}{% else %}{{ t.avis_mention | replace: '%s', a.releve_fr }}{% endif %}</p>
     </div>

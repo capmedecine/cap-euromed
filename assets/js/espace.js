@@ -320,6 +320,11 @@ function vueAccueil() {
       ${lignes ? `<div class="es-tableau"><table><thead><tr><th>Date</th><th class="num">Score</th><th class="num">Résultat</th><th class="num">Durée</th></tr></thead><tbody>${lignes}</tbody></table></div>`
         : '<p>Pas encore d’examen blanc. Lance le premier quand tu auras travaillé une bonne partie de la banque.</p>'}
     </section>
+    <section class="es-carte es-avis">
+      <div><h2>Ton avis nous aide</h2>
+      <p>Raconte ton expérience avec Cap EuroMed sur Google, en une minute. Dis ce que tu penses vraiment, même ce qu’on peut améliorer.</p></div>
+      <a class="btn btn-ghost" href="/avis/" target="_blank" rel="noopener">Laisser un avis</a>
+    </section>
     ${MATIERE.id === 'chimie' ? '<p class="es-note">Les questions de chimie avec des schémas seront ajoutées plus tard.</p>' : ''}`));
 }
 
